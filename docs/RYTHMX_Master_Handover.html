@@ -1,0 +1,1266 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name=claude:viewport-fit-sides content=cover><style>:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-right:env(safe-area-inset-right,0px);padding-bottom:env(safe-area-inset-bottom,0px);padding-left:env(safe-area-inset-left,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}</style><style>.md-table{overflow-x:auto}@media print{.md-table{overflow-x:visible}}</style><style>:root{color-scheme:light dark;--md-bg:#fff;--md-text:rgba(0,0,0,.8);--md-muted:rgba(0,0,0,.6);--md-fill:rgba(0,0,0,.04);--md-fill-strong:rgba(0,0,0,.06);--md-rule:rgba(0,0,0,.1);--md-rule-strong:rgba(0,0,0,.16);--md-link:hsl(210 100% 45%)}@media (prefers-color-scheme:dark){:root:where(:not([data-theme="light"])){--md-bg:#0d0d0d;--md-text:rgba(255,255,255,.85);--md-muted:rgba(255,255,255,.6);--md-fill:rgba(255,255,255,.06);--md-fill-strong:rgba(255,255,255,.09);--md-rule:rgba(255,255,255,.14);--md-rule-strong:rgba(255,255,255,.22);--md-link:hsl(210 100% 72%)}}:root[data-theme="dark"]{color-scheme:dark;--md-bg:#0d0d0d;--md-text:rgba(255,255,255,.85);--md-muted:rgba(255,255,255,.6);--md-fill:rgba(255,255,255,.06);--md-fill-strong:rgba(255,255,255,.09);--md-rule:rgba(255,255,255,.14);--md-rule-strong:rgba(255,255,255,.22);--md-link:hsl(210 100% 72%)}:root[data-theme="light"]{color-scheme:light}@media print{:root,:root[data-theme="dark"]{color-scheme:light;--md-bg:#fff;--md-text:rgba(0,0,0,.8);--md-muted:rgba(0,0,0,.6);--md-fill:rgba(0,0,0,.04);--md-fill-strong:rgba(0,0,0,.06);--md-rule:rgba(0,0,0,.1);--md-rule-strong:rgba(0,0,0,.16);--md-link:hsl(210 100% 45%)}}body{background:var(--md-bg);color:var(--md-text);max-width:720px;margin:0 auto;padding:32px;display:flex;flex-direction:column;gap:10px;font:14px/1.55 -apple-system,BlinkMacSystemFont,'SF Pro','Segoe UI',sans-serif;overflow-wrap:break-word}body>:first-child{margin-top:0}h1,h2,h3,h4,h5,h6{margin:6px 0 0;line-height:1.25;font-weight:600;text-wrap:balance}h1{font-size:1.35em}h2{font-size:1.15em;color:var(--md-muted)}h3,h4,h5,h6{font-size:1em}p,ul,ol,blockquote,table,pre,hr{margin:0}strong{font-weight:600}a{color:var(--md-link);text-decoration:none}a:hover{text-decoration:underline}ul,ol{display:flex;flex-direction:column;gap:6px;padding-inline-start:22px}ul{list-style:disc}ol{list-style:decimal}li[dir]{text-align:start}:is(li,td,th)>*+:is(p,ul,ol,blockquote){margin-top:6px}blockquote{display:flex;flex-direction:column;gap:10px;border-inline-start:2px solid var(--md-rule);padding-inline-start:10px;color:var(--md-muted)}:not(pre)>code{background:var(--md-fill);padding:1px 3px;border-radius:4px;font:.92em 'SF Mono',ui-monospace,Menlo,Consolas,monospace}a>code{background:none;color:inherit}pre{background:var(--md-fill);padding:10px 12px;border-radius:6px;overflow-x:auto;font:12px/1.5 'SF Mono',ui-monospace,Menlo,Consolas,monospace;margin-block:4px}pre code{background:none;padding:0;font:inherit}[dir=rtl] pre{direction:ltr;text-align:left}[dir=rtl] code{direction:ltr;unicode-bidi:isolate}table{width:100%;border-collapse:separate;border-spacing:2px;font:inherit}th,td{padding:6px 8px;border-radius:3px;text-align:start;vertical-align:top}th{background:var(--md-fill-strong);font-weight:600}td{background:var(--md-fill)}:is(th,td) :not(pre)>code{background:transparent}hr{border:0;border-top:1px solid var(--md-rule-strong);margin-block:10px}img{max-width:100%;height:auto;border-radius:4px}</style>
+</head><body>
+<h1>RYTHMX Master Handover</h1>
+<p>Version 1.0 · 3 December 2026 · One document, the single source of truth. It replaces the earlier spec, strategy cards and start files. <code>rulebook.json</code> is embedded at the end (Appendix B), so nothing else is required.</p>
+<p><strong>Status tags.</strong> <strong>[DECIDED]</strong> the owner chose it. <strong>[PROPOSED]</strong> drafted in planning and not objected to; build it and flag it. <strong>[OPEN]</strong> not decided; ask the owner, never fill the gap silently. <strong>[TEST PARAM]</strong> a number the source did not give; a starting value for its own test version.</p>
+<p><strong>Reading order for the builder:</strong> section 0, then 1 (every decision in one table), then 2 to 4 (how the app works and the Rulebook), then 5 (the strategy system), then the rest. Appendix A holds condensed digests of every research source, so you do not need the original files to understand a rule. Where a digest and a section disagree, the section wins.</p>
+<hr>
+<h2>0. The whole project on one screen</h2>
+<p><strong>What it is.</strong> RYTHMX is a personal trading system and discipline coach for the owner (first release: personal use). It guides a repeatable workflow, <strong>Plan, Check, Manage, Review</strong>, around the owner's Rulebook. Its coach layer is called <strong>Pulse</strong>.</p>
+<p><strong>What it does in one flow.</strong> The owner sends a setup (typed card, or a set of chart screenshots, one per timeframe), and later a live MT5 feed adds prices, spread and symbol specs. A deterministic rules engine runs the Rulebook and the gates and returns <strong>GO, WAIT or BLOCK</strong> with reasons. On GO it prepares an order ticket (type, entry, stop, target, lot size). The owner places the order by hand. The trade goes to a journal, and Pulse comments in a chosen tone. <strong>A BLOCK can never be overridden.</strong></p>
+<p><strong>What it is not.</strong> Not an auto-trader. Not a profit claim. Nothing in it is validated. The sponsor brief approves only discovery and a non-broker prototype.</p>
+<p><strong>Stages.</strong> 1 Discovery; 2 Non-broker prototype; 3 Strategy integration, one strategy at a time; 4a Read-only MT5 feed; 4b Order execution through an EA after a security review and a demo period.</p>
+<p><strong>Build first (slice 1).</strong> The rules engine as a standalone module that loads <code>rulebook.json</code>, with the Stage 2 scenario tests, then the manual signal card and the verdict screen.</p>
+<p><strong>Free plans only for now</strong> [DECIDED]. Every service must have a free option; paid plans are a later conversation.</p>
+<p><strong>Status snapshot.</strong> Most core rules are decided. The items that still need the owner are in section 13 (test screenshot sets, first pairs, whether a repository exists, sponsor approval of the 4a/4b split, rules for two queued strategies, and the Route A machine setup).</p>
+<hr>
+<h2>1. Decision ledger (everything decided, in one place)</h2>
+<div class="md-table" role="group" aria-label="Table" tabindex="0"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>Topic</th>
+<th>Decision</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Platform</td>
+<td>Runs on Android, phone browser and desktop. One installable web app (PWA) with offline journal and checklist is recommended</td>
+<td>DECIDED (all platforms), PROPOSED (PWA)</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Inputs in v1</td>
+<td>Manual signal card and chart screenshots. Screenshots must include <strong>every timeframe the chosen style needs</strong></td>
+<td>DECIDED</td>
+</tr>
+<tr>
+<td>3</td>
+<td>TradingView alerts</td>
+<td>Removed from the plan. Do not scrape TradingView. The owner may screenshot their own charts</td>
+<td>DECIDED</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Live data</td>
+<td>A <strong>read-only MT5 feed, Route A first</strong> (owner's machine, demo account, free, investor password). MetaApi later behind the broker adapter</td>
+<td>DECIDED</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Plans</td>
+<td>Free plans only for now</td>
+<td>DECIDED</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Stage 4 split</td>
+<td>4a read-only feed first, 4b execution last. Needs sponsor approval</td>
+<td>DECIDED (split), OPEN (approval)</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Execution</td>
+<td>No broker connection and no orders until 4b. The app shows an order ticket the owner places by hand</td>
+<td>DECIDED</td>
+</tr>
+<tr>
+<td>8</td>
+<td>Who decides</td>
+<td>The AI proposes. A deterministic rules engine decides every verdict, size and limit</td>
+<td>DECIDED</td>
+</tr>
+<tr>
+<td>9</td>
+<td>BLOCK</td>
+<td>Hard lock, no override of any kind. &quot;Report wrong block&quot; only logs. In Stage 2 the lock covers the app only</td>
+<td>DECIDED</td>
+</tr>
+<tr>
+<td>10</td>
+<td>Risk</td>
+<td>Default mode 0.5% per trade (cap 1%), daily stop 2%, weekly stop 5%, max 3 trades a day. Competition mode 1% (cap 2%), daily stop 4%, overall stop 8%, max 5 a day, no adding to losers</td>
+<td>DECIDED</td>
+</tr>
+<tr>
+<td>11</td>
+<td>Sessions</td>
+<td>All four: Asian, London open, New York open, New York afternoon</td>
+<td>DECIDED</td>
+</tr>
+<tr>
+<td>12</td>
+<td>Time handling</td>
+<td>UTC inside; sessions on market-local clocks; display in device time zone; broker offset empty until a feed reports server time</td>
+<td>PROPOSED</td>
+</tr>
+<tr>
+<td>13</td>
+<td>Losing streak</td>
+<td>Two losses in a row: stop for the rest of that session</td>
+<td>DECIDED (Competition mode PROPOSED)</td>
+</tr>
+<tr>
+<td>14</td>
+<td>Rulebook edits</td>
+<td>Once a week, with changes applying 24 hours later</td>
+<td>DECIDED</td>
+</tr>
+<tr>
+<td>15</td>
+<td>News mode (gold)</td>
+<td>No outright block. No new entries 15 min before a high-impact release; wait for the first M5 candle after it to close; entry only if price returns to the zone and an M1 candle closes back out of it</td>
+<td>DECIDED</td>
+</tr>
+<tr>
+<td>16</td>
+<td>News guardrails</td>
+<td>Max spread, half risk, limit order at the zone, one news trade per event</td>
+<td>PROPOSED</td>
+</tr>
+<tr>
+<td>17</td>
+<td>Journal fields</td>
+<td>Result and R multiple; screenshots before and after; followed Rulebook yes/no; how the owner felt</td>
+<td>DECIDED</td>
+</tr>
+<tr>
+<td>18</td>
+<td>Styles</td>
+<td><strong>Scalper:</strong> H1 bias, M15 zone, M1 entry. <strong>Intraday:</strong> H4 bias, M15 zone, M5 entry</td>
+<td>DECIDED</td>
+</tr>
+<tr>
+<td>19</td>
+<td>Setup framework</td>
+<td>Brad Goh's five golden rules become the gates: bias, zone, sweep plus confirmation, timing, reward-to-risk. All five needed for GO</td>
+<td>DECIDED (framework), PROPOSED (all five required)</td>
+</tr>
+<tr>
+<td>20</td>
+<td>Zone types</td>
+<td>Order block; FVG (ideally inside or near an order block); flip zone; support/resistance flip</td>
+<td>DECIDED</td>
+</tr>
+<tr>
+<td>21</td>
+<td>Confirmation</td>
+<td>Market shift <strong>or</strong> IFVG close-through, tagged per trade</td>
+<td>DECIDED</td>
+</tr>
+<tr>
+<td>22</td>
+<td>Reward-to-risk</td>
+<td>Minimum 1.5R net, else BLOCK</td>
+<td>DECIDED</td>
+</tr>
+<tr>
+<td>23</td>
+<td>Stop</td>
+<td>Default: the <strong>farther</strong> of the sweep extreme and the zone's far edge, plus a buffer. The nearer level is a separate test variant</td>
+<td>DECIDED</td>
+</tr>
+<tr>
+<td>24</td>
+<td>Target</td>
+<td>Next opposing zone or structural swing on the entry timeframe or one above; beyond entry; not traded through; at least 1.5R net; one target in v1</td>
+<td>PROPOSED</td>
+</tr>
+<tr>
+<td>25</td>
+<td>Timing gate</td>
+<td>Any of the four sessions, except daily rollover and news windows; tag trades by session</td>
+<td>PROPOSED</td>
+</tr>
+<tr>
+<td>26</td>
+<td>WAIT vs BLOCK</td>
+<td>WAIT: can still happen. BLOCK: cannot be fixed now</td>
+<td>PROPOSED</td>
+</tr>
+<tr>
+<td>27</td>
+<td>Sizing</td>
+<td>Fixed risk per the Rulebook; no tiering by setup grade</td>
+<td>PROPOSED</td>
+</tr>
+<tr>
+<td>28</td>
+<td>Gate split</td>
+<td><strong>Option B:</strong> the Rulebook plus bias, timing and 1.5R gates apply to every strategy; the zone and trigger gates are defined by each strategy; Brad Goh is the default</td>
+<td>DECIDED</td>
+</tr>
+<tr>
+<td>29</td>
+<td>Strategies now</td>
+<td>Brad Goh is ACTIVE. Callisto, Madam TCE, TCE V6.1/A3.2 and the ORB family are PARKED. Asian Sweep and Intraday are QUEUED with no rules</td>
+<td>PROPOSED</td>
+</tr>
+<tr>
+<td>30</td>
+<td>Madam TCE</td>
+<td>Her original reference is insufficient; two related tutorials are stand-ins, so its rules are proxy-sourced</td>
+<td>DECIDED</td>
+</tr>
+<tr>
+<td>31</td>
+<td>Pulse</td>
+<td>Default tone Gentle (also Coach, Commander). Never list of six rules (section 10)</td>
+<td>DECIDED</td>
+</tr>
+<tr>
+<td>32</td>
+<td>Pulse extras</td>
+<td>Tone changes wording only; may warn before limits, flag &quot;angry/rushed&quot;, summarize the day</td>
+<td>PROPOSED</td>
+</tr>
+<tr>
+<td>33</td>
+<td>Order types</td>
+<td>Limit for retests, stop for breakouts, stop-limit for breakouts with a price cap, market only when at the level and confirmed; stage 2 shows the ticket only</td>
+<td>PROPOSED</td>
+</tr>
+<tr>
+<td>34</td>
+<td>Acceptance tests</td>
+<td>As listed in section 12</td>
+<td>DECIDED</td>
+</tr>
+<tr>
+<td>35</td>
+<td>Reuse</td>
+<td>Port logic from the day-trader-skill repo (do not install it as skills)</td>
+<td>DECIDED (reuse), PROPOSED (mapping)</td>
+</tr>
+<tr>
+<td>36</td>
+<td>Connector</td>
+<td>A separate small install on the machine running MT5; not part of the phone app; pairing code to link it to the owner's account</td>
+<td>DECIDED (separate), PROPOSED (pairing)</td>
+</tr>
+<tr>
+<td>37</td>
+<td>Builder</td>
+<td>Another Claude builds it, ideally in Claude Code, starting with slice 1</td>
+<td>DECIDED</td>
+</tr>
+</tbody>
+</table>
+</div>
+<hr>
+<h2>2. Guardrails (never break these)</h2>
+<ol>
+<li>The AI proposes; the deterministic engine decides lot size, risk, limits and verdicts.</li>
+<li>A BLOCK is a hard lock. No override in any tone or screen.</li>
+<li>No broker connection and no order placement before Stage 4b.</li>
+<li>No profitability, win-rate or edge claims anywhere in the product.</li>
+<li>Test rules on training data, freeze thresholds, then confirm on untouched data.</li>
+<li>The AI key lives on a server, never in the phone app.</li>
+<li>The connector is read-only: no order functions in its code; investor password only; no master password stored.</li>
+<li>Gates need every timeframe in the style's stack. A missing screenshot means WAIT, never GO.</li>
+<li>A strategy can never loosen the Rulebook or the shared gates, and can never set its own risk.</li>
+</ol>
+<hr>
+<h2>3. How the app works, end to end</h2>
+<h3>3.1 The daily workflow (Plan, Check, Manage, Review)</h3>
+<p>This follows the owner's brief and the decision-making steps in the Gary Gold Legacy ebook (Appendix A7).</p>
+<ul>
+<li><strong>Plan</strong> (market preparation): look at the news calendar and sessions for the day; choose the style (Scalper or Intraday); confirm risk mode (default or Competition). Dashboard and session timer live here.</li>
+<li><strong>Check</strong> (analysis and setup validation): add a signal card or upload the screenshot set; the engine returns the verdict with every gate shown.</li>
+<li><strong>Manage</strong> (execution): on GO, the order plan shows type, entry, stop, target, lot size and expiry. The owner places it by hand. Alerts cover stop, target and session close.</li>
+<li><strong>Review</strong> (reflection): log the result, screenshots, rule-following and feelings. Pulse summarizes and spots patterns.</li>
+</ul>
+<h3>3.2 Inputs</h3>
+<ol>
+<li><strong>Manual signal card</strong> (always available).</li>
+<li><strong>Screenshot set:</strong> one screenshot per timeframe of the style (Scalper: H1, M15, M1; Intraday: H4, M15, M5). The AI reads each, the owner confirms in one tap, then the engine runs. If a timeframe is missing the verdict stays WAIT and says which one. Cross-check the set: same pair, close timestamps, consistent prices.</li>
+<li><strong>MT5 feed (Route A, Stage 4a):</strong> live bid, ask and spread; candles; symbol specs; balance, equity and server time (section 8).</li>
+</ol>
+<h3>3.3 The verdict engine (order of checks)</h3>
+<ol>
+<li><strong>Rulebook locks:</strong> daily/weekly/overall stops, trades-per-day limit, two-loss session lock, news mode, rollover block. Any hit is a BLOCK.</li>
+<li><strong>Shared gates:</strong> bias (the style's higher timeframe agrees with the trade direction), timing, and reward-to-risk of at least 1.5R net.</li>
+<li><strong>Strategy slot:</strong> the <strong>zone</strong> and <strong>trigger</strong> defined by the chosen strategy. In Stage 2 this is only the Brad Goh strategy (section 5.4).</li>
+<li><strong>Verdict:</strong> GO if everything passes; WAIT if something can still happen (no sweep yet, no confirmation yet, price not yet in the zone, a missing screenshot); BLOCK if it cannot be fixed now (bias conflict, bad window, R below 1.5, a limit hit, stop too wide for the minimum lot).</li>
+<li>Every verdict lists each check with PASS, WAIT or BLOCK and the reason.</li>
+</ol>
+<h3>3.4 Order plan and order types</h3>
+<ul>
+<li>Computed by fixed code: entry, stop, target, R, lot size from the pair profile and the risk mode, expiry, and the stop level used (farther or nearer).</li>
+<li><strong>Choice logic:</strong> limit when price is expected to retest a level (zone tap, flip zone, IFVG retest); stop for breakouts; stop-limit for a breakout with a price cap; market only when price is already at the level and confirmed. Always show the reason.</li>
+<li>Stage 2 shows the ticket only.</li>
+</ul>
+<h3>3.5 Journal, stats and Pulse</h3>
+<p>After every trade: result and R, screenshots before and after, followed-Rulebook yes/no, feeling, plus session, strategy, model and confirmation type. Stats by session, model, confirmation type and stop variant let the owner compare what works. Pulse comments and reviews (section 10).</p>
+<hr>
+<h2>4. The Rulebook (all numbers)</h2>
+<p>Machine-readable copy: Appendix B.</p>
+<p><strong>4.1 Risk</strong> [DECIDED]</p>
+<ul>
+<li>Default mode: 0.5% of equity per trade (hard cap 1%); daily loss stop 2%; weekly loss stop 5%; max 3 trades a day.</li>
+<li>Competition mode: 1% (cap 2%); daily stop 4%; overall stop 8%; max 5 trades a day; no adding to a losing trade. The stops sit inside typical contest limits (5% daily, 10% overall) so Pulse warns before disqualification.</li>
+<li>Equity: typed by the owner until the feed exists.</li>
+</ul>
+<p><strong>4.2 Sessions and time</strong> [DECIDED sessions, PROPOSED time handling]
+All four sessions. Internally UTC; sessions on their market's local clock so daylight saving is right; display in device time zone.</p>
+<p><strong>4.3 Behavior</strong> [DECIDED unless tagged]</p>
+<ul>
+<li>Two losses in a row: stop for the rest of that session (this replaced an earlier 30-minute cooldown idea). Competition mode [PROPOSED].</li>
+<li>BLOCK is a hard lock.</li>
+<li>Rulebook edits once a week; changes apply 24 hours later, so rules cannot be loosened mid-session.</li>
+</ul>
+<p><strong>4.4 News mode (gold)</strong> [DECIDED core]
+No new entries from 15 minutes before a high-impact release. Wait until the first M5 candle after it has closed. An entry unlocks only if price returns to the zone <strong>and</strong> an M1 candle closes back out of it. Guardrails [PROPOSED]: max spread, half the normal risk, a limit order at the zone, one news trade per event.</p>
+<p><strong>4.5 Review</strong> [DECIDED] The journal fields in 3.5.</p>
+<hr>
+<h2>5. The strategy system (how every strategy plugs into the app)</h2>
+<h3>5.1 How strategies fit the verdict engine [DECIDED, Option B]</h3>
+<p>Every strategy runs inside the same frame:</p>
+<div class="md-table" role="group" aria-label="Table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Part of the verdict</th>
+<th>Who defines it</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Rulebook locks (risk, stops, two-loss lock, news mode, rollover)</td>
+<td>Shared, fixed</td>
+</tr>
+<tr>
+<td>Bias gate (H1 for Scalper, H4 for Intraday)</td>
+<td>Shared, fixed</td>
+</tr>
+<tr>
+<td>Timing gate</td>
+<td>Shared, fixed</td>
+</tr>
+<tr>
+<td>Reward-to-risk of at least 1.5R net</td>
+<td>Shared, fixed</td>
+</tr>
+<tr>
+<td><strong>Zone</strong> (gate 2)</td>
+<td><strong>The strategy</strong></td>
+</tr>
+<tr>
+<td><strong>Trigger</strong> (gate 3)</td>
+<td><strong>The strategy</strong></td>
+</tr>
+<tr>
+<td>Entry order, stop and target rules</td>
+<td>The strategy, within the shared stop and target rules in 5.5</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>A strategy with no liquidity sweep (for example Madam TCE or opening range breakout) supplies its own trigger but must still pass every shared gate. Test strategies with and without the bias gate as separate versions when the source never used one. A strategy can never loosen a shared rule or set its own risk.</p>
+<p><strong>Status now:</strong> Brad Goh is <strong>ACTIVE</strong> (built in Stage 2). Callisto, Madam TCE, TCE V6.1/A3.2 and the ORB family are <strong>PARKED</strong> research candidates for Stage 3. Asian Sweep and Intraday (as a strategy) are <strong>QUEUED</strong> with no rules. None is validated.</p>
+<h3>5.2 Shared definitions (all strategies use these; change one only by creating a named variant)</h3>
+<div class="md-table" role="group" aria-label="Table" tabindex="0"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Definition</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>D1</td>
+<td>Decide only on <strong>closed</strong> bars. Never use an unfinished candle</td>
+<td>PROPOSED</td>
+</tr>
+<tr>
+<td>D2</td>
+<td><strong>Swing:</strong> a pivot with 3 bars each side on that timeframe, confirmed after the right-side bars close. <strong>Internal swing:</strong> pivot 2/2 on the entry timeframe</td>
+<td>TEST PARAM</td>
+</tr>
+<tr>
+<td>D3</td>
+<td><strong>Break/close beyond a level:</strong> a candle <strong>body</strong> closes beyond it. A wick alone is not a break unless a card says so</td>
+<td>PROPOSED</td>
+</tr>
+<tr>
+<td>D4</td>
+<td><strong>Market shift (MSS/CHOCH):</strong> after a pullback leg, a close beyond the last confirmed internal swing against that leg (for buys, above the last internal lower high)</td>
+<td>DECIDED concept</td>
+</tr>
+<tr>
+<td>D5</td>
+<td><strong>Liquidity sweep:</strong> price trades beyond a confirmed swing high/low by at least 1 tick. <strong>Sharp reaction:</strong> within 3 entry-timeframe bars a candle closes back beyond the swept level. Sensitivity variant: penetration of at least 0.10 x ATR(14)</td>
+<td>TEST PARAM</td>
+</tr>
+<tr>
+<td>D6</td>
+<td><strong>Displacement:</strong> a candle with body at least 1.5 x the average body of the previous 10 candles, closing beyond the prior swing</td>
+<td>TEST PARAM</td>
+</tr>
+<tr>
+<td>D7</td>
+<td><strong>Order block (OB):</strong> the last opposing candle (full high-low) before the displacement leg</td>
+<td>DECIDED concept</td>
+</tr>
+<tr>
+<td>D8</td>
+<td><strong>FVG:</strong> three closed candles where candle 3's low is above candle 1's high (bullish) or candle 3's high is below candle 1's low (bearish). Valid until a candle body closes through it</td>
+<td>DECIDED concept</td>
+</tr>
+<tr>
+<td>D9</td>
+<td><strong>IFVG:</strong> an FVG closed through by a candle body; it then acts as a zone the other way; entry on a retest of its near edge</td>
+<td>DECIDED concept</td>
+</tr>
+<tr>
+<td>D10</td>
+<td><strong>Flip zone:</strong> a zone price reacted from, then closed through (beyond its far edge) as part of a market shift; it is then used the other way</td>
+<td>PROPOSED</td>
+</tr>
+<tr>
+<td>D11</td>
+<td><strong>Extreme vs near zone:</strong> the extreme zone sits at the origin of the structure break; a near zone is closer to price inside the leg. When they overlap, prefer the extreme zone</td>
+<td>DECIDED</td>
+</tr>
+<tr>
+<td>D12</td>
+<td><strong>Zone tap and age:</strong> record only the first tap. A zone expires after 24 bars of its own timeframe or when a body closes through its far edge</td>
+<td>TEST PARAM</td>
+</tr>
+<tr>
+<td>D13</td>
+<td><strong>Protected high/low:</strong> a swing that swept liquidity and then led to a move</td>
+<td>PROPOSED</td>
+</tr>
+<tr>
+<td>D14</td>
+<td><strong>Stop buffer:</strong> max(2 x current spread, 0.10 x ATR(14) on the entry timeframe)</td>
+<td>TEST PARAM</td>
+</tr>
+<tr>
+<td>D15</td>
+<td><strong>Target:</strong> the next opposing zone or structural swing on the entry timeframe or one above (Scalper: M1 or M5; Intraday: M5 or M15); beyond entry and not already traded through</td>
+<td>PROPOSED</td>
+</tr>
+<tr>
+<td>D16</td>
+<td><strong>R and costs:</strong> always net of spread, commission and slippage</td>
+<td>DECIDED</td>
+</tr>
+<tr>
+<td>D17</td>
+<td>Risk, sizing and limits come from the Rulebook only</td>
+<td>DECIDED</td>
+</tr>
+</tbody>
+</table>
+</div>
+<h3>5.3 Timeframes and bias</h3>
+<ul>
+<li><strong>Styles</strong> [DECIDED]: Scalper = H1 bias, M15 zone, M1 entry. Intraday = H4 bias, M15 zone, M5 entry. The owner picks the style per signal card.</li>
+<li><strong>Bias rule:</strong> the most recent close beyond a swing on the bias timeframe defines the direction. Trade only that way. If the entry timeframe conflicts with the bias timeframe, BLOCK. This follows both Brad Goh (&quot;if lower and higher timeframes disagree, skip&quot;) and the Gary Gold Legacy ebook (&quot;higher timeframe gives the true trend; lower timeframes show pullbacks&quot;).</li>
+<li><strong>Flag [OPEN]:</strong> the Gary ebook says to pick one consistent chain of timeframes (Group A: Monthly, Daily, H1, M15; Group B: Weekly, H4, M30, M5) and not to switch randomly. The Intraday stack (H4, M15, M5) mixes the two groups, and M1 is in neither. The stacks are the owner's choice and stay; the owner may want to confirm.</li>
+</ul>
+<h3>5.4 Zones</h3>
+<ul>
+<li><strong>Valid types</strong> [DECIDED]: order block, FVG (best inside or near an order block), flip zone, support/resistance flip (resistance that broke and now supports, or the reverse).</li>
+<li>Zones are <strong>areas, not exact lines</strong>, and they can trap by breaking slightly before the real move (Gary ebook, Brad Goh inducements). Draw them as ranges.</li>
+<li>A zone is higher quality when it fits the bias direction and has liquidity near it (Brad Goh).</li>
+<li>Gary's other zone sources, <strong>not in v1</strong>: supply/demand variants (demand, retest demand, drop-base-rally, rally-base-drop), trendline zones, and chart-pattern zones (head and shoulders, double top/bottom, triangles, rectangles, &quot;Quasimodo&quot;). [OPEN: whether any are added later]</li>
+<li>Gary's &quot;house&quot; (under 50 pips) and &quot;kingdom&quot; (over 50 pips) zone sizes are reference only. A wide zone means a wide stop, which the stop-too-wide BLOCK already covers.</li>
+</ul>
+<h3>5.5 ACTIVE strategy: Brad Goh core</h3>
+<p><strong>Source:</strong> four Brad Goh lessons (liquidity and inducements; entry models; stop loss and take profit; the A+ five golden rules) plus the owner's &quot;Brad Goh SMC/ICT terms&quot; note (Appendix A3 and A4).
+<strong>Idea:</strong> trade with the higher-timeframe bias from a zone, but only after a liquidity sweep and a confirmation that the pullback is over. He teaches that obvious patterns are traps (inducements); smart money sweeps their stops first.</p>
+<p><strong>How his five golden rules map to our gates</strong></p>
+<div class="md-table" role="group" aria-label="Table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Brad's rule</th>
+<th>Our gate</th>
+<th>Note</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1 Bias alignment</td>
+<td>Gate 1, shared</td>
+<td>Lower and higher timeframes must agree, else stay out</td>
+</tr>
+<tr>
+<td>2 High-probability zone: fits the trend, has liquidity near it, price is <strong>inside</strong> it</td>
+<td>Gate 2, strategy zone</td>
+<td>&quot;Near the zone&quot; does not count</td>
+</tr>
+<tr>
+<td>3 Liquidity sweep plus market shift</td>
+<td>Gate 3, strategy trigger</td>
+<td>&quot;No liquidity sweep, no entry&quot;</td>
+</tr>
+<tr>
+<td>4 Timing in a kill zone</td>
+<td>Gate 4, shared</td>
+<td>His is a London window; the owner chose all four sessions with blocks and per-session tags</td>
+</tr>
+<tr>
+<td>5 Reward-to-risk at least 2R</td>
+<td>Gate 5, shared</td>
+<td>Owner chose <strong>1.5R</strong> minimum; Brad's number is 2R</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><strong>Sequence (buy shown, sell mirrors)</strong></p>
+<ol>
+<li><strong>Bias:</strong> per 5.3.</li>
+<li><strong>Zone:</strong> an M15 zone in the bias direction (types in 5.4). Prefer the extreme zone (D11).</li>
+<li><strong>Tap:</strong> price enters the zone (first tap only, D12). Only then switch to the entry timeframe.</li>
+<li><strong>Sweep:</strong> on the entry timeframe, price sweeps a swing low formed during the pullback (D5) with a sharp reaction.</li>
+<li><strong>Confirmation</strong> (either; tag which) [DECIDED]:
+<ul>
+<li><strong>Market shift (D4):</strong> an entry-timeframe close above the last internal lower high.</li>
+<li><strong>IFVG (D9):</strong> a bearish FVG from the pullback leg is closed through by a bullish body close.</li>
+</ul>
+</li>
+<li><strong>Entry models and orders</strong> [DECIDED models, PROPOSED order details]:
+<ul>
+<li><strong>Flip entry:</strong> limit at the near edge of the flip zone after the shift. The idea: a zone failed (a &quot;failed reaction&quot;) and the other side took control.</li>
+<li><strong>Market shift entry:</strong> limit at the near edge of the entry-timeframe zone (OB or FVG) that caused the shift.</li>
+<li><strong>IFVG entry:</strong> limit at the near edge of the inverted FVG on retest.</li>
+<li>Default is <strong>conservative</strong> (after confirmation). <strong>Aggressive</strong> (limit at the zone on first tap) is a separate test variant, allowed only when internal structure agrees.</li>
+</ul>
+</li>
+<li><strong>Stop</strong> [DECIDED]: the <strong>farther</strong> of the sweep extreme and the zone's far edge, plus D14. Test variant: the nearer level. Brad's lessons: stop where the idea is proven wrong (a protected high/low, or a few pips beyond the zone), not so tight that a wick takes it out.</li>
+<li><strong>Target:</strong> D15, at least 1.5R net. One target in v1. Brad's lessons: do not target a bigger timeframe's level than your entry timeframe or one above.</li>
+<li><strong>Cancel an unfilled order if:</strong> a body closes through the zone's far edge; a body closes beyond the sweep extreme; there is no pullback after the shift (skip the trade); the zone expires; the order is unfilled after 12 entry-timeframe bars [TEST PARAM]; or a news or rollover block starts.</li>
+<li><strong>If the shift fails</strong> (a false breakout), do nothing; wait for the next sweep and a new shift.</li>
+<li><strong>Never chase price.</strong> Let it come to the zone.</li>
+</ol>
+<p><strong>Brad's no-trade conditions, as our verdicts</strong></p>
+<ul>
+<li>Bias not aligned: BLOCK. Price in the middle of nowhere: WAIT. No sweep or no shift: WAIT. Reward-to-risk too small, or no clear stop or target: BLOCK.</li>
+<li>He grades A+ (all five) and A (meets the plan but misses a trigger) and skips B and C. We require all five for GO, so every GO is A+.</li>
+<li>His optional tiered sizing (0.5% on A, 1% on A+) is <strong>not used</strong> (decision 27). His non-negotiables are already Rulebook rules: never size up to recover losses; respect the daily limits.</li>
+</ul>
+<p><strong>Journal tags:</strong> model (flip | shift | ifvg), entry mode, stop variant, session.</p>
+<p><strong>Separate test versions</strong>
+V1 baseline: conservative entry, farther stop, market-shift confirmation. V2: IFVG confirmation only. V3: aggressive entry. V4: nearer stop. V5: extreme zone only vs near zones allowed.</p>
+<p><strong>Frozen baseline from the owner's note (for comparison, kept separate):</strong> M15 context, M5 sweep and market shift, entry on a retest of the M5 zone that caused the shift, M1 as a sensitivity variant, stop beyond the sweep extreme or zone far edge (whichever is farther), nearest-structure target vs fixed 2R, and minimum reward-to-risk tested at 1.5R and 2R. Log every gate's timestamp and level, the skipped reason, entry/stop/target, net R after costs, session, spread, slippage and outcome.</p>
+<p><strong>Open parameters:</strong> D2, D5, D6, D12, D14 and the 12-bar fill window. The source gives no numbers for sweep size, displacement or zone age.
+<strong>Evidence:</strong> the lessons show examples, not statistics. Never display a probability or a win rate.</p>
+<h3>5.6 PARKED strategies (Stage 3; keep each separate; never blend)</h3>
+<p><strong>A. Callisto M15-to-M1.</strong> <em>Idea:</em> an M15 FVG tap, then an M1 structure change, then a retest entry. <em>Zone:</em> an M15 FVG in the intended direction (which FVG is eligible is OPEN; baseline: the most recent unmitigated one [TEST PARAM]). <em>Tap:</em> first tap only. <em>Trigger:</em> an M1 candle <strong>body close</strong> beyond the latest confirmed opposing swing. <em>Entry:</em> limit at the broken M1 level on its retest; cancel if M1 structure invalidates first or the retest window expires (baseline 15 M1 bars [TEST PARAM]). <em>Stop:</em> beyond the setup's structural invalidation extreme plus D14. <em>Target:</em> baseline fixed 2R; variants 1.5R and 3R; a fixed-R exit vs the next opposing liquidity level is OPEN. <em>Sessions:</em> tag Asia, London and New York overlap with an explicit time zone and daylight-saving conversion; test by session first. <em>Separate versions:</em> the order-block version; the 5M-confirmation version; M15 break/CHOCH plus 3M/5M engulfing; M1 FVG/IFVG retest as an alternative to the CHOCH-level retest. Run the baseline with and without the bias gate. <em>Test risk:</em> the source's 0.25% is for tests only; the Rulebook governs. <em>Evidence:</em> no verified win rate; the sources show claimed outcomes only. Its M1 IFVG idea is what became the IFVG confirmation in decision 21.</p>
+<p><strong>B. Madam TCE original (proxy-sourced).</strong> <em>Source:</em> the Madam TCE index, reconstructed from saved video notes. Her original reference is insufficient, so the gaps are filled from two related YouTube tutorials as <strong>stand-ins</strong>; anything from them is a proxy rule and must be labeled that way in the app and journal. <em>Core:</em> on a clean H1 chart mark clear support/resistance swings; resistance breaks upward and the broken level becomes demand (buys), or support breaks downward and becomes supply (sells); draw the aligned trendline (rising into demand, falling into supply); the setup is price returning to the flipped zone <strong>where it meets the trendline</strong>. <em>Zone width:</em> OPEN; baseline level +/- 0.25 x ATR(14) on H1 [TEST PARAM]. <em>Entry/stop/target:</em> not in her notes; stand-in baseline: limit at the confluence, stop beyond the zone's far edge plus D14, target the next opposing S/R on H1 or M30 [PROPOSED]. <em>Separate versions:</em> close-break vs wick-break (baseline close-break); the M15 adaptation (FIXED3 is the latest named version, the team's own, not her proven timeframe); optional M1/M3 confirmation (an implementation addition). <em>Fit:</em> zone = flipped S/R; no sweep, so its retest replaces gate 3; bias gate applies.</p>
+<p><strong>C. TCE Scalper V6.1 / A3.2 (research EA).</strong> <em>Rules as ported (V6.1):</em> bias from H1, M30 and M15 pivots (3 bars each side), default filter &quot;H1 and M15 do not conflict&quot;; M5 point of interest where an M5 close beyond the last M5 swing creates a zone of 0.50 price units either side of the broken level, expiring after 120 minutes with a 45-minute retest window; lifecycle: price leaves the zone, returns to touch it, an M5 close through it invalidates it; M1 confirmation inside the retest (MSS, CHOCH, engulfing, displacement, rejection wick or FVG; one event is enough in the BALANCED profile); stop at the latest M1 swing plus a 10-pip buffer (valid 50 to 150 pips, else a 100-pip fallback); half closes at 1.5R, the rest locks +0.5R, final target 3R; one position at a time; BALANCED, STRICT and DIAGNOSTIC profiles; session filters. <em>Result (not an edge):</em> about 181 entries over about 3.5 months, +$282 (+2.8%), profit factor 1.06, max equity drawdown 6.99%, entry win rate about 41%, average winner about 1.5R; the first week (11 entries) was a small-sample high; parity with the Pine script is unverified. <em>Queued tests, one at a time (train Aug 1 to Sep 30, holdout Oct 1 to Nov 13):</em> STRICT with 2 confirmations; H1 and M15 must agree; London and New York only; first target at 1.2R. <em>A3.2 ideas not in the EA:</em> a stop anchored to a confirmed higher-timeframe pivot with a 2-tick buffer; a room-to-target check; a two-entry scale-in. <strong>Do not build the scale-in</strong> without owner approval (conflicts with &quot;no adding to losers&quot;). The partial exit conflicts with the single-target v1, so keep it research-only.</p>
+<p><strong>D. Opening range breakout family.</strong> All variants anchor on the <strong>9:30 New York open</strong>, which is unproven for gold and forex [OPEN]. Run each at 9:30 New York <strong>and</strong> the London open as separate versions.</p>
+<ul>
+<li><em>D1, 30-minute ORB engine</em> (a seller's tool; no results shown): range = high/low of the 9:30 to 10:00 candle; a 5-minute close beyond it is &quot;pending&quot;; confirmed when price retests the breakout level on the 5-minute chart; volume filter at least 1.5 x the 20-period average; stop at the opposite end of the range; target at least 1:2 or the range's measured move. Later additions, each a separate version: H1 EMA50 and H4 EMA200 alignment; block if the pair used over 90% of its 14-day average range; RSI(14) above 45 for longs (no short mirror given, OPEN); 1.618 extension target; a 0 to 100 confidence score.</li>
+<li><em>D2, 15-minute ORB:</em> first 15-minute candle (9:30 to 9:45); a close beyond it, go that way; stop on the other side; 1.5R. The video's own gold test: 2 wins and 5 losses over 8 days. Suggested fixes, each a version: only with the 15m or 1H bias; trade the re-entry after a fakeout; add structure, sweep, trendline or Fibonacci confirmation.</li>
+<li><em>D3, 5-minute range with a 1-minute break and retest:</em> first 5-minute candle (9:30 to 9:35); on the 1-minute chart a break with displacement, a retest of the level, and a strong confirmation candle; no retest or no reaction means no trade; stop just beyond the level; at least 2R. Claimed SPY result: 11 wins in 12 trades in a month, a tiny hand-marked sample.</li>
+<li><em>D4, the repo's ORB:</em> an opening-range scan, an entry check on the first 5-minute close beyond the range, an exit planner with stops from the opening range (middle, low, fixed, percent, ATR) and R targets, and a 10,000-run simulation (section 9).</li>
+<li><em>Fit:</em> bias gate required; timing is the strategy's own window (for example the first 2 hours after the anchor); at least 1.5R. Volume for gold and forex is tick volume only.</li>
+</ul>
+<p><strong>E. QUEUED, no rules:</strong> <strong>Asian Sweep</strong> and <strong>Intraday (as a strategy)</strong>, both from the sponsor brief. Intraday-the-strategy is not the Intraday style in decision 18. Both need a source or rules from the owner [OPEN].</p>
+<h3>5.7 Strategy comparison</h3>
+<div class="md-table" role="group" aria-label="Table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Strategy</th>
+<th>Status</th>
+<th>Timeframes it needs</th>
+<th>Trigger</th>
+<th>Has a sweep?</th>
+<th>Source quality</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Brad Goh core</td>
+<td>ACTIVE</td>
+<td>Style stack (H1/M15/M1 or H4/M15/M5)</td>
+<td>Market shift or IFVG after a sweep</td>
+<td>Yes</td>
+<td>Four lessons, examples only</td>
+</tr>
+<tr>
+<td>Callisto</td>
+<td>PARKED</td>
+<td>M15 + M1</td>
+<td>M1 CHOCH body close + retest</td>
+<td>No</td>
+<td>Public examples, no stats</td>
+</tr>
+<tr>
+<td>Madam TCE</td>
+<td>PARKED</td>
+<td>H1 (M15 adaptation)</td>
+<td>Retest at zone + trendline</td>
+<td>No</td>
+<td>Insufficient; proxy tutorials</td>
+</tr>
+<tr>
+<td>TCE V6.1/A3.2</td>
+<td>PARKED</td>
+<td>H1, M30, M15, M5, M1</td>
+<td>M1 confirmation in an M5 retest</td>
+<td>No</td>
+<td>Backtest near breakeven</td>
+</tr>
+<tr>
+<td>ORB family</td>
+<td>PARKED</td>
+<td>Range candle + M5/M1</td>
+<td>Range break + retest</td>
+<td>No</td>
+<td>Tiny samples</td>
+</tr>
+<tr>
+<td>Asian Sweep, Intraday</td>
+<td>QUEUED</td>
+<td>Unknown</td>
+<td>Unknown</td>
+<td>Unknown</td>
+<td>None</td>
+</tr>
+</tbody>
+</table>
+</div>
+<h3>5.8 How a strategy is admitted (Stage 3)</h3>
+<p>Written rules in the card shape: status; source; one-line idea; styles; zone; trigger; entry order; stop; target; cancel conditions; journal tags; separate test versions; open parameters; evidence; fit. One version per open choice. Thresholds frozen on training data. Pass on untouched data after spread, commission and slippage with <strong>profit factor at least 1.3, at least +0.15R per entry, at least 60 entries, and drawdown under about 6%</strong>. If nothing passes, rework the entry logic; do not go live.</p>
+<hr>
+<h2>6. Screens and the sponsor brief's feature list</h2>
+<p><strong>Mockup (dark, mobile, three screens):</strong> <a href="https://claude.ai/artifact/52pa38TwXH2fyUPJKMnbfb">https://claude.ai/artifact/52pa38TwXH2fyUPJKMnbfb</a></p>
+<ul>
+<li><strong>Signal inbox:</strong> pending cards with GO/WAIT/BLOCK, session tile, daily-risk bar, bottom tabs (Inbox, Plan, Journal, Pulse).</li>
+<li><strong>Check a chart:</strong> style toggle, one upload slot per required timeframe, what the AI read for the owner to confirm, live price vs screenshot price, a Pulse note on confidence and what is missing.</li>
+<li><strong>Verdict and order plan:</strong> the five gates each with PASS/WAIT/BLOCK, the order plan (type, entry, stop, target, lot size, why a limit), a Pulse comment in Gentle tone, Mark taken and Skip.</li>
+<li><strong>Not mocked yet:</strong> Plan, Journal, Pulse tab, Rulebook editor, Settings (balance, pair profiles, connector pairing). Design them in the same style.</li>
+</ul>
+<p><strong>The sponsor brief's early-version feature list, mapped</strong></p>
+<div class="md-table" role="group" aria-label="Table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Brief feature</th>
+<th>Where it lives in this plan</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Dashboard</td>
+<td>Signal inbox plus session and daily-risk tiles</td>
+</tr>
+<tr>
+<td>Session timer</td>
+<td>Plan tab; alerts (section 9)</td>
+</tr>
+<tr>
+<td>Checklist</td>
+<td>The gates list on the verdict screen</td>
+</tr>
+<tr>
+<td>Trade Planner / Builder</td>
+<td>Order plan</td>
+</tr>
+<tr>
+<td>Signal Mode</td>
+<td>Signal inbox (manual, screenshot, MT5 sources)</td>
+</tr>
+<tr>
+<td>Risk Manager</td>
+<td>Rules engine and lot sizing</td>
+</tr>
+<tr>
+<td>Manual/offline journal</td>
+<td>Journal (works offline)</td>
+</tr>
+<tr>
+<td>AI review</td>
+<td>Pulse review of the day and of patterns</td>
+</tr>
+<tr>
+<td>Discipline tools</td>
+<td>Locks, two-loss lock, rollover/news blocks, weekly edit lock</td>
+</tr>
+<tr>
+<td>Challenges</td>
+<td><strong>[OPEN] not discussed in planning</strong></td>
+</tr>
+<tr>
+<td>Progress statistics</td>
+<td>Journal stats by session, model, confirmation and stop variant</td>
+</tr>
+</tbody>
+</table>
+</div>
+<hr>
+<h2>7. Screenshot analysis module</h2>
+<ul>
+<li>Flow: the owner uploads <strong>one screenshot per timeframe</strong> of the chosen style; the AI proposes structured values; the owner confirms in one tap; then the rules engine runs. [DECIDED]</li>
+<li>The AI returns a <strong>proposal only</strong>: pair, timeframe, visible price levels, zones, sweep, confirmation. It never computes size or risk.</li>
+<li>Show what was detected, a confidence level, and what could not be seen. If something is unreadable, say so; do not guess.</li>
+<li>All required timeframes are mandatory; if one is missing, hold the verdict at WAIT and name it. Optional context screenshots (for example D1) are allowed.</li>
+<li><strong>Cross-check the set:</strong> the same pair on every screenshot, timestamps close together, prices consistent across timeframes. If they disagree, ask for a re-upload. [PROPOSED]</li>
+<li>With a live price available, compare it with the screenshot price and warn if it moved.</li>
+<li>Online context (news, calendar) comes from web search on the backend, or from MT5's built-in economic calendar via an EA once the feed exists (builder to verify). Do not scrape TradingView.</li>
+<li>Works for any pair through pair profiles (section 11).</li>
+<li>Upside for later: with live candles, bias, zones, sweeps and shifts could be computed in fixed code, making screenshots a second opinion. That is extra build work, kept for after Stage 3.</li>
+</ul>
+<hr>
+<h2>8. MT5 live data: Route A (free) [DECIDED]</h2>
+<p><strong>Flow:</strong> broker server, then an MT5 terminal logged in on the owner's Windows PC or VPS (investor password), then a small connector beside it, then the RYTHMX server, then the app. The connector only sends data out. Nothing comes back to it.</p>
+<p><strong>May read (all read-only):</strong></p>
+<ul>
+<li>Market data for any symbol the broker offers: bid, ask and spread tick by tick, candles on all timeframes from M1, recent ticks, tick volume.</li>
+<li>Symbol specs: decimals, contract size, tick size and value, minimum and maximum lot, lot step, stop levels, trading hours. These replace manual pair profiles.</li>
+<li>Account: balance, equity, margin, free margin, currency, leverage, server name and server time (gives the broker time offset).</li>
+<li>Positions, pending orders and closed deals, to pre-fill the journal's results and R. Screenshots, feelings and &quot;followed the Rulebook&quot; stay manual.</li>
+<li>Optional: MT5's built-in economic calendar via an EA (builder to verify).</li>
+</ul>
+<p><strong>Must never:</strong> contain any order function; use or store the master password; store the account holder's name or personal details.</p>
+<p><strong>Behavior:</strong> symbols must be visible in Market Watch; handle broker-specific names (for example XAUUSD.x). If the machine or connector goes offline, show &quot;feed offline&quot; and block GO; data older than a set number of seconds also blocks GO. On first run download candle history. Throttle the tick stream. The same account can be logged in on other devices; confirm with the broker.</p>
+<p><strong>The connector is not part of the phone app</strong> [DECIDED]. Phone apps cannot read each other's data; the RYTHMX app cannot connect to the MT5 phone app and no permission prompt exists for it. The connector is a separate small install on the machine that runs the full MT5 terminal. The app only talks to the RYTHMX server. The owner's MT5 phone app keeps working independently. <strong>Pairing</strong> [PROPOSED]: the connector shows a short code or QR; the owner enters it once in the app to link it to their account; no MT5 password is ever typed into the app. Without an always-on Windows machine the app still works in manual and screenshot mode.</p>
+<p><strong>Connector type:</strong> the Python MetaTrader5 package (Windows only, as far as known) or a read-only EA that posts data with WebRequest. The builder proposes; the owner approves. [OPEN]</p>
+<p><strong>Route B (later): MetaApi.</strong> A cloud service that hosts the terminal. It has a free tier for testing and personal use, but the size is unclear in the sources checked (up to 2 accounts in one, a single demo account in another), and one 2026 article lists paid plans from about $15 a month per account. Check its pricing before relying on it. It holds the owner's broker login, so use the investor password. Do not build it now.</p>
+<p><strong>Owner setup (Route A):</strong> a free demo MT5 account; MT5 installed on a Windows PC or VPS and left open; the connector the builder supplies; a free-tier host for the relay server (current free tiers not verified).</p>
+<hr>
+<h2>9. Reuse: the day-trader-skill repo (GitHub)</h2>
+<p>Repo: <a href="https://github.com/Jakeschincariol/day-trader-skill">https://github.com/Jakeschincariol/day-trader-skill</a> (11 Claude skills, MIT licence; keep the notice). Standard-library Python plus skill instructions. Its data sources are US-stock oriented (Yahoo, Nasdaq Trader, SEC, House Clerk) and its broker skill targets Alpaca. A light review found only public-data reads and one <code>pdftotext</code> call; only the broker skill can place orders and needs an explicit yes. <strong>Port the logic into RYTHMX modules; do not install it as skills.</strong></p>
+<div class="md-table" role="group" aria-label="Table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Repo skill (key functions)</th>
+<th>RYTHMX use</th>
+<th>Stage</th>
+<th>Adaptation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>trader-risk (<code>check</code>, <code>window_check</code>, <code>day_trades</code>)</td>
+<td>Rules engine limits: stops, trades per day, reward-to-risk, window, size</td>
+<td>2</td>
+<td>Drop the pattern-day-trader guard; add the two-loss lock, weekly stop, Competition mode</td>
+</tr>
+<tr>
+<td>trader-budget (<code>size_trade</code>, <code>shares_for</code>, <code>bracket_order</code>, <code>allocate</code>)</td>
+<td>Lot sizing and order ticket</td>
+<td>2</td>
+<td>Shares become lots: contract size, step, minimum lot from pair profiles</td>
+</tr>
+<tr>
+<td>trader-exit (<code>parse_stop</code>, <code>parse_target</code>, <code>compute</code>)</td>
+<td>Stop and target engine</td>
+<td>2</td>
+<td>Add the farther/nearer stop rule and the 1.5R minimum</td>
+</tr>
+<tr>
+<td>trader-alerts (<code>validate</code>, <code>active</code>, <code>ring_time</code>, <code>market_status</code>)</td>
+<td>Session timer; stop, target and close alerts</td>
+<td>2</td>
+<td>Local notifications; sessions per section 4.2</td>
+</tr>
+<tr>
+<td>trader-time-machine (<code>build_pool</code>, <code>simulate</code>, <code>history_replay</code>)</td>
+<td>Strategy validation helper</td>
+<td>3</td>
+<td>Needs MT5 bars, not Yahoo. It resamples recent candles, so it is a reality check, not proof, and does not fix selection bias</td>
+</tr>
+<tr>
+<td>trader-entry (<code>check</code>, <code>watch</code>)</td>
+<td>Watcher for pending setups</td>
+<td>4a</td>
+<td>Needs the live feed</td>
+</tr>
+<tr>
+<td>trader-broker (<code>plain</code>, <code>max_loss</code>, <code>parse_yes</code>, <code>status_of</code>)</td>
+<td>Order confirmation pattern</td>
+<td>4b</td>
+<td>Alpaca-specific: rewrite for MT5; keep &quot;no order without an exact yes&quot; and the plain-language order summary</td>
+</tr>
+<tr>
+<td>Shared helpers (market time, calendar, JSON, order fingerprint)</td>
+<td>Time and storage utilities</td>
+<td>2</td>
+<td>UTC and market-local session clocks</td>
+</tr>
+<tr>
+<td>trader-scanner, trader-news, trader-analyst, trader-pelosi</td>
+<td>Not in v1</td>
+<td>later</td>
+<td>US-stock data; gold news comes from an economic calendar</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>The repo's ORB is strategy card 5.6 D4. Its other scanner labels (20-day closing-high breakout, bull flag, reclaimed 20-day average, oversold, oversold bounce) are daily-chart stock scans, not part of v1. Port the repo's tests with the logic and add the scenario suite in section 12.</p>
+<hr>
+<h2>10. Pulse</h2>
+<ul>
+<li><strong>Tones</strong> [DECIDED]: Gentle (default), Coach, Commander. Tone changes wording only, never rules or verdicts [PROPOSED]. Example, a BLOCK after two losses: <em>Gentle:</em> &quot;That's two losses in a row, so your Rulebook has paused trading for this session. Step away, look back over both trades, and come back fresh at the next session.&quot; <em>Coach:</em> &quot;Two losses, session over. Log both trades now and note what you'd change.&quot; <em>Commander:</em> &quot;Locked. Two losses in a row means you're done for this session. Close the charts and write up the trades.&quot;</li>
+<li><strong>Pulse never</strong> [DECIDED, all six]: (1) override or soften a BLOCK; (2) calculate lot size or risk itself; (3) promise or hint at outcomes; (4) encourage revenge trading, chasing, or sizing up after a loss; (5) act more certain about a screenshot than it is; (6) place or change orders before Stage 4b.</li>
+<li><strong>Pulse may proactively</strong> [PROPOSED]: warn before a limit is reached; flag when the owner logs &quot;angry&quot; or &quot;rushed&quot; before an entry; summarize the day and review patterns in the journal.</li>
+<li>Brief concepts to keep: revenge-trading detection, trade-health review, drawdown breaker, cooldown (now the two-loss session lock).</li>
+</ul>
+<hr>
+<h2>11. Pair profiles [OPEN: first pairs]</h2>
+<p>Read from the broker automatically once the feed exists; entered by hand before that. Per pair: contract size, minimum lot and step, decimals, typical spread, value per 1.0 lot per price unit, session notes, stop buffer inputs. Gold example: 100 oz per lot, 0.01 step. Gold is first; the owner will name the others. Do not guess contract specs.</p>
+<hr>
+<h2>12. Stages and acceptance tests [DECIDED]</h2>
+<div class="md-table" role="group" aria-label="Table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Stage</th>
+<th>Work</th>
+<th>Gate</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Discovery and requirements</td>
+<td>Sponsor agrees scope, user, priorities, success measures</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Prototype: Rulebook, signal inbox, manual cards, screenshot set analysis, order ticket, journal, Pulse</td>
+<td>Tests below</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Strategy integration, one at a time</td>
+<td>Written rules and a pass on untouched data</td>
+</tr>
+<tr>
+<td>4a</td>
+<td>Read-only MT5 feed, Route A</td>
+<td>No order functions (reviewed); investor password only; stale data blocks GO; demo account</td>
+</tr>
+<tr>
+<td>4b</td>
+<td>Execution through the EA</td>
+<td>Security review; 2 to 4 weeks on a demo account that allows EAs</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>If the sponsor allows, build 4a right after the first Stage 2 slice [PROPOSED]: it also fills pair profiles, balance and the broker time offset.</p>
+<p><strong>Stage 2 tests</strong></p>
+<ul>
+<li>The rules engine passes the scenario suite with 100% correct GO/WAIT/BLOCK: two-loss lockout, daily stop, news window, R under 1.5, bias conflict, stop on the wrong side, stop too wide for the minimum lot, missing timeframe screenshot.</li>
+<li>Lot sizing matches a hand calculation exactly for gold and one other pair.</li>
+<li>No UI path overrides a BLOCK; the weekly Rulebook edit lock with the 24-hour delay works.</li>
+<li>The screenshot module reads pair, timeframe and price correctly on at least 9 of 10 test sets (a full set of timeframes per setup), says so when it cannot read, and matches the owner's verdict on at least 70% to start.</li>
+<li>The journal works offline and captures all required fields.</li>
+<li>It runs in a phone browser and on desktop, and is installable.</li>
+</ul>
+<p><strong>Stage 3:</strong> each strategy passes section 5.8 on untouched data, thresholds frozen first.
+<strong>Stage 4a:</strong> live price, spread, candles, symbol specs, balance and server time for gold and two other pairs from a demo account; the offline state shows and blocks GO; stale data blocks GO; pair profiles and broker offset fill in automatically.
+<strong>Stage 4b:</strong> only after a security review and a demo period; the EA refuses any order the Rulebook has blocked; there is a kill switch.</p>
+<hr>
+<h2>13. Open items (ask the owner; do not assume)</h2>
+<ol>
+<li><strong>Test screenshot sets:</strong> 10 to 20 real setups across several pairs, each a full set of screenshots (one per timeframe of its style), each with the owner's verdict (GO, WAIT, BLOCK or no-trade) and the entry, stop and target they would use.</li>
+<li><strong>First pairs</strong> besides gold and their contract specs.</li>
+<li><strong>Does a current RYTHMX repository or Pulse code exist?</strong> The brief says none was verified. Start fresh or build on it?</li>
+<li><strong>Sponsor approval</strong> of the Stage 4a/4b split (the brief tied MT5 to Stage 4).</li>
+<li><strong>Asian Sweep and Intraday (strategy):</strong> sources or rules.</li>
+<li><strong>Madam TCE:</strong> her original recording or notes to replace the stand-in rules; confirm wick vs close, zone width, entry detail.</li>
+<li><strong>Route A setup:</strong> a Windows PC or VPS; a free-tier host for the relay server; which demo broker account; connector type.</li>
+<li><strong>Confirm the PROPOSED items:</strong> all five gates required, the WAIT/BLOCK split, timing-gate details, the target rule, news guardrails, Pulse extras, the two-loss rule in Competition mode, the time handling, the order-type logic, the strategy statuses in section 5.1, pairing code.</li>
+<li><strong>Hosting and cost</strong> for the backend and AI usage, free tier first.</li>
+<li><strong>Ebook content:</strong> whether to add any of it later (chart-pattern zones, trendline zones, supply/demand variants). The ebook's small-account lot table with &quot;layering&quot; (adding positions) is <strong>not adopted</strong>: it conflicts with the Rulebook. Also the timeframe-group note in 5.3.</li>
+<li><strong>Challenges feature</strong> from the brief (not discussed).</li>
+<li><strong>ORB anchors:</strong> approve running the 9:30 New York and London anchors as separate versions.</li>
+<li><strong>Competition mode details:</strong> whether any other contest rule (for example no EAs) changes behavior.</li>
+</ol>
+<hr>
+<h2>14. Glossary</h2>
+<ul>
+<li><strong>R:</strong> the amount risked on a trade; a profit of 1.5R is 1.5 times the risk.</li>
+<li><strong>Market shift (MSS/CHOCH):</strong> a candle closes beyond the last internal swing, signalling a change of direction.</li>
+<li><strong>Liquidity sweep:</strong> price runs through an obvious high or low where stops sit, then reacts the other way. <strong>Liquidity</strong> is those resting orders.</li>
+<li><strong>Inducement:</strong> an obvious pattern or level that tempts early entries before a sweep.</li>
+<li><strong>Order block:</strong> the last opposing candle or range before a displacement. <strong>Displacement:</strong> a strong, fast move that breaks structure.</li>
+<li><strong>FVG / IFVG:</strong> a three-candle gap; an FVG that price closes through, which then acts the other way.</li>
+<li><strong>Flip zone:</strong> a zone that failed to hold and was then used the other way. <strong>Failed reaction:</strong> price reacts from a zone but not enough to continue.</li>
+<li><strong>Extreme vs near zone:</strong> the outer zone at the origin of the move vs a closer one inside it.</li>
+<li><strong>Protected high/low:</strong> a swing that swept liquidity and led to a move.</li>
+<li><strong>Support/resistance flip (RBS/SBR):</strong> resistance becomes support after a break, or support becomes resistance (Appendix A7).</li>
+<li><strong>POI (point of interest):</strong> a zone where a reaction is expected. <strong>Mitigation:</strong> price returning to a zone.</li>
+<li><strong>Kill zone:</strong> a high-activity time window.</li>
+<li><strong>Internal vs swing structure:</strong> small-scale structure inside a larger range vs the range's main highs and lows.</li>
+<li><strong>Bias:</strong> the direction the higher timeframe favors.</li>
+</ul>
+<hr>
+<h2>Appendix A: Source digests (condensed; the builder does not need the original files)</h2>
+<p>These keep each source's rules and its own cautions. They are research inputs, not validated rules. Section numbers point to where each is used.</p>
+<h3>A1. Sponsor brief (28 Nov 2026)</h3>
+<ul>
+<li><strong>Decision requested:</strong> approve Stage 1 app discovery and requirements, then planning for a non-broker-connected prototype. Not approval for live trading, automated execution or a profitability claim. Confirm the first release is for personal use; name a sponsor or technical reviewer; set budget, schedule and platform constraints in discovery.</li>
+<li><strong>System in one view (original):</strong> TradingView/Pine signals, Pulse AI coach, MT5 execution when approved, a journal as memory, a local dashboard for chart review. TradingView alerts are now removed (decision 3).</li>
+<li><strong>Pulse in the brief:</strong> rule-aware coach (Gentle/Coach/Commander); decision support (risk, session context, news, psychology); discipline support (drawdown breaker, cooldown, revenge-trading detection, trade-health review, challenges); connected oversight later (alerts and MT5 position monitoring only after tested rules, safety behavior and failure handling).</li>
+<li><strong>Early-version workflows:</strong> dashboard, session timer, checklist, Trade Planner/Builder, Signal Mode, Risk Manager, manual/offline journal, AI review, discipline tools, challenges, progress statistics. Product requirements, not shipped screens.</li>
+<li><strong>Build-status truth:</strong> the saved A5.5 architecture audit marks the engine candidate FAIL/BLOCKED. Older Android v0.2 and v0.1 artifacts are prototype archives, not the main product. No current main app repository or Pulse implementation was verified.</li>
+<li><strong>Research portfolio (status as of the brief):</strong> Callisto M15-to-M1 15m retest run produced 2 orders, one TP and one SL, ending balance $10,031.90; twelve near-miss cases are not verified entries; the 30m ReturnStudy was not selected by MT5 and has no matched A/B result. Calistos/Brad Goh: operational definitions saved; video concepts remain hypotheses; keep separate from Madam TCE. Madam TCE: a FIXED3 M15 adaptation selected; mentor execution details unconfirmed. A3.2 TCE scalper: 131/131 common-field signal parity reported; full point-of-interest lifecycle parity blocked; not production approved. NY ORB / Asian Sweep / Intraday: queued; need an approved source and complete mechanical rules.</li>
+<li><strong>Callisto near-miss diagnostic:</strong> 16 confirmed CHOCH signals; 12 approached within one tick after the rule rejected or expired the setup (11 tagged &quot;retest overshot&quot;, 1 &quot;retest expired or invalidated&quot;). Later proximity does not prove the zone stayed valid or a trade could fill. Point-of-interest location tags are absent from the log; more tick data, synchronized timeframe bars and a frozen order-block definition are needed. The 12-case sample is too small and selected for any profitability claim.</li>
+<li><strong>Next evidence gates:</strong> obtain current app, Pulse and dashboard source; recover MT5 reports, presets and build mapping; run the frozen Callisto entry comparison on November and the previous month.</li>
+</ul>
+<h3>A2. Callisto M15-to-M1 candidate rule sheet</h3>
+<ul>
+<li><strong>Observations (public Telegram examples):</strong> a 15-minute bearish FVG is tapped, a bearish M1 CHOCH forms with a body close, price retests the CHOCH level for a sell (mirror for buys); a London low and an H1 bullish FVG as context, a sweep of a 15-minute low, then a bullish 1-minute IFVG/CHOCH retest for a buy; a 15-minute bearish order block tap, then a 5-minute CHOCH, then a 1-minute CHOCH and retest; other posts use a 15-minute body-close break/CHOCH, its retest, and 3/5-minute engulfing confirmation. These are related variants, not evidence of one proven rule set.</li>
+<li><strong>First candidate to test:</strong> 15M FVG tap, then an M1 CHOCH with a completed body close, then a retest of the broken M1 level, then entry; buys and sells symmetric; keep the OB version and the 5M-confirmation version separate.</li>
+<li><strong>Mechanical draft (provisional):</strong> decide only after a candle closes. 15M FVG: a three-candle gap on closed bars. POI tap: first tap only. M1 CHOCH: a body close beyond the latest confirmed opposing swing; swing method and minimum break strength configurable. Retest entry: enter when price returns to the broken level; cancel if M1 structure invalidates or the retest window expires. Stop: beyond structural invalidation plus a spread/tick buffer. Target experiment: fixed 2R baseline, compare 1.5R and 3R as separate variants. Test safeguards: 0.25% risk, one open position per symbol, stop after two losses in a session. Execution disabled by default; enable only in Strategy Tester or demo after review.</li>
+<li><strong>Sessions:</strong> do not assume a session window from post time or the chart clock; record each setup by Asia, London and New York overlap with an explicit time zone and daylight-saving conversion; test by session; do not promise two setups per session.</li>
+<li><strong>To resolve by replay, not by assumption:</strong> which M15 FVG is eligible; how long a zone stays active; the exact swing rule; any minimum displacement; the stop buffer; fixed-R vs next liquidity target; whether the M1 FVG/IFVG retest is an alternative or an extra requirement. Put each choice in a separate version and compare out of sample with realistic spread, commission and slippage.</li>
+</ul>
+<h3>A3. Brad Goh SMC/ICT terms (the owner's operational note)</h3>
+<ul>
+<li><strong>&quot;High-probability&quot; zone:</strong> has no numeric threshold in the videos; use a qualified label, not a probability. A bullish demand zone: a confirmed sell-side sweep under a confirmed swing low; a bullish displacement leg after it with a completed candle closing above the last confirmed internal lower high; the zone is the last bearish candle's full range before that leg; an FVG from the displacement is an entry refinement variant, not a mandatory gate; the zone is fresh before first mitigation and invalid if a completed candle closes beyond its far edge. Mirror for supply.</li>
+<li><strong>Market shift (MSS):</strong> after the HTF point of interest is touched, a bullish MSS occurs only when an M5 candle closes above the confirmed internal lower high (mirror for bearish); the level must be known before the break candle closes; cancel if price closes through the sweep extreme before entry; the execution zone is the last opposing candle/range before the displacement close that caused the MSS, then require a retest. Test an M1 confirmation variant; do not make &quot;M5 MSS and M1 pattern&quot; mandatory in the first comparison.</li>
+<li><strong>Liquidity sweep:</strong> price trades beyond a confirmed swing by at least one executable tick; it is a rejection sweep only if the same candle closes back inside the level, or within a fixed number of bars price closes with displacement the other way; track both labels. Test an ATR-based threshold separately, because one tick can classify ordinary gold noise as a sweep. Select thresholds on training data and freeze them before out-of-sample testing.</li>
+<li><strong>Valid target:</strong> the next relevant opposing zone or structural swing on the entry timeframe or one above; beyond entry, not already traded through; net reward-to-risk after spread, commission and slippage must meet a preselected minimum. Compare (A) the nearest eligible opposing target against (B) fixed 2R on identical entries; never choose a target after seeing the outcome.</li>
+<li><strong>Frozen baseline proposal:</strong> M15 context; M5 sweep and structural-shift confirmation; entry on a retest of the M5 zone that caused the MSS (M1 as a sensitivity variant); zone source = last opposing candle/range before the displacement; entry variant A = zone mitigation, variant B = a confirmed candle close after the retest; stop beyond the sweep extreme or zone far edge, whichever is farther, plus a buffer; reject if risk is too wide for the budget; minimum reward-to-risk tested at 1.5R and 2R; log each gate's timestamp and level, skipped reason, entry/stop/target, net R, session, spread, slippage and outcome. No win rate or edge is implied until tested on gold with realistic costs.</li>
+</ul>
+<h3>A4. Brad Goh lessons (four videos plus the sweep/OB/FVG video)</h3>
+<ul>
+<li><strong>Liquidity and inducements.</strong> Retail-obvious patterns (double tops and bottoms, support/resistance, &quot;strong&quot; lows and highs) are traps; stops cluster beyond them and price sweeps them first. Rule: <strong>no liquidity sweep, no entry</strong>. A valid sweep reacts sharply (a V shape). Walk-through on a 15-minute chart: map structure; mark points of interest (prefer the extreme zone over the near one, because entering the near zone risks being wrong twice); wait for the zone to be tapped; wait for an inducement and a sweep; wait for a market shift (a close beyond the last internal swing, with the lower timeframe aligned to the higher); enter on the zone that caused the shift; stop above the flip zone or above the protected high; the example target is 3R. A market shift alone does not mean the trend has officially turned; stay patient.</li>
+<li><strong>Entry models.</strong> An entry model is a repeatable sequence: what must happen first, what confirms, where the entry is, where the idea is invalid. Context first: higher-timeframe bias, the right zone, the right session, the right liquidity conditions; the model is only the trigger. Day-trader stack: 4H bias, 15m zone, 5m entry (1m for scalpers); jump to the lower timeframe only after the zone is tapped. <strong>Flip entry:</strong> a zone fails (a &quot;failed reaction&quot;: too few opposing orders), structure shifts, then enter on return to the flip zone. <strong>Market shift entry:</strong> a sweep with a V reaction, a market shift, then enter on return to the lower-timeframe zone that caused the shift. Mechanical rule: when a flip zone and an extreme zone overlap, enter at the extreme zone. If there is no pullback after the shift, let the trade go. If the shift fails (a false breakout), wait for the next sweep and shift. Use a limit or stop order at the zone edge instead of entering manually. Stop below the lower-timeframe zone (conservative) or below the entry candle (aggressive); 2R target in the lesson. The aggressive version (enter on first tap) is for high-probability conditions only. Context beats a clean-looking pattern.</li>
+<li><strong>Stop loss and take profit.</strong> Take profit at the next opposing zone or structural swing on the entry timeframe or one above, never a higher timeframe's level from a small entry. Stop at the point that invalidates the idea: a protected high/low (it swept liquidity) or a few pips beyond the zone, whichever is nearer and gives better reward-to-risk; leave breathing room so a wick does not stop you out. Do not chase price. Use the aggressive entry only when internal structure is on your side. Counter-trend scalps need managed expectations. Entry timing example: 30 minutes into the London session.</li>
+<li><strong>The A+ checklist (five golden rules).</strong> (1) Bias alignment; (2) a high-probability zone aligned with the trend, with liquidity near it, with price inside it; (3) a liquidity sweep plus a market shift; (4) timing in a kill zone (his is London, about 3 to 6 pm Singapore time); (5) at least 2R reward-to-risk. No-trade conditions: bias not aligned; price not at a point of interest; no sweep or no shift; outside the kill zone; risk-to-reward not asymmetric; no clear stop or target. Grades: A+ (all five), A (meets the plan, may miss a trigger), B and C (no trade). Optional sizing by grade (0.5% on A, 1% on A+) only with data; otherwise a fixed risk. Never size up to recover losses; respect max daily loss, max daily profit and max trades.</li>
+<li><strong>Sweep + OB + FVG video.</strong> Context: a break of structure sets the swing range; wait for a sweep; mark the order block (the origin of the displacement; pick one method and stick to it); mark the FVG left by the impulse; wait for price to return, preferably to an FVG inside the order block; aggressive entry on first mitigation (limit), conservative after a market shift; stop beyond the zone, or beyond the entry candle if that candle's extreme swept liquidity; 2R in the example. Skip when there is no clear displacement, a weak sweep, or choppy price, or an FVG sitting alone away from the order block.</li>
+<li><strong>Cautions:</strong> these are lessons with examples; there is no statistical evidence. The lessons promote a paid mentorship; treat results claims as marketing.</li>
+</ul>
+<h3>A5. Madam TCE research index</h3>
+<ul>
+<li>Reserved for her original TCE method and direct reconstructions; keep the separate RYTHMX TCE scalper out of it.</li>
+<li><strong>Reconstructed core (from saved Video 1 notes):</strong> naked-chart H1 analysis, marking clear support/resistance swings; wait for resistance to break upward for a possible buy and treat the broken resistance as demand; wait for support to break downward for a possible sell and treat it as supply; draw the aligned trendline (rising into demand, falling into supply); the setup is the return to the flipped zone where it meets the trendline.</li>
+<li><strong>Not settled by the source:</strong> wick vs candle-close break, zone width, entry trigger, stop, target, session limits. The saved M15 versions adapt the H1 model; M1/M3 confirmation, fixed-RR targets, stops, risk sizing, sessions, FVG, order blocks, CHOCH/MSS and liquidity filters are implementation additions, not her rules.</li>
+<li><strong>Scripts (lineage):</strong> TCE_Mentor_Video1_PASS1_PASS2 (H1 swing levels, break, supply/demand flip); PASS3_PASS4 (trendline, confluence, joint retest); PASS3_PASS5_FIXED (adds signal lifecycle and invalidation); TCE_M15_Mentor_Equivalent_Pass1_3 and Pass1_4 (M15 adaptation); Pass5_6 and copies (M15 setup plus optional M1/M3 execution; FIXED3 is the latest named version).</li>
+<li><strong>Related tutorials (stand-ins, not copies of her method):</strong> a break-and-retest strategy for XAUUSD (breaking support/resistance, retest, confirmation, risk planning) and a gold trendline strategy (trendlines as context, confluence, confirmation, invalidation, risk).</li>
+<li>Do not use a win rate, daily setup count or profitability claim until a controlled backtest with spread, commission and slippage exists.</li>
+</ul>
+<h3>A6. TCE Scalper V6.1 to MQL5 EA: conversion and backtest report (20 Nov 2026)</h3>
+<ul>
+<li><strong>Conversion:</strong> one Pine script (TCE Scalper V6.1) ported to <code>TCE_Scalper_V61.mq5</code>; compiled with 0 errors; A3.2 was read and compared but not converted or merged; other builds (V6.3.x, V7.1, A3.3, Scalp V1) were not used (no source provided).</li>
+<li><strong>Rules as ported:</strong> see section 5.6 C. <strong>Changes in the EA:</strong> risk-based lots from the stop distance (0.5% of equity); a daily equity loss lock of 2%, a cap of 10 trades per day and a spread filter; entry at market on the open of the next M1 bar; one position with a partial close at 1.5R then a stop at +0.5R; an input to emulate TradingView's possible one-bar M5 close lag; session hours in UTC plus a broker server offset (default +2, unverified). Equal highs/lows do not count as pivots in the EA.</li>
+<li><strong>Runs (XAUUSD.x M1, $10,000):</strong> Run A (Nov 9 to about 13): 11 entries, +$173.79, profit factor 1.59, max equity drawdown 2.32%, entry win rate about 45%. Run B (about Nov 2 to 13): 40 entries, +$7.27, profit factor 1.01, 4.30%, about 35%. Run C (about Aug to Nov 13): about 181 entries, +$282.31 (+2.8%), profit factor 1.06, 6.99%, about 41%; average winning entry about 1.5R; about 2.4 entries a day.</li>
+<li><strong>Reading it:</strong> risk sizing works (largest loss about $50, 0.5%); the edge is near zero (about 0.03R per entry); the first week was a small-sample high; tester Z-scores are unreliable; several losers reached about 1.2R to 1.4R before reversing, so a first target near 1.0R to 1.2R is a hypothesis to test; long/short balance flipped (noise). Earlier TradingView figures (54.55% on A3.2 over Nov 9 to 13; 34.88% over 86 exits through Nov 18 with about +$2.51 net; 57.89% for an earlier TCE v6 test never tied to a source file) look like small-sample highs; V6.1 has not been run in TradingView on the same dates.</li>
+<li><strong>Limitations:</strong> parity with Pine unverified; test dates inferred from screenshots; commission, delay and real-tick modelling unconfirmed; broker GMT offset left at default; entry counts inferred from deal counts; only default parameters tested.</li>
+<li><strong>Recommended next steps:</strong> do not trade it live; verify parity in TradingView on Nov 9 to 12; make tests realistic (real ticks, about 100 ms delay, commission, correct GMT offset); train Aug 1 to Sep 30, hold out Oct 1 to Nov 13; test one change at a time; <strong>pass rule</strong> profit factor at least 1.3, at least +0.15R per entry, at least 60 entries, drawdown under about 6% on the holdout; if none pass, rework entries; then 2 to 4 weeks on a demo account that allows EAs. EAs must not be used on competition accounts that prohibit them. On a very small balance, 0.5% risk can fall below the minimum lot and skip every trade.</li>
+<li><strong>Key EA defaults:</strong> risk 0.5%; profile BALANCED; direction filter H1+M15 non-conflict; pivots M15/M5 3/3 and 2/2; POI half width / expiry / retest 0.50 / 120 min / 45 min; M1 confirmation memory 8 bars; stop M1 swing + 10 pips (valid 50 to 150, fallback 100); TP1 / runner lock / final target 1.5R (50%) / +0.5R / 3R; daily loss lock / max trades per day / max spread 2% / 10 / 0.60 price units; server GMT offset +2 (verify).</li>
+</ul>
+<h3>A7. Gary Gold Legacy ebooks</h3>
+<ul>
+<li><strong>SNR / RBS / SBR.</strong> Support is where price usually stops going down (buying pressure expected to prevent or reverse a decline); resistance is where it usually stops going up. <strong>Resistance becomes support (RBS):</strong> after a breakout, the old resistance may act as new support; traders who missed the breakout look to buy near it. <strong>Support becomes resistance (SBR):</strong> the reverse, for sells. Always combine with confirmation such as candlestick patterns or volume. (Basis of the &quot;support/resistance flip&quot; zone type.)</li>
+<li><strong>Topic 1, Time = Direction.</strong> Switching between timeframes without discipline causes conflict (a daily uptrend with H1 and M15 downtrends). Higher timeframes give stronger confirmation and the true trend; lower timeframes show pullbacks (&quot;buy long, sell scalp&quot;). Use one consistent chain: Group A (Monthly, Daily, H1, M15) or Group B (Weekly, H4, M30, M5). Break-down ratios: one monthly candle about 20 daily candles; a day 24 H1; an H1 about 20 M15 (illustrative).</li>
+<li><strong>Topic 2, Home = The Zone.</strong> A zone is where entries are made, measured in pips (30, 40, up to 70, depending on the day). &quot;House&quot; is a zone under 50 pips; &quot;kingdom&quot; is over 50 pips and needs an account over $200 to avoid margin stress. Zones come from support/resistance, supply/demand and chart patterns, the three main daily focuses. Buy zones: support, RBS, demand, retest demand, drop-base-rally, uptrend-line zone, inverted head and shoulders, inverted Quasimodo, double bottom. Sell zones: resistance, SBR, supply, retest supply, rally-base-drop, downtrend-line zone, head and shoulders, Quasimodo, double top. Get the direction first; if a setup fails, find the counter zone. Zones are areas, not exact points, and can break slightly to trap traders.</li>
+<li><strong>Topic 3, Decision-making: five steps.</strong> (1) Market preparation: review the news calendar and sessions, set the objective (scalp, intraday or swing), allocate risk. (2) Market analysis: direction and zone first, then fundamentals; read the economic calendar (Forex Factory colors: red high impact); if USD data is strong, XXXUSD sells and USDXXX buys, and the reverse when weak. (3) Setup validation: trend alignment, reward-to-risk (at least 1:3 stated in one place and at least 1:2 in another), timing (London and the London/New York overlap; avoid the quiet late Asian session). (4) Execution: entry trigger (never enter just because &quot;it looks right&quot;), lot sizing from the stop and risk, stop where the idea is proven wrong (not too tight), plan the take profit before entry with at least 1:2, partials allowed. (5) Post-trade reflection: review the outcome and whether the plan was followed (&quot;a losing trade done with discipline is still a good trade&quot;), journal with screenshots, entry/exit notes, the reason and emotions. A 30-day journal template has day, date, pair, direction, entry, stop, take profit, result (pips or %) and notes/emotions.</li>
+<li><strong>Small-account lot table (not adopted):</strong> suggested lot sizes and &quot;layering&quot; (adding positions several times) by balance, from $30 to $3,000 (for example $50 to $100: 0.01 lots, layer 2 times; $1,000 to $3,000: 0.10 to 0.12, layer 8 times). It conflicts with the Rulebook (fixed risk, no adding to losers, hard caps), so it is reference only.</li>
+<li><strong>Money management.</strong> Set a budget you can afford to lose; set a maximum percentage of capital at risk per trade; size positions from the stop; diversify. Reward ratio (for example 2:1) must be weighed with the probability of success. A trading plan covers strategy, risk, entry/exit criteria, monitoring and review.</li>
+<li><strong>Chart patterns.</strong> Head and shoulders top and bottom, double top and bottom, ascending/descending/symmetrical triangles, bullish/bearish rectangles (also flags and pennants). Typical rules: entry on a retest of the broken neckline or level; stop beyond the pattern's high/low; target the nearest key support/resistance or the measured move; reversal patterns act when the zone is right, so get the direction first. (Not in v1; see section 5.4.)</li>
+</ul>
+<h3>A8. Other YouTube research items</h3>
+<ul>
+<li><strong>Gold FVG Sniper EA:</strong> a sales page for a paid EA; no rules; claims unverified; only usable idea is FVG scalping on gold.</li>
+<li><strong>Break and Retest, Support/Resistance, Multiple Timeframe, Trendline:</strong> no rules in its description; matches the Madam TCE core loosely; stand-in material only.</li>
+<li><strong>Breakout and Retest for XAUUSD:</strong> process outline only: key zone, breakout, retest, confirmation, entry, risk; no numbers.</li>
+<li><strong>Opening range breakout videos:</strong> digested in section 5.6 D (30-minute engine, 15-minute &quot;trap&quot; video, 5-minute/1-minute break-and-retest with a one-month SPY backtest). The backtest's dollar figures in the transcript are inconsistent; use only &quot;11 wins, 1 loss of 12 trades&quot; and treat it as a tiny sample.</li>
+<li>A YouTube search page for &quot;New York Opening Range Breakout strategy&quot; was not a source and was not read.</li>
+</ul>
+<hr>
+<h2>Appendix B: rulebook.json (machine-readable Rulebook)</h2>
+<p>This is the same data as sections 1 and 4, for the rules engine to load. The document is the source of truth if they ever differ.</p>
+<pre><code class="language-json">{
+  &#34;version&#34;: &#34;0.1&#34;,
+  &#34;date&#34;: &#34;2026-12-03&#34;,
+  &#34;note&#34;: &#34;Machine-readable Rulebook. Status per item is in RYTHMX_build_spec.md (DECIDED / PROPOSED / OPEN). Items under a key named *_proposed are not confirmed.&#34;,
+  &#34;modes&#34;: {
+    &#34;default&#34;: {
+      &#34;risk_per_trade_pct&#34;: 0.5,
+      &#34;risk_hard_cap_pct&#34;: 1.0,
+      &#34;daily_loss_stop_pct&#34;: 2,
+      &#34;weekly_loss_stop_pct&#34;: 5,
+      &#34;max_trades_per_day&#34;: 3
+    },
+    &#34;competition&#34;: {
+      &#34;risk_per_trade_pct&#34;: 1.0,
+      &#34;risk_hard_cap_pct&#34;: 2.0,
+      &#34;daily_loss_stop_pct&#34;: 4,
+      &#34;overall_loss_stop_pct&#34;: 8,
+      &#34;max_trades_per_day&#34;: 5,
+      &#34;no_adding_to_losers&#34;: true
+    }
+  },
+  &#34;behavior&#34;: {
+    &#34;consecutive_losses_lock&#34;: {
+      &#34;count&#34;: 2,
+      &#34;action&#34;: &#34;stop_rest_of_session&#34;
+    },
+    &#34;block_override_allowed&#34;: false,
+    &#34;report_wrong_block_unlocks&#34;: false,
+    &#34;rulebook_edit&#34;: {
+      &#34;frequency&#34;: &#34;weekly&#34;,
+      &#34;apply_delay_hours&#34;: 24
+    }
+  },
+  &#34;sessions&#34;: [
+    &#34;asia&#34;,
+    &#34;london_open&#34;,
+    &#34;new_york_open&#34;,
+    &#34;new_york_afternoon&#34;
+  ],
+  &#34;time&#34;: {
+    &#34;internal&#34;: &#34;UTC&#34;,
+    &#34;session_clock&#34;: &#34;market_local&#34;,
+    &#34;display&#34;: &#34;device_timezone&#34;,
+    &#34;broker_offset_hours&#34;: null
+  },
+  &#34;timing_gate_proposed&#34;: {
+    &#34;allowed&#34;: &#34;all_four_sessions&#34;,
+    &#34;block&#34;: [
+      &#34;daily_rollover&#34;,
+      &#34;news_window&#34;
+    ],
+    &#34;tag_trades_with_session&#34;: true
+  },
+  &#34;news_mode&#34;: {
+    &#34;impact&#34;: &#34;high&#34;,
+    &#34;no_new_entries_minutes_before&#34;: 15,
+    &#34;wait_for_first_m5_close_after_release&#34;: true,
+    &#34;entry_requires&#34;: {
+      &#34;price_returns_to_zone&#34;: true,
+      &#34;rejection&#34;: &#34;m1_candle_closes_back_out_of_zone&#34;
+    },
+    &#34;guardrails_proposed&#34;: {
+      &#34;max_spread&#34;: &#34;set_per_pair&#34;,
+      &#34;risk_multiplier&#34;: 0.5,
+      &#34;order_type&#34;: &#34;limit_at_zone&#34;,
+      &#34;max_news_trades_per_event&#34;: 1
+    }
+  },
+  &#34;styles&#34;: {
+    &#34;scalper&#34;: {
+      &#34;bias&#34;: &#34;H1&#34;,
+      &#34;zone&#34;: &#34;M15&#34;,
+      &#34;entry&#34;: &#34;M1&#34;,
+      &#34;required_screenshots&#34;: [
+        &#34;H1&#34;,
+        &#34;M15&#34;,
+        &#34;M1&#34;
+      ]
+    },
+    &#34;intraday&#34;: {
+      &#34;bias&#34;: &#34;H4&#34;,
+      &#34;zone&#34;: &#34;M15&#34;,
+      &#34;entry&#34;: &#34;M5&#34;,
+      &#34;required_screenshots&#34;: [
+        &#34;H4&#34;,
+        &#34;M15&#34;,
+        &#34;M5&#34;
+      ]
+    }
+  },
+  &#34;gates&#34;: [
+    {
+      &#34;id&#34;: 1,
+      &#34;name&#34;: &#34;bias_alignment&#34;,
+      &#34;rule&#34;: &#34;style bias timeframe trend matches trade direction&#34;,
+      &#34;on_fail&#34;: &#34;BLOCK&#34;,
+      &#34;scope&#34;: &#34;shared&#34;
+    },
+    {
+      &#34;id&#34;: 2,
+      &#34;name&#34;: &#34;zone&#34;,
+      &#34;rule&#34;: &#34;price inside a valid M15 zone; prefer extreme zone when zones overlap&#34;,
+      &#34;on_fail&#34;: &#34;WAIT&#34;,
+      &#34;scope&#34;: &#34;strategy_specific&#34;
+    },
+    {
+      &#34;id&#34;: 3,
+      &#34;name&#34;: &#34;sweep_and_confirmation&#34;,
+      &#34;rule&#34;: &#34;liquidity sweep with sharp reaction, then market_shift OR ifvg_close_through&#34;,
+      &#34;on_fail&#34;: &#34;WAIT&#34;,
+      &#34;scope&#34;: &#34;strategy_specific&#34;
+    },
+    {
+      &#34;id&#34;: 4,
+      &#34;name&#34;: &#34;timing&#34;,
+      &#34;rule&#34;: &#34;inside an allowed session; not in rollover or news window&#34;,
+      &#34;on_fail&#34;: &#34;BLOCK&#34;,
+      &#34;scope&#34;: &#34;shared&#34;
+    },
+    {
+      &#34;id&#34;: 5,
+      &#34;name&#34;: &#34;reward_to_risk&#34;,
+      &#34;rule&#34;: &#34;net R to a valid target &gt;= reward_to_risk_min&#34;,
+      &#34;on_fail&#34;: &#34;BLOCK&#34;,
+      &#34;scope&#34;: &#34;shared&#34;
+    }
+  ],
+  &#34;go_requires_all_gates_proposed&#34;: true,
+  &#34;zone_types&#34;: [
+    &#34;order_block&#34;,
+    &#34;fair_value_gap&#34;,
+    &#34;flip_zone&#34;,
+    &#34;support_resistance_flip&#34;
+  ],
+  &#34;confirmation&#34;: {
+    &#34;alternatives&#34;: [
+      &#34;market_shift&#34;,
+      &#34;ifvg_close_through&#34;
+    ],
+    &#34;tag_trade_with_type&#34;: true
+  },
+  &#34;reward_to_risk_min&#34;: 1.5,
+  &#34;stop&#34;: {
+    &#34;default&#34;: &#34;farther_of_sweep_extreme_and_zone_far_edge&#34;,
+    &#34;buffer&#34;: &#34;spread_plus_few_ticks&#34;,
+    &#34;test_variant&#34;: &#34;nearer_level&#34;,
+    &#34;block_if_min_lot_exceeds_risk_proposed&#34;: true
+  },
+  &#34;target_proposed&#34;: {
+    &#34;rule&#34;: &#34;next opposing zone or structural swing on entry timeframe or one above&#34;,
+    &#34;must_be_beyond_entry&#34;: true,
+    &#34;must_not_be_traded_through&#34;: true,
+    &#34;min_net_r_after_costs&#34;: 1.5,
+    &#34;single_target_v1&#34;: true
+  },
+  &#34;sizing_proposed&#34;: {
+    &#34;method&#34;: &#34;fixed_risk_pct&#34;,
+    &#34;tiered_by_grade&#34;: false
+  },
+  &#34;journal_fields&#34;: [
+    &#34;result_and_r_multiple&#34;,
+    &#34;chart_screenshot_before&#34;,
+    &#34;chart_screenshot_after&#34;,
+    &#34;followed_rulebook_yes_no&#34;,
+    &#34;feeling&#34;,
+    &#34;session&#34;,
+    &#34;confirmation_type&#34;
+  ],
+  &#34;pulse&#34;: {
+    &#34;default_tone&#34;: &#34;gentle&#34;,
+    &#34;tones&#34;: [
+      &#34;gentle&#34;,
+      &#34;coach&#34;,
+      &#34;commander&#34;
+    ],
+    &#34;tone_changes_wording_only_proposed&#34;: true,
+    &#34;never&#34;: [
+      &#34;override_or_soften_a_block&#34;,
+      &#34;calculate_lot_size_or_risk&#34;,
+      &#34;promise_or_hint_at_outcomes&#34;,
+      &#34;encourage_revenge_trading_chasing_or_sizing_up&#34;,
+      &#34;act_more_certain_about_a_screenshot_than_it_is&#34;,
+      &#34;place_or_change_orders_before_stage_4b&#34;
+    ],
+    &#34;may_proactively_proposed&#34;: [
+      &#34;warn_before_a_limit_is_reached&#34;,
+      &#34;flag_angry_or_rushed_before_entry&#34;,
+      &#34;summarize_the_day&#34;
+    ]
+  },
+  &#34;screenshot_policy&#34;: {
+    &#34;require_all_style_timeframes&#34;: true,
+    &#34;missing_timeframe_verdict&#34;: &#34;WAIT&#34;,
+    &#34;cross_check&#34;: [
+      &#34;same_pair&#34;,
+      &#34;timestamps_close&#34;,
+      &#34;prices_consistent&#34;
+    ],
+    &#34;optional_context&#34;: [
+      &#34;D1&#34;
+    ]
+  },
+  &#34;reuse&#34;: {
+    &#34;repo&#34;: &#34;https://github.com/Jakeschincariol/day-trader-skill&#34;,
+    &#34;licence&#34;: &#34;MIT&#34;,
+    &#34;approach&#34;: &#34;port logic into modules, do not install as skills&#34;,
+    &#34;see&#34;: &#34;RYTHMX_build_spec.md section 18&#34;
+  },
+  &#34;data_sources&#34;: {
+    &#34;free_plans_only_for_now&#34;: true,
+    &#34;tradingview_alerts&#34;: &#34;removed&#34;,
+    &#34;signal_sources&#34;: [
+      &#34;manual&#34;,
+      &#34;screenshot&#34;,
+      &#34;mt5&#34;,
+      &#34;ea&#34;
+    ],
+    &#34;live_data&#34;: {
+      &#34;route&#34;: &#34;A&#34;,
+      &#34;description&#34;: &#34;read-only MT5 feed via owner machine, demo account first&#34;,
+      &#34;password&#34;: &#34;investor_only&#34;,
+      &#34;later_route&#34;: &#34;MetaApi behind the broker adapter&#34;,
+      &#34;offline_behavior&#34;: &#34;block_go&#34;,
+      &#34;stale_data_blocks_go&#34;: true
+    }
+  },
+  &#34;gate_split&#34;: {
+    &#34;decision&#34;: &#34;option_b&#34;,
+    &#34;status&#34;: &#34;decided&#34;,
+    &#34;shared_by_every_strategy&#34;: [
+      &#34;rulebook&#34;,
+      &#34;bias&#34;,
+      &#34;timing&#34;,
+      &#34;reward_to_risk&#34;
+    ],
+    &#34;strategy_specific&#34;: [
+      &#34;zone&#34;,
+      &#34;trigger&#34;
+    ],
+    &#34;default_zone_and_trigger&#34;: &#34;brad_goh_core&#34;,
+    &#34;strategy_may_set_own_risk&#34;: false
+  },
+  &#34;strategies&#34;: [
+    {
+      &#34;id&#34;: &#34;brad_goh_core&#34;,
+      &#34;status&#34;: &#34;active&#34;,
+      &#34;stage&#34;: 2
+    },
+    {
+      &#34;id&#34;: &#34;callisto_m15_m1&#34;,
+      &#34;status&#34;: &#34;parked&#34;,
+      &#34;stage&#34;: 3
+    },
+    {
+      &#34;id&#34;: &#34;madam_tce_original&#34;,
+      &#34;status&#34;: &#34;parked&#34;,
+      &#34;stage&#34;: 3,
+      &#34;note&#34;: &#34;proxy-sourced&#34;
+    },
+    {
+      &#34;id&#34;: &#34;tce_scalper_v61_a32&#34;,
+      &#34;status&#34;: &#34;parked&#34;,
+      &#34;stage&#34;: 3
+    },
+    {
+      &#34;id&#34;: &#34;orb_family&#34;,
+      &#34;status&#34;: &#34;parked&#34;,
+      &#34;stage&#34;: 3,
+      &#34;variants&#34;: [
+        &#34;30m_engine&#34;,
+        &#34;15m&#34;,
+        &#34;5m_1m_retest&#34;,
+        &#34;repo_orb&#34;
+      ]
+    },
+    {
+      &#34;id&#34;: &#34;asian_sweep&#34;,
+      &#34;status&#34;: &#34;queued&#34;,
+      &#34;note&#34;: &#34;no rules yet&#34;
+    },
+    {
+      &#34;id&#34;: &#34;intraday_strategy&#34;,
+      &#34;status&#34;: &#34;queued&#34;,
+      &#34;note&#34;: &#34;no rules yet&#34;
+    }
+  ],
+  &#34;master_document&#34;: &#34;RYTHMX_MASTER_HANDOVER.md&#34;
+}
+</code></pre>
+
+</body></html>

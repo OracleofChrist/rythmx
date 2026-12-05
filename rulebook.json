@@ -1,0 +1,288 @@
+{
+  "version": "0.1",
+  "date": "2026-12-03",
+  "note": "Machine-readable Rulebook. Status per item is in RYTHMX_build_spec.md (DECIDED / PROPOSED / OPEN). Items under a key named *_proposed are not confirmed.",
+  "modes": {
+    "default": {
+      "risk_per_trade_pct": 0.5,
+      "risk_hard_cap_pct": 1.0,
+      "daily_loss_stop_pct": 2,
+      "weekly_loss_stop_pct": 5,
+      "max_trades_per_day": 3
+    },
+    "competition": {
+      "risk_per_trade_pct": 1.0,
+      "risk_hard_cap_pct": 2.0,
+      "daily_loss_stop_pct": 4,
+      "overall_loss_stop_pct": 8,
+      "max_trades_per_day": 5,
+      "no_adding_to_losers": true
+    }
+  },
+  "behavior": {
+    "consecutive_losses_lock": {
+      "count": 2,
+      "action": "stop_rest_of_session"
+    },
+    "block_override_allowed": false,
+    "report_wrong_block_unlocks": false,
+    "rulebook_edit": {
+      "frequency": "weekly",
+      "apply_delay_hours": 24
+    }
+  },
+  "sessions": [
+    "asia",
+    "london_open",
+    "new_york_open",
+    "new_york_afternoon"
+  ],
+  "time": {
+    "internal": "UTC",
+    "session_clock": "market_local",
+    "display": "device_timezone",
+    "broker_offset_hours": null
+  },
+  "timing_gate_proposed": {
+    "allowed": "all_four_sessions",
+    "block": [
+      "daily_rollover",
+      "news_window"
+    ],
+    "tag_trades_with_session": true
+  },
+  "news_mode": {
+    "impact": "high",
+    "no_new_entries_minutes_before": 15,
+    "wait_for_first_m5_close_after_release": true,
+    "entry_requires": {
+      "price_returns_to_zone": true,
+      "rejection": "m1_candle_closes_back_out_of_zone"
+    },
+    "guardrails_proposed": {
+      "max_spread": "set_per_pair",
+      "risk_multiplier": 0.5,
+      "order_type": "limit_at_zone",
+      "max_news_trades_per_event": 1
+    }
+  },
+  "styles": {
+    "scalper": {
+      "bias": "H1",
+      "zone": "M15",
+      "entry": "M1",
+      "required_screenshots": [
+        "H1",
+        "M15",
+        "M1"
+      ]
+    },
+    "intraday": {
+      "bias": "H4",
+      "zone": "M15",
+      "entry": "M5",
+      "required_screenshots": [
+        "H4",
+        "M15",
+        "M5"
+      ]
+    }
+  },
+  "gates": [
+    {
+      "id": 1,
+      "name": "bias_alignment",
+      "rule": "style bias timeframe trend matches trade direction",
+      "on_fail": "BLOCK",
+      "scope": "shared"
+    },
+    {
+      "id": 2,
+      "name": "zone",
+      "rule": "price inside a valid M15 zone; prefer extreme zone when zones overlap",
+      "on_fail": "WAIT",
+      "scope": "strategy_specific"
+    },
+    {
+      "id": 3,
+      "name": "sweep_and_confirmation",
+      "rule": "liquidity sweep with sharp reaction, then market_shift OR ifvg_close_through",
+      "on_fail": "WAIT",
+      "scope": "strategy_specific"
+    },
+    {
+      "id": 4,
+      "name": "timing",
+      "rule": "inside an allowed session; not in rollover or news window",
+      "on_fail": "BLOCK",
+      "scope": "shared"
+    },
+    {
+      "id": 5,
+      "name": "reward_to_risk",
+      "rule": "net R to a valid target >= reward_to_risk_min",
+      "on_fail": "BLOCK",
+      "scope": "shared"
+    }
+  ],
+  "go_requires_all_gates_proposed": true,
+  "zone_types": [
+    "order_block",
+    "fair_value_gap",
+    "flip_zone",
+    "support_resistance_flip"
+  ],
+  "confirmation": {
+    "alternatives": [
+      "market_shift",
+      "ifvg_close_through"
+    ],
+    "tag_trade_with_type": true
+  },
+  "reward_to_risk_min": 1.5,
+  "stop": {
+    "default": "farther_of_sweep_extreme_and_zone_far_edge",
+    "buffer": "spread_plus_few_ticks",
+    "test_variant": "nearer_level",
+    "block_if_min_lot_exceeds_risk_proposed": true
+  },
+  "target_proposed": {
+    "rule": "next opposing zone or structural swing on entry timeframe or one above",
+    "must_be_beyond_entry": true,
+    "must_not_be_traded_through": true,
+    "min_net_r_after_costs": 1.5,
+    "single_target_v1": true
+  },
+  "sizing_proposed": {
+    "method": "fixed_risk_pct",
+    "tiered_by_grade": false
+  },
+  "journal_fields": [
+    "result_and_r_multiple",
+    "chart_screenshot_before",
+    "chart_screenshot_after",
+    "followed_rulebook_yes_no",
+    "feeling",
+    "session",
+    "confirmation_type"
+  ],
+  "pulse": {
+    "default_tone": "gentle",
+    "tones": [
+      "gentle",
+      "coach",
+      "commander"
+    ],
+    "tone_changes_wording_only_proposed": true,
+    "never": [
+      "override_or_soften_a_block",
+      "calculate_lot_size_or_risk",
+      "promise_or_hint_at_outcomes",
+      "encourage_revenge_trading_chasing_or_sizing_up",
+      "act_more_certain_about_a_screenshot_than_it_is",
+      "place_or_change_orders_before_stage_4b"
+    ],
+    "may_proactively_proposed": [
+      "warn_before_a_limit_is_reached",
+      "flag_angry_or_rushed_before_entry",
+      "summarize_the_day"
+    ]
+  },
+  "screenshot_policy": {
+    "require_all_style_timeframes": true,
+    "missing_timeframe_verdict": "WAIT",
+    "cross_check": [
+      "same_pair",
+      "timestamps_close",
+      "prices_consistent"
+    ],
+    "optional_context": [
+      "D1"
+    ]
+  },
+  "reuse": {
+    "repo": "https://github.com/Jakeschincariol/day-trader-skill",
+    "licence": "MIT",
+    "approach": "port logic into modules, do not install as skills",
+    "see": "RYTHMX_build_spec.md section 18"
+  },
+  "data_sources": {
+    "free_plans_only_for_now": true,
+    "tradingview_alerts": "removed",
+    "signal_sources": [
+      "manual",
+      "screenshot",
+      "mt5",
+      "ea"
+    ],
+    "live_data": {
+      "route": "A",
+      "description": "read-only MT5 feed via owner machine, demo account first",
+      "password": "investor_only",
+      "later_route": "MetaApi behind the broker adapter",
+      "offline_behavior": "block_go",
+      "stale_data_blocks_go": true
+    }
+  },
+  "gate_split": {
+    "decision": "option_b",
+    "status": "decided",
+    "shared_by_every_strategy": [
+      "rulebook",
+      "bias",
+      "timing",
+      "reward_to_risk"
+    ],
+    "strategy_specific": [
+      "zone",
+      "trigger"
+    ],
+    "default_zone_and_trigger": "brad_goh_core",
+    "strategy_may_set_own_risk": false
+  },
+  "strategies": [
+    {
+      "id": "brad_goh_core",
+      "status": "active",
+      "stage": 2
+    },
+    {
+      "id": "callisto_m15_m1",
+      "status": "parked",
+      "stage": 3
+    },
+    {
+      "id": "madam_tce_original",
+      "status": "parked",
+      "stage": 3,
+      "note": "proxy-sourced"
+    },
+    {
+      "id": "tce_scalper_v61_a32",
+      "status": "parked",
+      "stage": 3
+    },
+    {
+      "id": "orb_family",
+      "status": "parked",
+      "stage": 3,
+      "variants": [
+        "30m_engine",
+        "15m",
+        "5m_1m_retest",
+        "repo_orb"
+      ]
+    },
+    {
+      "id": "asian_sweep",
+      "status": "queued",
+      "note": "no rules yet"
+    },
+    {
+      "id": "intraday_strategy",
+      "status": "queued",
+      "note": "no rules yet"
+    }
+  ],
+  "master_document": "RYTHMX_MASTER_HANDOVER.md"
+}
