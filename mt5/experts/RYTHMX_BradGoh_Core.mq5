@@ -135,6 +135,7 @@ int             g_fh = INVALID_HANDLE;
 // trade management state (V18+)
 double g_mgPnl = 0, g_mgFirst = 0, g_mgLayerLots = 0, g_mgPlannedSL = 0, g_mgTP2 = 0, g_mgRisk = 0, g_mgCost = 0;
 int    g_mgDir = 0;
+datetime g_mgStart = 0;
 int    g_mgLayers = 0, g_mgMaxLayers = 1;
 bool   g_mgOpen = false, g_mgTP1 = false, g_mgBE = false;
 
@@ -875,7 +876,7 @@ int OnInit()
    g_initBal = AccountInfoDouble(ACCOUNT_BALANCE);
    OpenLog();
    UpdatePeriods();
-   PrintFormat("RYTHMX Brad Goh core v0.11 | style=%s confirm=%d entry=%d stop=%d mode=%d | log: Common\\Files\\%s",
+   PrintFormat("RYTHMX Brad Goh core v0.12 | style=%s confirm=%d entry=%d stop=%d mode=%d | log: Common\\Files\\%s",
                (InpStyle == STYLE_SCALPER ? "scalper" : "intraday"), InpConfirm, InpEntryMode, InpStopVariant,
                InpRiskMode, InpLogFile);
    return INIT_SUCCEEDED;
@@ -911,7 +912,17 @@ void ManageTrade()
    if(!PositionOpen())                       // everything closed: total the whole trade once
      {
       g_mgOpen = false;
-      FinishTrade(g_mgPnl);
+      // total every deal of this trade from the account history (deal events can arrive after this tick)
+      double pnl = 0;
+      if(HistorySelect(g_mgStart, TimeCurrent() + 1))
+         for(int i = HistoryDealsTotal() - 1; i >= 0; i--)
+           {
+            ulong dl = HistoryDealGetTicket(i);
+            if(dl == 0 || HistoryDealGetInteger(dl, DEAL_MAGIC) != InpMagic || HistoryDealGetString(dl, DEAL_SYMBOL) != _Symbol) continue;
+            if((datetime)HistoryDealGetInteger(dl, DEAL_TIME) < g_mgStart) continue;
+            pnl += HistoryDealGetDouble(dl, DEAL_PROFIT) + HistoryDealGetDouble(dl, DEAL_COMMISSION) + HistoryDealGetDouble(dl, DEAL_SWAP);
+           }
+      FinishTrade(pnl);
       return;
      }
    int    d    = g_mgDir;
@@ -1005,6 +1016,7 @@ void OnTradeTransaction(const MqlTradeTransaction &trans, const MqlTradeRequest 
          g_mgOpen = true; g_mgTP1 = false; g_mgBE = false; g_mgLayers = 1;
          g_mgPnl = HistoryDealGetDouble(trans.deal, DEAL_COMMISSION);
          g_mgFirst = HistoryDealGetDouble(trans.deal, DEAL_PRICE);
+         g_mgStart = (datetime)HistoryDealGetInteger(trans.deal, DEAL_TIME);
          if(g_s.state == ST_ORDER) g_s.state = ST_IN_TRADE;
          Log("FILLED", "order filled");
         }
