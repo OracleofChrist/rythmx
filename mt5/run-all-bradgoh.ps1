@@ -2,7 +2,8 @@
 # Writes one line per run to mt5/results/bradgoh-results.csv. Backtest only.
 param(
   [string] $TrainFrom = "2025.01.01", [string] $TrainTo = "2026.06.30", [int] $TrainModel = 1,   # 1 = 1-minute OHLC (fast screening)
-  [string] $HoldFrom  = "2026.07.01", [string] $HoldTo  = "2026.11.30", [int] $HoldModel  = 4    # 4 = real ticks
+  [string] $HoldFrom  = "2026.07.01", [string] $HoldTo  = "2026.11.30", [int] $HoldModel  = 4,   # 4 = real ticks
+  [string[]] $Only = @()   # e.g. -Only V6,V7
 )
 $ErrorActionPreference = "Stop"
 $root = Split-Path $PSScriptRoot -Parent
@@ -18,7 +19,13 @@ $versions = [ordered]@{
   V3 = @{ InpEntryMode = 1 }
   V4 = @{ InpStopVariant = 1 }
   V5 = @{ InpExtremeOnly = "true" }
+  # V6+: rules found in Brad Goh's YouTube lessons (docs/strategies/brad-goh-youtube-check.md)
+  V6 = @{ InpStopVariant = 1; InpPremDisc = "true"; InpLondonOnly = "true"; InpBiasAgree = "true"; InpFixedTarget = "true"; InpFixedR = 2.0 }
+  V7 = @{ InpStopVariant = 1; InpPremDisc = "true"; InpLondonOnly = "true"; InpBiasAgree = "true"; InpMinRR = 2.0 }
+  V8 = @{ InpStopVariant = 1; InpPremDisc = "true"; InpBiasAgree = "true"; InpFixedTarget = "true"; InpFixedR = 2.0 }
+  V9 = @{ InpPremDisc = "true"; InpLondonOnly = "true"; InpBiasAgree = "true"; InpFixedTarget = "true"; InpFixedR = 2.0 }
 }
+if ($Only.Count -gt 0) { foreach ($k in @($versions.Keys)) { if ($Only -notcontains $k) { $versions.Remove($k) } } }
 $styles = [ordered]@{ intraday = 0; scalper = 1 }
 $periods = @(
   @{ name = "train"; from = $TrainFrom; to = $TrainTo; model = $TrainModel },

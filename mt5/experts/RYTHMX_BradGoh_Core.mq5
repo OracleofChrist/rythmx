@@ -34,6 +34,14 @@ input ENUM_RX_STOP    InpStopVariant  = STOP_FARTHER;
 input bool            InpExtremeOnly  = false;   // V5: trade only the extreme zone
 input bool            InpUseFVG       = true;    // allow FVG zones left by the displacement
 
+input group "Brad Goh YouTube rules (V6+, all off = V1-V5 unchanged). See docs/strategies/brad-goh-youtube-check.md"
+input bool   InpPremDisc     = false; // only buy in discount / sell in premium of the bias-TF swing range
+input double InpPDLevel      = 0.5;   // 0.5 = his 50% equilibrium (TEST PARAM: 0.5 / 0.618)
+input bool   InpLondonOnly   = false; // his A+ checklist: London kill zone only
+input bool   InpBiasAgree    = false; // bias TF and M15 internal structure must agree
+input bool   InpFixedTarget  = false; // fixed R target instead of the next swing
+input double InpFixedR       = 2.0;   // his beginner target: 2R (net of costs)
+
 input group "Rulebook (rulebook.json)"
 input ENUM_RX_MODE    InpRiskMode         = MODE_DEFAULT;
 input double          InpMinRR            = 1.5;   // minimum net reward-to-risk
@@ -332,7 +340,26 @@ bool TimingOK(string &why)
    datetime u = UtcNow();
    if(InRollover(u))          { why = "timing: daily rollover window"; return false; }
    if(SessionIndex(u) < 0)    { why = "timing: outside the four sessions"; return false; }
+   if(InpLondonOnly && SessionIndex(u) != 1) { why = "timing: London kill zone only (V6)"; return false; }
    return true;
+  }
+
+// Premium/discount: is the zone in the right half of the latest bias-TF swing range?
+bool InRightHalf(int d, double zTop, double zBot)
+  {
+   if(!InpPremDisc) return true;
+   MqlRates r[];
+   int n = GetRates(g_biasTF, 300, r);
+   int s = InpSwingBars;
+   double hi = 0, lo = 0; bool fh = false, fl = false;
+   for(int k = n - 1 - s; k >= s && !(fh && fl); k--)
+     {
+      if(!fh && PivotHigh(r, n, k, s)) { hi = r[k].high; fh = true; }
+      if(!fl && PivotLow(r, n, k, s))  { lo = r[k].low;  fl = true; }
+     }
+   if(!fh || !fl || hi <= lo) return false;
+   double mid = (zTop + zBot) / 2.0, range = hi - lo;
+   return (d > 0 ? mid <= lo + InpPDLevel * range : mid >= hi - InpPDLevel * range);
   }
 
 bool RulebookOK(string &why)
@@ -503,12 +530,14 @@ void TryPlace(string model, double entry, double atr)
    g_s.entry = entry; g_s.sl = sl;
    if((d > 0 && sl >= entry) || (d < 0 && sl <= entry)) { CancelSetup("BLOCK", "no valid stop"); return; }
 
-   double tp;
-   if(!FindTarget(d, entry, tp)) { CancelSetup("BLOCK", "no clear target"); return; }
-   g_s.tp = tp;
-
    double vpp  = ValuePerPrice();
    double cost = spread + InpSlippagePoints * _Point + (vpp > 0 ? InpCommissionPerLot / vpp : 0);
+   double tp;
+   if(InpFixedTarget)
+      tp = entry + d * (InpFixedR * (MathAbs(entry - sl) + cost) + cost);   // exactly InpFixedR net of costs
+   else if(!FindTarget(d, entry, tp)) { CancelSetup("BLOCK", "no clear target"); return; }
+   g_s.tp = tp;
+
    double risk = MathAbs(entry - sl), reward = MathAbs(tp - entry);
    double netR = (reward - cost) / (risk + cost);
    g_s.plannedR = netR;
@@ -692,6 +721,13 @@ void OnNewEntryBar()
       case ST_IDLE:
         {
          if(pick < 0) return;
+         if(!InRightHalf(g_bias, g_zones[pick].top, g_zones[pick].bottom)) return;            // V6: premium/discount
+         if(InpBiasAgree)
+           {
+            MqlRates zr[];
+            int zn = GetRates(g_zoneTF, 300, zr);
+            if(zn < 50 || BiasOf(zr, zn, InpInternalBars) != g_bias) return;                  // V6: HTF + internal agree
+           }
          if(InpExtremeOnly)
             for(int i = 0; i < ArraySize(g_zones); i++)
                if(i != pick && !g_zones[i].dead && g_zones[i].dir == g_bias &&
