@@ -44,6 +44,16 @@ input double InpFixedR       = 2.0;   // his beginner target: 2R (net of costs)
 input bool   InpBradZones    = false; // V10: supply/demand base zone from the extreme; used only once filled to 50%
 input int    InpBaseMaxBars  = 3;     // V10: small candles that can make the base (TEST PARAM)
 
+input group "Owner's trade management (V18+, off = single target as before). Test only."
+input bool   InpManage       = false; // TP1 partial, breakeven, layering
+input double InpPipSize      = 0.10;  // gold: 1 pip = 0.10 price
+input double InpTP1R         = 1.0;   // TP1 at this many R from the first entry
+input double InpTP1ClosePct  = 50;    // % of the volume closed at TP1 (rest runs to TP2 = the normal target)
+input double InpBEPips       = 50;    // move stop to breakeven after this many pips in favour (0 = off)
+input double InpLayerPips    = 40;    // add a layer every N pips against the trade, until the stop (0 = off)
+input int    InpMaxLayers    = 5;     // most positions in one trade, first one included
+// Risk rule kept: ALL layers together risk no more than the Rulebook's % (the risk is split, never added).
+
 input group "Rulebook (rulebook.json)"
 input ENUM_RX_MODE    InpRiskMode         = MODE_DEFAULT;
 input double          InpMinRR            = 1.5;   // minimum net reward-to-risk
@@ -121,6 +131,12 @@ RxSetup         g_s;
 int             g_bias = 0;
 datetime        g_lastEntryBar = 0, g_lastZoneBar = 0;
 int             g_fh = INVALID_HANDLE;
+
+// trade management state (V18+)
+double g_mgPnl = 0, g_mgFirst = 0, g_mgLayerLots = 0, g_mgPlannedSL = 0, g_mgTP2 = 0, g_mgRisk = 0, g_mgCost = 0;
+int    g_mgDir = 0;
+int    g_mgLayers = 0, g_mgMaxLayers = 1;
+bool   g_mgOpen = false, g_mgTP1 = false, g_mgBE = false;
 
 double g_dayStartEq = 0, g_weekStartEq = 0, g_initBal = 0;
 int    g_dayKey = 0, g_weekKey = 0, g_tradesToday = 0, g_consecLoss = 0;
@@ -585,12 +601,32 @@ void TryPlace(string model, double entry, double atr)
    double minLot   = SymbolInfoDouble(_Symbol, SYMBOL_VOLUME_MIN);
    double maxLot   = SymbolInfoDouble(_Symbol, SYMBOL_VOLUME_MAX);
    if(lossLot <= 0 || step <= 0) { CancelSetup("BLOCK", "symbol specs unavailable"); return; }
-   double lots = MathFloor(riskMon / lossLot / step) * step;
+   // Owner's layering (V18+): plan N equal positions (first + layers every InpLayerPips against the trade).
+   // The Rulebook risk is SPLIT across all of them: if every layer fills and the stop is hit, the total
+   // loss is still the Rulebook % (never more). Fewer layers if the minimum lot does not allow N.
+   int    nPlan = 1;
+   double sumLoss = lossLot;               // loss per 1 lot of EACH position, summed over the planned positions
+   double layerDist = InpLayerPips * InpPipSize;
+   if(InpManage && layerDist > 0)
+     {
+      nPlan = MathMax(1, MathMin(InpMaxLayers, 1 + (int)MathFloor((risk - 1e-9) / layerDist)));
+      while(nPlan > 1)
+        {
+         sumLoss = 0;
+         for(int k = 0; k < nPlan; k++) sumLoss += (risk - k * layerDist) * vpp + InpCommissionPerLot;
+         if(MathFloor(riskMon / sumLoss / step) * step >= minLot) break;
+         nPlan--;
+        }
+      if(nPlan == 1) sumLoss = lossLot;
+     }
+   double lots = MathFloor(riskMon / sumLoss / step) * step;
    if(lots < minLot) { CancelSetup("BLOCK", "stop too wide for the minimum lot"); return; }
    if(lots > maxLot) lots = maxLot;
-   if(lots * lossLot > eq * RiskCapPct() / 100.0) { CancelSetup("BLOCK", "risk above hard cap"); return; }
+   if(lots * sumLoss > eq * RiskCapPct() / 100.0) { CancelSetup("BLOCK", "risk above hard cap"); return; }
    g_s.lots = lots;
-   g_riskMoney = lots * lossLot;
+   g_riskMoney = lots * sumLoss;          // 1R = the whole planned risk of the trade, all layers together
+   g_mgMaxLayers = nPlan; g_mgLayerLots = lots; g_mgRisk = risk; g_mgCost = cost;
+   g_mgPlannedSL = sl; g_mgTP2 = tp; g_mgDir = d;
 
    entry = NormalizeDouble(entry, _Digits);
    sl    = NormalizeDouble(sl, _Digits);
@@ -839,7 +875,7 @@ int OnInit()
    g_initBal = AccountInfoDouble(ACCOUNT_BALANCE);
    OpenLog();
    UpdatePeriods();
-   PrintFormat("RYTHMX Brad Goh core v0.10 | style=%s confirm=%d entry=%d stop=%d mode=%d | log: Common\\Files\\%s",
+   PrintFormat("RYTHMX Brad Goh core v0.11 | style=%s confirm=%d entry=%d stop=%d mode=%d | log: Common\\Files\\%s",
                (InpStyle == STYLE_SCALPER ? "scalper" : "intraday"), InpConfirm, InpEntryMode, InpStopVariant,
                InpRiskMode, InpLogFile);
    return INIT_SUCCEEDED;
@@ -852,8 +888,100 @@ void OnDeinit(const int reason)
    if(g_fh != INVALID_HANDLE) FileClose(g_fh);
   }
 
+// One finished trade (all its positions together): counts, wins, two-loss lock.
+void FinishTrade(double p)
+  {
+   double r = (g_riskMoney > 0 ? p / g_riskMoney : 0);
+   g_closed++; g_sumR += r;
+   if(p > 0) { g_wins++; g_consecLoss = 0; }
+   else
+     {
+      g_consecLoss++;
+      if(g_consecLoss >= 2) { g_lockSessionKey = SessionKey(UtcNow()); Log("LOCK", "two losses in a row: session locked"); }
+     }
+   Log("CLOSED", (p > 0 ? "win" : "loss"), p, r);
+   g_entryComm = 0;
+   ResetSetup();
+  }
+
+// Owner's trade management (V18+), every tick while a trade is on
+void ManageTrade()
+  {
+   if(!g_mgOpen) return;
+   if(!PositionOpen())                       // everything closed: total the whole trade once
+     {
+      g_mgOpen = false;
+      FinishTrade(g_mgPnl);
+      return;
+     }
+   int    d    = g_mgDir;
+   double bid  = SymbolInfoDouble(_Symbol, SYMBOL_BID), ask = SymbolInfoDouble(_Symbol, SYMBOL_ASK);
+   double px   = (d > 0 ? bid : ask);        // price the position would close at
+   double fav  = d * (px - g_mgFirst);       // move in favour of the first entry
+   double step = SymbolInfoDouble(_Symbol, SYMBOL_VOLUME_STEP), minLot = SymbolInfoDouble(_Symbol, SYMBOL_VOLUME_MIN);
+
+   // TP1: close part of every open position once
+   if(!g_mgTP1 && InpTP1R > 0 && fav >= InpTP1R * g_mgRisk)
+     {
+      g_mgTP1 = true;
+      for(int i = PositionsTotal() - 1; i >= 0; i--)
+        {
+         ulong t = PositionGetTicket(i);
+         if(t == 0 || PositionGetString(POSITION_SYMBOL) != _Symbol || PositionGetInteger(POSITION_MAGIC) != InpMagic) continue;
+         double vol = PositionGetDouble(POSITION_VOLUME);
+         double cut = MathFloor(vol * InpTP1ClosePct / 100.0 / step) * step;
+         if(cut >= minLot && vol - cut >= minLot - 1e-9) trade.PositionClosePartial(t, cut);
+         else if(cut >= minLot) trade.PositionClose(t);
+        }
+      Log("TP1", StringFormat("TP1 hit: %.0f%% closed", InpTP1ClosePct));
+     }
+
+   // Breakeven: after InpBEPips in favour, stop to the average entry (+ costs) on every position
+   if(!g_mgBE && InpBEPips > 0 && fav >= InpBEPips * InpPipSize)
+     {
+      double vSum = 0, pSum = 0;
+      for(int i = PositionsTotal() - 1; i >= 0; i--)
+        {
+         ulong t = PositionGetTicket(i);
+         if(t == 0 || PositionGetString(POSITION_SYMBOL) != _Symbol || PositionGetInteger(POSITION_MAGIC) != InpMagic) continue;
+         vSum += PositionGetDouble(POSITION_VOLUME); pSum += PositionGetDouble(POSITION_VOLUME) * PositionGetDouble(POSITION_PRICE_OPEN);
+        }
+      if(vSum > 0)
+        {
+         double be = NormalizeDouble(pSum / vSum + d * g_mgCost, _Digits);
+         if((d > 0 && be < bid) || (d < 0 && be > ask))
+           {
+            g_mgBE = true;
+            for(int i = PositionsTotal() - 1; i >= 0; i--)
+              {
+               ulong t = PositionGetTicket(i);
+               if(t == 0 || PositionGetString(POSITION_SYMBOL) != _Symbol || PositionGetInteger(POSITION_MAGIC) != InpMagic) continue;
+               trade.PositionModify(t, be, PositionGetDouble(POSITION_TP));
+              }
+            Log("BE", "stop moved to breakeven");
+           }
+        }
+     }
+
+   // Layers: one more position each InpLayerPips against the first entry, same stop and target, until the stop
+   double layerDist = InpLayerPips * InpPipSize;
+   if(!g_mgBE && layerDist > 0 && g_mgLayers < g_mgMaxLayers)
+     {
+      double entryPx = (d > 0 ? ask : bid);
+      if(-d * (entryPx - g_mgFirst) >= g_mgLayers * layerDist && d * (entryPx - g_mgPlannedSL) > 0)
+        {
+         string cmt = "RX L" + IntegerToString(g_mgLayers + 1);
+         bool ok = (d > 0 ? trade.Buy(g_mgLayerLots, _Symbol, 0, g_mgPlannedSL, g_mgTP2, cmt)
+                          : trade.Sell(g_mgLayerLots, _Symbol, 0, g_mgPlannedSL, g_mgTP2, cmt));
+         if(ok) { g_mgLayers++; Log("LAYER", StringFormat("layer %d added", g_mgLayers)); }
+         else   { g_mgLayers = g_mgMaxLayers; Log("ERROR", "layer rejected: " + trade.ResultRetcodeDescription()); }
+        }
+     }
+  }
+
 void OnTick()
   {
+   if(InpManage) ManageTrade();
    datetime zb = iTime(_Symbol, g_zoneTF, 0);
    if(zb != g_lastZoneBar) { g_lastZoneBar = zb; ScanZones(); UpdateZones(); }
    datetime eb = iTime(_Symbol, g_entryTF, 0);
@@ -866,6 +994,22 @@ void OnTradeTransaction(const MqlTradeTransaction &trans, const MqlTradeRequest 
    if(!HistoryDealSelect(trans.deal)) return;
    if(HistoryDealGetInteger(trans.deal, DEAL_MAGIC) != InpMagic) return;
    long entryType = HistoryDealGetInteger(trans.deal, DEAL_ENTRY);
+
+   if(InpManage)   // many deals per trade: add them all up; ManageTrade() totals once everything is closed
+     {
+      g_mgPnl += HistoryDealGetDouble(trans.deal, DEAL_PROFIT) + HistoryDealGetDouble(trans.deal, DEAL_COMMISSION)
+               + HistoryDealGetDouble(trans.deal, DEAL_SWAP);
+      if(entryType == DEAL_ENTRY_IN && !g_mgOpen)
+        {
+         g_tradesToday++;
+         g_mgOpen = true; g_mgTP1 = false; g_mgBE = false; g_mgLayers = 1;
+         g_mgPnl = HistoryDealGetDouble(trans.deal, DEAL_COMMISSION);
+         g_mgFirst = HistoryDealGetDouble(trans.deal, DEAL_PRICE);
+         if(g_s.state == ST_ORDER) g_s.state = ST_IN_TRADE;
+         Log("FILLED", "order filled");
+        }
+      return;
+     }
 
    if(entryType == DEAL_ENTRY_IN)
      {

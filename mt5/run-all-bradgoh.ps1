@@ -29,6 +29,16 @@ $versions = [ordered]@{
   V11 = @{ InpBradZones = "true"; InpZoneMaxAgeBars = 0; InpStopVariant = 1; InpPremDisc = "true"; InpBiasAgree = "true"; InpFixedTarget = "true"; InpFixedR = 2.0; InpLondonOnly = "true" }
   V12 = @{ InpBradZones = "true"; InpZoneMaxAgeBars = 96; InpStopVariant = 1; InpPremDisc = "true"; InpBiasAgree = "true"; InpFixedTarget = "true"; InpFixedR = 2.0 }
   V13 = @{ InpBradZones = "true"; InpZoneMaxAgeBars = 0 }
+  # V14+: wider stop buffer (76% of trades hit the full stop; median stop was only ~4 price units on gold)
+  V14 = @{ InpStopAtrMult = 0.5 }
+  V15 = @{ InpStopAtrMult = 1.0 }
+  V16 = @{ InpBradZones = "true"; InpZoneMaxAgeBars = 0; InpStopAtrMult = 1.0 }
+  V17 = @{ InpStopAtrMult = 1.0; InpFixedTarget = "true"; InpFixedR = 1.5 }
+  # V18+: owner's trade management: TP1 = 1R closes 50%, rest to TP2; breakeven after 50 pips; a layer every 40 pips
+  #       against the trade until the stop. Gold: 1 pip = 0.10. All layers together risk the Rulebook 0.5% (split).
+  V18 = @{ InpManage = "true" }
+  V19 = @{ InpManage = "true"; InpStopAtrMult = 1.0; InpFixedTarget = "true"; InpFixedR = 2.0 }
+  V20 = @{ InpManage = "true"; InpStopAtrMult = 1.0 }
 }
 if ($Only.Count -gt 0) { foreach ($k in @($versions.Keys)) { if ($Only -notcontains $k) { $versions.Remove($k) } } }
 $styles = [ordered]@{ intraday = 0; scalper = 1 }
