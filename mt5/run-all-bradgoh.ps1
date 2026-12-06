@@ -24,6 +24,11 @@ $versions = [ordered]@{
   V7 = @{ InpStopVariant = 1; InpPremDisc = "true"; InpLondonOnly = "true"; InpBiasAgree = "true"; InpMinRR = 2.0 }
   V8 = @{ InpStopVariant = 1; InpPremDisc = "true"; InpBiasAgree = "true"; InpFixedTarget = "true"; InpFixedR = 2.0 }
   V9 = @{ InpPremDisc = "true"; InpLondonOnly = "true"; InpBiasAgree = "true"; InpFixedTarget = "true"; InpFixedR = 2.0 }
+  # V10+: Brad's zone rules (supply/demand base, used only at a 50% fill, no 24-bar expiry)
+  V10 = @{ InpBradZones = "true"; InpZoneMaxAgeBars = 0; InpStopVariant = 1; InpPremDisc = "true"; InpBiasAgree = "true"; InpFixedTarget = "true"; InpFixedR = 2.0 }
+  V11 = @{ InpBradZones = "true"; InpZoneMaxAgeBars = 0; InpStopVariant = 1; InpPremDisc = "true"; InpBiasAgree = "true"; InpFixedTarget = "true"; InpFixedR = 2.0; InpLondonOnly = "true" }
+  V12 = @{ InpBradZones = "true"; InpZoneMaxAgeBars = 96; InpStopVariant = 1; InpPremDisc = "true"; InpBiasAgree = "true"; InpFixedTarget = "true"; InpFixedR = 2.0 }
+  V13 = @{ InpBradZones = "true"; InpZoneMaxAgeBars = 0 }
 }
 if ($Only.Count -gt 0) { foreach ($k in @($versions.Keys)) { if ($Only -notcontains $k) { $versions.Remove($k) } } }
 $styles = [ordered]@{ intraday = 0; scalper = 1 }

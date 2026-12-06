@@ -41,6 +41,8 @@ input bool   InpLondonOnly   = false; // his A+ checklist: London kill zone only
 input bool   InpBiasAgree    = false; // bias TF and M15 internal structure must agree
 input bool   InpFixedTarget  = false; // fixed R target instead of the next swing
 input double InpFixedR       = 2.0;   // his beginner target: 2R (net of costs)
+input bool   InpBradZones    = false; // V10: supply/demand base zone from the extreme; used only once filled to 50%
+input int    InpBaseMaxBars  = 3;     // V10: small candles that can make the base (TEST PARAM)
 
 input group "Rulebook (rulebook.json)"
 input ENUM_RX_MODE    InpRiskMode         = MODE_DEFAULT;
@@ -388,6 +390,30 @@ bool RulebookOK(string &why)
 //====================================================================
 //  Zones (gate 2, M15): order blocks and FVGs from a displacement
 //====================================================================
+// V10: a zone counts as used once price has filled it to its 50% level (Brad Goh, Ep 7)
+bool ZoneMitigated(int dir, double top, double bottom, double lo, double hi)
+  {
+   double mid = (top + bottom) / 2.0;
+   return (dir > 0 ? lo <= mid : hi >= mid);
+  }
+
+// V10: supply/demand base = the small candles right before the displacement (or the last opposing
+// candle if none are small), drawn from the extreme (wicks included)
+bool BaseZone(const MqlRates &z[], int i, double avg, int dir, double &top, double &bottom)
+  {
+   int cnt = 0; top = -DBL_MAX; bottom = DBL_MAX;
+   for(int j = i - 1; j >= MathMax(0, i - InpBaseMaxBars); j--)
+     {
+      if(MathAbs(z[j].close - z[j].open) >= avg) break;
+      top = MathMax(top, z[j].high); bottom = MathMin(bottom, z[j].low); cnt++;
+     }
+   if(cnt > 0) return true;
+   for(int j = i - 1; j >= MathMax(0, i - 10); j--)
+      if((dir > 0 && z[j].close < z[j].open) || (dir < 0 && z[j].close > z[j].open))
+        { top = z[j].high; bottom = z[j].low; return true; }
+   return false;
+  }
+
 void AddZone(int dir, double top, double bottom, datetime created, int type,
              const MqlRates &z[], int n, int afterIdx)
   {
@@ -402,7 +428,8 @@ void AddZone(int dir, double top, double bottom, datetime created, int type,
    for(int j = afterIdx + 1; j < n; j++)
      {
       if((dir > 0 && z[j].close < bottom) || (dir < 0 && z[j].close > top)) { nz.dead = true; break; }
-      if(z[j].low <= top && z[j].high >= bottom) nz.tapped = true;
+      if(InpBradZones) { if(ZoneMitigated(dir, top, bottom, z[j].low, z[j].high)) nz.tapped = true; }
+      else if(z[j].low <= top && z[j].high >= bottom) nz.tapped = true;
      }
    int sz = ArraySize(g_zones);
    ArrayResize(g_zones, sz + 1);
@@ -430,6 +457,9 @@ void ScanZones()
          // bullish displacement closing beyond the prior swing high
          if(body > 0 && hH && body >= InpDisplMult * avg && z[i].close > lh)
            {
+            double bt, bb;
+            if(InpBradZones && BaseZone(z, i, avg, +1, bt, bb)) AddZone(+1, bt, bb, z[i].time, 2, z, n, i);
+            else
             for(int j = i - 1; j >= MathMax(0, i - 10); j--)
                if(z[j].close < z[j].open) { AddZone(+1, z[j].high, z[j].low, z[i].time, 0, z, n, i); break; }
             if(InpUseFVG && i + 1 < n && z[i+1].low > z[i-1].high)
@@ -438,6 +468,9 @@ void ScanZones()
          // bearish displacement closing beyond the prior swing low
          if(body < 0 && hL && -body >= InpDisplMult * avg && z[i].close < ll)
            {
+            double bt, bb;
+            if(InpBradZones && BaseZone(z, i, avg, -1, bt, bb)) AddZone(-1, bt, bb, z[i].time, 2, z, n, i);
+            else
             for(int j = i - 1; j >= MathMax(0, i - 10); j--)
                if(z[j].close > z[j].open) { AddZone(-1, z[j].high, z[j].low, z[i].time, 0, z, n, i); break; }
             if(InpUseFVG && i + 1 < n && z[i+1].high < z[i-1].low)
@@ -461,7 +494,7 @@ void UpdateZones()
      {
       if(!g_zones[i].dead)
         {
-         if(ZoneAgeBars(g_zones[i].created) > InpZoneMaxAgeBars) g_zones[i].dead = true;
+         if(InpZoneMaxAgeBars > 0 && ZoneAgeBars(g_zones[i].created) > InpZoneMaxAgeBars) g_zones[i].dead = true;
          else if(g_zones[i].dir > 0 && lastClose < g_zones[i].bottom) g_zones[i].dead = true;
          else if(g_zones[i].dir < 0 && lastClose > g_zones[i].top)    g_zones[i].dead = true;
         }
@@ -704,7 +737,9 @@ void OnNewEntryBar()
       if(g_zones[i].dead || g_zones[i].tapped) continue;
       if(b.low <= g_zones[i].top && b.high >= g_zones[i].bottom)
         {
-         g_zones[i].tapped = true;
+         // V10: only a 50% fill uses the zone up; a lighter touch can still start a setup
+         if(!InpBradZones || ZoneMitigated(g_zones[i].dir, g_zones[i].top, g_zones[i].bottom, b.low, b.high))
+            g_zones[i].tapped = true;
          if(g_zones[i].dir != g_bias || g_bias == 0) continue;
          if(pick < 0 ||
             (g_bias > 0 && g_zones[i].bottom < g_zones[pick].bottom) ||
@@ -753,7 +788,7 @@ void OnNewEntryBar()
          double zoneFar = (g_s.dir > 0 ? g_s.zBot : g_s.zTop);
          if((g_s.dir > 0 && b.close < zoneFar) || (g_s.dir < 0 && b.close > zoneFar))
            { CancelSetup("CANCEL", "body closed through the zone far edge"); return; }
-         if(ZoneAgeBars(g_s.zCreated) > InpZoneMaxAgeBars) { CancelSetup("CANCEL", "zone expired"); return; }
+         if(InpZoneMaxAgeBars > 0 && ZoneAgeBars(g_s.zCreated) > InpZoneMaxAgeBars) { CancelSetup("CANCEL", "zone expired"); return; }
          if(g_s.state == ST_WAIT_SWEEP) StepWaitSweep(e, n, atr);
          else                           StepWaitConfirm(e, n, atr);
          return;
@@ -772,7 +807,7 @@ void OnNewEntryBar()
          if(g_s.orderBars > InpFillBars) why = "unfilled after the fill window";
          else if((g_s.dir > 0 && b.close < zoneFar) || (g_s.dir < 0 && b.close > zoneFar)) why = "body closed through the zone far edge";
          else if((g_s.dir > 0 && b.close < g_s.sweepExt) || (g_s.dir < 0 && b.close > g_s.sweepExt)) why = "body closed beyond the sweep extreme";
-         else if(ZoneAgeBars(g_s.zCreated) > InpZoneMaxAgeBars) why = "zone expired";
+         else if(InpZoneMaxAgeBars > 0 && ZoneAgeBars(g_s.zCreated) > InpZoneMaxAgeBars) why = "zone expired";
          else { string tw; if(!TimingOK(tw)) why = tw; }
          if(why != "") CancelSetup("CANCEL", why);
          return;
