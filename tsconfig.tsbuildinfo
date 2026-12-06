@@ -1,0 +1,1 @@
+{"root":["./src/engine/config.ts","./src/engine/editlock.ts","./src/engine/engine.ts","./src/engine/index.ts","./src/engine/pulse.ts","./src/engine/rulebook.ts","./src/engine/sizing.ts","./src/engine/time.ts","./src/engine/types.ts","./tests/fixtures.ts","./tests/scenarios.test.ts","./tests/sizing-and-rulebook.test.ts"],"version":"5.9.3"}
