@@ -1,0 +1,138 @@
+# RYTHMX_Core: each strategy, its rules, how the robot detects it, and its defects (7 Dec 2026)
+
+Robot: `mt5/experts/RYTHMX_Core.mq5`. All numbers: gold (XAUUSD.m), 0.5% risk, costs included.
+"Train" = Jan 2025-Jun 2026, "Holdout" = Jul-Nov 2026 (untouched). R = the risk of one trade.
+Words: **swing high/low** = a bar higher/lower than the bars on each side (3 each side on H1/H4, 2 on M15/M5/M1).
+**Sweep** = price runs past a swing then turns. **Shift** = a candle closes past the last opposite swing.
+
+## Shared rules (every strategy goes through these)
+- Rulebook gate: 0.5% risk, daily stop 2%, weekly stop 5%, max 3 trades a day, 2 losses in a row = done for the day,
+  10 minutes rest after a loss, one position at a time, no entries 20:45-22:15 UTC (rollover), net reward >= 1.5R.
+- Target: fixed 2R net of costs unless the strategy says otherwise.
+- Time: broker clock converted to UTC, New York and London time with daylight saving (broker assumed GMT+2/+3).
+
+**Shared defects**
+1. **News is not blocked in backtests**: MT5's news calendar does not work in the tester. All strategies trade through NFP/CPI.
+2. **First-come wins**: with several strategies on, whichever fires first takes the one position slot.
+3. **Broker clock assumption** (GMT+2, +3 in US summer) is not verified against JustMarkets' server.
+4. **Hour-of-day results are not stable**: e.g. Callisto at 03:00 UTC made +13.6R in holdout but lost -12.8R in training. Filtering by hour would be curve-fitting.
+
+---
+
+## 1. BG: Brad Goh (Market Mechanics Ep 17), intraday and scalper modes
+**Source**: Ep 17 transcript (his own "mechanical plan"), Ep 12 killzones, Ep 19 when not to trade.
+
+| Step | Intraday (his day-trader set) | Scalper (his scalper set, new) |
+|---|---|---|
+| Trend + swing range | H4 | H1 |
+| Zone (pivot candle before a big move, most extreme, unbroken, right half of the range) | H4 | M15 |
+| Trigger (sweep of a swing + close past the last opposite swing) | M15 | M1 |
+| Entry | limit in the zone that caused the shift | same |
+| Stop | beyond the sweep low/high + buffer | same |
+| Target | nearest opposing swing (his rule) or 2R | same |
+| Time | London 02-05 NY (+ NY 07-10 NY option); no Mon/Fri; no December | same |
+
+**How it is detected**: each new trigger bar: find the trend; find the swing range and its 50%; search zone candles
+(opposite candle followed by a candle whose body is 1.5x the 10-bar average) inside the range, on the right side of 50%,
+never closed through; pick the most extreme. When a bar touches it, arm the setup. Inside the killzone, wait for the
+extreme to run a prior swing, then a fresh close past the last opposite swing. Place the limit.
+
+**Defects found**
+- Intraday is far too rare on gold: 11-17 setups in 18 months; 10 of 11 blocked because the nearest swing target was < 1.5R.
+- 27 of 40 armed setups died because an M15 candle closed through the 4H zone (gold moves through H4 zones fast).
+- He never defines: swing size, stop buffer, what "big move" means, risk %. These are our choices (TEST PARAMs).
+- Fixed 2R version: 11 trades train (-0.15R), 6 holdout (-0.46R).
+- Scalper mode results: see the end of this file.
+
+## 2. CAL: Callisto (M15 FVG -> M1 CHOCH -> retest)
+**Source**: handover section 5.6A (public Telegram examples, no statistics).
+**Rules**: most recent untouched M15 fair value gap in the H1 trend direction; first touch only; an M1 candle closes past
+the last opposite M1 swing (CHOCH); limit order back at that broken level for 15 minutes; stop beyond the lowest point
+since the touch + buffer; 2R.
+**How it is detected**: every M1 bar scans the last 60 M15 bars for the newest gap (candle 1 high below candle 3 low),
+checks nothing has touched it, waits for an M1 bar to touch it, then watches M1 closes against the M1 swings for 60 min.
+**Results**: train 801 trades, +0.01R, PF 0.99, drawdown 30%. Holdout 229 trades, 33% wins, +0.08R, PF 1.10.
+**Defects**
+- Too many signals (1,427 in training) and 67% of trades hit the full stop: the M1 CHOCH happens very often and means little.
+- Median stop only $5.9 on gold: one normal wick takes it out.
+- The source never says which FVG is eligible or how long to wait; our "newest, 60 minutes" is a guess.
+- Big drawdown (30% train) shows long losing runs even with the daily stops.
+
+## 3. MTCE: Madam TCE (proxy rules)
+**Source**: handover 5.6B. Her notes do not give entry, stop or target, so these are **stand-in rules from other tutorials**.
+**Rules**: H1 swing high closed through upward becomes support (mirror for sells); a trendline through the last two
+rising H1 swing lows must meet that level (within 2 x 0.25 x ATR); an M15 candle dips into the zone and closes back
+above the level -> buy now; stop below the zone + buffer; 2R.
+**How it is detected**: every M15 bar: latest H1 swing, was it closed through, do the last two swing lows rise, does the
+trendline value reach the level, did this M15 bar retest it.
+**Results**: train 83 trades, +0.05R. Holdout 31 trades, 19% wins, -0.42R, PF 0.48 (worst).
+**Defects**
+- Proxy rules: we do not know her real entry/stop/target.
+- Median stop $13: wide, so 2R targets are far and rarely reached (25 of 31 holdout trades hit the full stop).
+- The trendline is an automatic two-point line; a human would draw it differently.
+
+## 4. V61: TCE Scalper V6.1 (research EA port)
+**Source**: handover 5.6C (the team's own V6.1 EA; earlier result: PF 1.06 over 3.5 months).
+**Rules**: H1 and M15 trend must not disagree; an M5 candle closes past the last M5 swing -> zone = that level +/- $0.50,
+lives 120 minutes; price must leave the zone, then come back within 45 minutes; inside it, an M1 engulfing or M1 CHOCH
+-> buy now; stop at the last M1 swing - $1.00, allowed $5-$15, otherwise a fixed $10 stop; target 3R.
+**How it is detected**: M5 bars create the zone; M1 bars watch leave/return and the confirmation candle.
+**Results**: train 288 trades, +0.07R, PF 1.08. Holdout 98 trades, 27% wins, +0.10R, PF 1.12 (**best, both periods positive**).
+**Defects**
+- **76% of trades use the $10 fallback stop** (219 of 288 train, 73 of 98 holdout): the M1 swing stop is almost never
+  inside $5-$15, so the "structure" stop is really a fixed $10 stop.
+- 73% of trades hit the full stop; profit comes from rare 3R wins.
+- One confirmation (engulfing OR CHOCH) is enough in this profile; M1 engulfings are very common on gold.
+- Original EA had partials at 1.5R and +0.5R lock; not used (Rulebook single target).
+
+## 5. ORB: Opening range breakout
+**Source**: handover 5.6D (seller's tools and small samples; anchored on the 09:30 New York stock open).
+**Rules**: range = first 15 minutes after 08:00 London and after 09:30 New York; first M5 close outside the range in the
+H1 trend direction; limit back at the range edge for 2 hours; stop beyond the other side of the range; 2R.
+**How it is detected**: builds the range from M1 bars, then watches M5 closes.
+**Results**: train 326 trades, +0.09R, PF 1.15. Holdout 85 trades, -0.05R, PF 0.94.
+**Defects**
+- The 09:30 stock open has no proven meaning for gold (handover marks it OPEN).
+- Stop = whole range ($9-11 median), so 2R needs a big move; 69% full stops in holdout.
+- London open hour 08 UTC lost in training (-16R) but won in holdout (+3.7R): unstable.
+- 110 breaks cancelled for being against the H1 trend: the filter removes most signals.
+
+## 6. ASW: Asian Sweep (ICT/FXNX version)
+**Source**: research card (FXNX blog, Punjabi video summary; a third-party replay of these rules lost money).
+**Rules**: Asian range = 20:00-00:00 New York; between 02:00-05:00 New York price runs past one side; only if that side is
+against the H4 trend; then an M5 close past the last opposite M5 swing -> enter now; stop beyond the sweep + 0.1 x ATR(M15); 2R.
+**Results**: train 102 trades, -0.09R, PF 0.87. Holdout 31 trades, 0.00R, PF 1.06.
+**Defects**
+- Median stop $13.6 (sweeps on gold are deep), so 2R targets are far.
+- 40 of 71 holdout sweeps were against the H4 trend and skipped.
+- No evidence of an edge on gold from any source.
+
+## 7. SB: Silver Bullet (stand-in for "Intraday")
+**Source**: JadeCap video summary (indices, not gold); TradingView author found the hours "not special".
+**Rules**: London range = 02:00-05:00 New York; if one side was swept after 05:00, then in 10:00-11:00 New York the first M5
+fair value gap the other way -> limit at its edge until 11:00; stop behind the gap's first candle; 2R; flat by 15:55 New York.
+**Results**: train 75 trades, +0.09R, PF 1.11 (177 trades, +0.09R without the H4 filter). Holdout 22 trades, -0.04R.
+**Defects**
+- Too few trades for a verdict (22 in 5 months).
+- 15 of 37 holdout orders never filled before 11:00.
+- It is a stand-in: "Intraday" was never defined by the owner.
+
+---
+
+## Overall
+- The detection works (each pattern is found and logged); the rules as taught show **no edge on gold after costs**.
+- Common pattern of failure: about 70% of trades hit the full stop; small average wins cannot pay for that.
+- Best candidates: TCE V6.1 (positive in both periods), then Callisto (positive holdout only).
+- Fixes that are allowed without curve-fitting: correct the V6.1 stop defect, add a news calendar file, verify the broker clock.
+
+## Brad Goh scalper mode (H1 range, M15 zone, M1 trigger): training results
+| Version | Setups found | Trades | Win % | Avg R | PF | Drawdown |
+|---|---|---|---|---|---|---|
+| His nearest-swing target | 186 | 2 (180 blocked: target < 1.5R) | 0% | -0.95 | 0.00 | 1.4% |
+| Fixed 2R | 187 | 87 | 28% | -0.12 | 0.83 | 8.3% |
+| Fixed 2R, Mon/Fri allowed, no premium/discount filter | 368 | 182 | 28% | -0.12 | 0.84 | 13.1% |
+
+- The smaller timeframes give about 10x more zone touches (1,284 vs ~40), so the frequency problem is solved.
+- But 64% of armed zones are broken (an M1 candle closes through the M15 zone) and the trades that do fill lose about -0.12R each.
+- On M1 the nearest opposing swing is almost always under 1.5R, so his own target rule cannot be used at this size.
+- Not run on the holdout: it failed on training, and the holdout stays untouched for a candidate that passes.

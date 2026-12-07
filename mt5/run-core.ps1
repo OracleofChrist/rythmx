@@ -24,6 +24,9 @@ $runs = [ordered]@{
   ORB      = @{ InpORB = "true" }
   ASW      = @{ InpASW = "true" }
   SB       = @{ InpSB = "true" }
+  BGS      = @{ InpBG = "true"; InpBgMode = 1; InpBgWindow = 2 }
+  BGS_2R   = @{ InpBG = "true"; InpBgMode = 1; InpBgWindow = 2; InpBgTargetMode = 0 }
+  BGS_ALL  = @{ InpBG = "true"; InpBgMode = 1; InpBgWindow = 2; InpBgTargetMode = 0; InpBgNoMonFri = "false"; InpBgPremDisc = "false" }
   # round 2 (train first): handover queued tests + Brad Goh killzones on the best candidates
   V61_KZ   = @{ InpV61 = "true"; InpKillzonesOnly = "true" }
   V61_ST   = @{ InpV61 = "true"; InpV61Strict = "true" }

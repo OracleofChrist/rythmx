@@ -49,14 +49,15 @@ input double InpDisplMult    = 1.5;   // displacement body vs 10-bar average bod
 input double InpStopAtrMult  = 0.25;  // stop buffer = max(2 x spread, this x ATR14 of the trigger TF)
 
 input group "Brad Goh (BG) - Market Mechanics Ep 17 mechanical plan"
+input int    InpBgMode       = 0;     // 0 intraday: H4 range+zone, M15 trigger | 1 scalper: H1 range, M15 zone, M1 trigger
 input int    InpBgWindow     = 0;     // killzone for the trigger: 0 London 02-05 NY, 1 New York 07-10 NY, 2 both
 input bool   InpBgPremDisc   = true;  // sell only in 4H premium, buy only in 4H discount
 input bool   InpBgNeedSweep  = true;  // Ep17: sweep + market shift ("two things")
 input int    InpBgTargetMode = 1;     // 0 fixed InpTargetR, 1 nearest opposing M15 swing (Ep17)
 input bool   InpBgNoMonFri   = true;  // Ep19: no Mondays/Fridays (New York days)
 input bool   InpBgNoDecember = true;  // Ep19: no December
-input int    InpBgTouchBars  = 96;    // M15 bars a touched zone stays armed (24 h)
-input int    InpBgFillBars   = 8;     // M15 bars a limit order may wait
+input int    InpBgTouchMin   = 0;     // minutes a touched zone stays armed (0 = 24 h intraday, 4 h scalper)
+input int    InpBgFillMin    = 0;     // minutes a limit may wait (0 = 120 intraday, 30 scalper)
 
 input group "Callisto (CAL)"
 input int    InpCalRetestBars = 15;   // M1 bars for the retest
@@ -321,6 +322,9 @@ void ManageLive()
 //====================================================================
 struct BgState { int st; int d; double zTop, zBot, ext; datetime zTime, touchTime; int bars; };
 BgState bg; datetime bg_lastM15 = 0;
+ENUM_TIMEFRAMES BgRangeTF() { return (InpBgMode == 1 ? PERIOD_H1 : PERIOD_H4); }
+ENUM_TIMEFRAMES BgZoneTF()  { return (InpBgMode == 1 ? PERIOD_M15 : PERIOD_H4); }
+ENUM_TIMEFRAMES BgTrigTF()  { return (InpBgMode == 1 ? PERIOD_M1 : PERIOD_M15); }
 
 bool BgDayOK(datetime ny)
   {
@@ -336,12 +340,14 @@ bool BgWindow(int nyMin)
 // extreme valid 4H pivot-candle zone inside the current 4H swing range, on the right side of 50%
 bool BgFindZone(int d, double &top, double &bot, datetime &zt, double &mid)
   {
-   MqlRates h[]; int n = Bars_(PERIOD_H4, 150, h); if(n < 40) return false;
-   int ih = LastPiv(h, n, InpSwingBars, true, n), il = LastPiv(h, n, InpSwingBars, false, n);
+   MqlRates g[]; int gn = Bars_(BgRangeTF(), 150, g); if(gn < 40) return false;
+   int ih = LastPiv(g, gn, InpSwingBars, true, gn), il = LastPiv(g, gn, InpSwingBars, false, gn);
    if(ih < 0 || il < 0) return false;
-   double hi = h[ih].high, lo = h[il].low; if(hi <= lo) return false;
+   double hi = g[ih].high, lo = g[il].low; if(hi <= lo) return false;
    mid = (hi + lo) / 2.0;
-   int from = MathMin(ih, il) - 30; if(from < 11) from = 11;
+   datetime t0 = g[MathMax(0, MathMin(ih, il) - 5)].time;
+   MqlRates h[]; int n = Bars_(BgZoneTF(), 400, h); if(n < 40) return false;
+   int from = 11; while(from < n - 1 && h[from].time < t0) from++;
    bool found = false;
    for(int i = from; i < n - 1; i++)
      {
@@ -361,23 +367,25 @@ bool BgFindZone(int d, double &top, double &bot, datetime &zt, double &mid)
 
 void StepBG()
   {
-   datetime t15 = iTime(_Symbol, PERIOD_M15, 0); if(t15 == bg_lastM15) return; bg_lastM15 = t15;
-   MqlRates e[]; int n = Bars_(PERIOD_M15, 160, e); if(n < 80) return;
+   datetime t15 = iTime(_Symbol, BgTrigTF(), 0); if(t15 == bg_lastM15) return; bg_lastM15 = t15;
+   MqlRates e[]; int n = Bars_(BgTrigTF(), 160, e); if(n < 80) return;
+   int touchMin = (InpBgTouchMin > 0 ? InpBgTouchMin : (InpBgMode == 1 ? 240 : 1440));
+   int fillMin  = (InpBgFillMin > 0 ? InpBgFillMin : (InpBgMode == 1 ? 30 : 120));
    MqlRates b = e[n-1]; datetime u = UtcNow(), ny = NyTime(u);
    if(bg.st == 0)
      {
-      int d = Bias(PERIOD_H4); if(d == 0) return;
+      int d = Bias(BgRangeTF()); if(d == 0) return;
       double top = 0, bot = 0, mid = 0; datetime zt = 0;
       if(!BgFindZone(d, top, bot, zt, mid)) return;
       if(!(d > 0 ? b.low <= top && b.close > bot : b.high >= bot && b.close < top)) return;   // touched, not broken
       bg.st = 1; bg.d = d; bg.zTop = top; bg.zBot = bot; bg.zTime = zt; bg.touchTime = b.time; bg.ext = Adv(b, d); bg.bars = 0;
-      Log(S_BG, "TAP", d, "price touched an extreme 4H zone in the right half");
+      Log(S_BG, "TAP", d, (InpBgMode == 1 ? "scalper: price touched an extreme M15 zone in the right half of the H1 range" : "price touched an extreme 4H zone in the right half"));
       return;
      }
    int d = bg.d; bg.bars++;
    if(d * (Adv(b, d) - bg.ext) < 0) bg.ext = Adv(b, d);
-   if(Beyond((d > 0 ? bg.zBot : bg.zTop), b.close, d)) { Log(S_BG, "CANCEL", d, "M15 closed through the 4H zone"); bg.st = 0; return; }
-   if(bg.bars > InpBgTouchBars) { Log(S_BG, "CANCEL", d, "no entry trigger in time"); bg.st = 0; return; }
+   if(Beyond((d > 0 ? bg.zBot : bg.zTop), b.close, d)) { Log(S_BG, "CANCEL", d, "a candle closed through the zone"); bg.st = 0; return; }
+   if(b.time - bg.touchTime > touchMin * 60) { Log(S_BG, "CANCEL", d, "no entry trigger in time"); bg.st = 0; return; }
    if(!BgWindow(MinOfDay(ny)) || !BgDayOK(ny)) return;                      // trigger only inside the killzone
    int extIdx = n - 1; for(int k = n - 1; k >= 0 && e[k].time >= bg.touchTime; k--) if(Adv(e[k], d) == bg.ext) { extIdx = k; break; }
    if(InpBgNeedSweep)                                                        // the extreme ran a prior M15 swing
@@ -405,7 +413,7 @@ void StepBG()
       tpR = d * (best - ent) / (d * (ent - sl));
      }
    bg.st = 0;
-   Place(S_BG, d, false, ent, sl, tpR, bg.ext, u + InpBgFillBars * 900, 0, "Ep17: 4H zone touched, sweep + M15 shift in the killzone");
+   Place(S_BG, d, false, ent, sl, tpR, bg.ext, u + fillMin * 60, 0, "Ep17: 4H zone touched, sweep + M15 shift in the killzone");
   }
 
 //====================================================================
