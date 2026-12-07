@@ -42,7 +42,9 @@ input int          InpSlippagePoints   = 10;
 input int          InpMaxSpreadPoints  = 0;     // 0 = off
 input int          InpCooldownMin      = 10;    // Brad Goh Ep22: no new trade for N minutes after a loss
 input bool         InpLeaveOpen        = false; // TEST ONLY (owner 7 Dec 2026): no take-profit, skip the net-R gate; exit at stop or InpOpenFlatNy
-input int          InpOpenFlatNy       = 1655;  // HHMM New York: leave-open trades closed here
+input int          InpOpenFlatNy       = 1655;
+input int          InpMaxTradesDay     = 0;     // TEST ONLY (owner 7 Dec 2026): 0 = rulebook (3), else this cap
+input bool         InpNoLossLock       = false; // TEST ONLY: no "two losses = done for the day"  // HHMM New York: leave-open trades closed here
 input bool         InpKillzonesOnly    = false; // all strategies: entries only in London 02-05 NY and New York 07-10 NY (Ep12)
 
 input group "Shared test parameters (TEST PARAM - freeze on training data)"
@@ -213,7 +215,7 @@ bool InWin(int m, int a, int b) { if(a <= b) return (m >= a && m < b); return (m
 double RiskPct()      { return (InpRiskMode == MODE_COMPETITION ? 1.0 : 0.5); }
 double RiskCapPct()   { return (InpRiskMode == MODE_COMPETITION ? 2.0 : 1.0); }
 double DailyStopPct() { return (InpRiskMode == MODE_COMPETITION ? 4.0 : 2.0); }
-int    MaxTrades()    { return (InpRiskMode == MODE_COMPETITION ? 5 : 3); }
+int    MaxTrades()    { if(InpMaxTradesDay > 0) return InpMaxTradesDay; return (InpRiskMode == MODE_COMPETITION ? 5 : 3); }
 
 double ValuePerPrice()
   { double tv = SymbolInfoDouble(_Symbol, SYMBOL_TRADE_TICK_VALUE_LOSS); if(tv <= 0) tv = SymbolInfoDouble(_Symbol, SYMBOL_TRADE_TICK_VALUE);
@@ -832,7 +834,7 @@ void OnTradeTransaction(const MqlTradeTransaction &tr, const MqlTradeRequest &rq
    int s = (g_sid >= 0 ? g_sid : 0);
    g_closed++; g_sumR += r; st_trades[s]++; st_sumR[s] += r;
    if(p > 0) { g_wins++; st_wins[s]++; g_consecLoss = 0; }
-   else { g_consecLoss++; g_lastLossUtc = UtcNow(); if(g_consecLoss >= 2) { g_lockDay = g_dayKey; Log(s, "LOCK", g_dir, "two losses in a row: done for the day"); } }
+   else { g_consecLoss++; g_lastLossUtc = UtcNow(); if(g_consecLoss >= 2 && !InpNoLossLock) { g_lockDay = g_dayKey; Log(s, "LOCK", g_dir, "two losses in a row: done for the day"); } }
    double rd = g_dir * (g_entry - g_sl), mfe = (rd > 0 && g_best != 0 ? g_dir * (g_best - g_entry) / rd : 0);
    Log(s, "CLOSED", g_dir, StringFormat("%s mfe=%.2f plan=%.2f", (p > 0 ? "win" : "loss"), mfe, g_planR), p, r);
    g_best = 0;

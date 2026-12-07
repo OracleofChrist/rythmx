@@ -197,3 +197,11 @@ Test only: the net-R gate is skipped and no take-profit is set; every trade logs
 - Gold V6.1 left open: +0.24R, PF 1.31 over 298 trades, but drawdown 10.3% (bar: < 6%). Closest to passing so far;
   chosen after seeing results, so only the untouched holdout can confirm it.
 - Analysis script: `python mt5/tools/rr-reach.py "mt5/results/corelog_core_*OPEN_train.csv"`.
+
+## Trades per day and the daily cap (owner 7 Dec 2026)
+- The 3-trades-a-day cap never blocked a trade in any run. What limits the count is **one position at a time**
+  (V6.1 left open: 110 signals skipped because a trade was still running) and how often the patterns appear.
+- Trades per week (training, 78 weeks): V6.1 gold ~3.8 (1-3 on days it trades), BG scalper ~1.1-1.4,
+  TCE combo ~0.9, BG intraday ~0.1-0.2.
+- Gold V6.1 with no daily cap and no "two losses = done" (test only): left open 301 trades, +0.26R, PF 1.35,
+  DD 10.3%; fixed 3R 295 trades, +0.06R, PF 1.06, DD 17.4%.
