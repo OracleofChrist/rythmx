@@ -295,3 +295,39 @@ a new V6.1 signal in the same direction only when every open trade is >= 0.5R in
 - TP1 hit on 120 of 313 trades, but it removes most of the profit: V6.1 makes its money from a few trades that run far.
 - Add-ons fired 59 / 98 times: a few more trades, about the same result.
 - The TCE scalper alone gives about 1 trade a day.
+
+### Move every stop to breakeven after 30-50 pips (owner 7 Dec 2026)
+Setup: V6.1 + CONT + EXH, up to 4 trades (profit add-ons), left open, 0.25% risk. When price is N pips (gold pip
+$0.10) past the FIRST entry (or the average entry), every open trade's stop moves to that entry + spread.
+
+| Breakeven | Train: trades, avg R, PF, DD | 2023-24: trades, avg R, PF, DD |
+|---|---|---|
+| none | 1718, +0.16, 1.22, 12.1% | 2113, -0.03, 0.93, 39.1% |
+| 30 pips, first entry | 2384, -0.00, 1.00, 26.1% | 2587, -0.04, 0.87, 39.2% |
+| 40 pips, first entry | 2264, -0.00, 0.98, 20.4% | 2440, -0.04, 0.90, 40.0% |
+| 50 pips, first entry | 2190, +0.03, 1.05, 15.8% | 2344, -0.03, 0.94, 35.8% |
+| 30 pips, average entry | 2412, -0.01, 0.97, 26.5% | 2632, -0.04, 0.89, 35.7% |
+| 50 pips, average entry | 2160, -0.03, 0.91, 21.7% | 2360, -0.03, 0.93, 34.9% |
+
+- On gold, 30-50 pips ($3-5) is normal noise: trades are stopped at breakeven and then the move goes on without
+  them. Same finding as the V18 test. Breakeven stays off.
+
+## Owner's layering on the TCE scalper (owner 7 Dec 2026), gold, 0.25% total risk, left open
+Owner's rules: first entry E, stop S ($10 = 100 pips); a layer every 40 pips AGAINST (E-4, E-8 -> 3 entries before
+the stop); the 0.25% is SPLIT across all planned entries (full stop = 0.25%). After layers, price back to E then back
+to layer 1 -> close all ("cut"). Price N pips past E -> every stop to E (locks the layers' profit). R = whole basket risk.
+
+| Version | Train: trades, win %, avg R, PF, DD | 2023-24: trades, win %, avg R, PF, DD |
+|---|---|---|
+| No layering (base) | 301, 29%, +0.26, 1.39, 4.7% | 478, 42%, +0.05, 1.12, 3.2% |
+| Layers + cut, no BE | 307, 26%, +0.04, 1.06, 4.4% | 497, 40%, +0.04, 1.14, 2.2% |
+| Layers + cut + BE at 30 pips | 336, 23%, +0.04, 1.16, 4.1% | 562, 30%, +0.00, 1.02, 3.1% |
+| Layers + cut + BE at 40 pips | 330, 26%, +0.03, 1.09, 4.2% | 546, 32%, -0.00, 0.99, 3.0% |
+| Layers + cut + BE at 50 pips | 320, 26%, +0.04, 1.13, 4.2% | 538, 35%, +0.00, 1.01, 2.7% |
+| Layers + cut + BE 50 only if layered | 311, 38%, +0.07, 1.16, 4.2% | 504, 47%, +0.06, 1.20, 2.2% |
+| Layers + BE 50, no cut | 317, 29%, +0.11, 1.34, 4.2% | 525, 39%, +0.04, 1.17, 2.1% |
+
+- Train run "no BE": 332 layers filled, 103 cuts. "BE 50": 236 layers, 45 cuts, 167 breakevens.
+- Layering lowers drawdown and wins more often, but each basket earns less: the winners that run far rarely fill a
+  layer, so they carry only about a third of the size. Best layered version on both periods: BE at 50 pips only
+  when a layer filled (+0.07R / +0.06R); still below the base in 2025-26 and above it in 2023-24.

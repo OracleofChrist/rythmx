@@ -52,7 +52,16 @@ input bool         InpNoLossLock       = false;
 input int          InpMaxPositions     = 1;     // TEST ONLY: >1 lets a same-direction MARKET signal (reconfirmation) add a trade
 input double       InpAddMinR          = 0.5;
 input double       InpTP1R             = 0;     // TEST ONLY (owner V18 idea): close InpTP1Pct at this many R (0 = off), then stop to breakeven
-input double       InpTP1Pct           = 50;   // ...only if every open trade is at least this many R in profit (never add to losers) // TEST ONLY: no "two losses = done for the day"  // HHMM New York: leave-open trades closed here
+input double       InpTP1Pct           = 50;
+input double       InpBEAllPips        = 0;     // TEST ONLY: price this many pips past the AVERAGE entry -> every stop to average entry + spread (0 = off)
+input int          InpBEAnchor         = 1;     // 1 = FIRST entry (owner), 0 = average entry of all open trades
+input double       InpPipSize          = 0.10;
+input group "Owner's layering (V18 style, TEST ONLY - adds to a losing trade; one trade at a time)"
+input double       InpLyPips           = 0;     // add a layer every N pips AGAINST the first entry until the stop (0 = off); risk is SPLIT
+input int          InpLyMax            = 5;     // most positions in the basket (first + layers)
+input double       InpLyBEPips         = 0;     // price N pips past the FIRST entry -> every stop to the first entry (0 = off)
+input bool         InpLyBEOnlyLayered  = false; // breakeven only if at least one layer filled
+input bool         InpLyCut            = true;  // after layers, price back to the first entry, then back to layer 1 -> close all  // gold: 1 pip = 0.10   // ...only if every open trade is at least this many R in profit (never add to losers) // TEST ONLY: no "two losses = done for the day"  // HHMM New York: leave-open trades closed here
 input bool         InpKillzonesOnly    = false; // all strategies: entries only in London 02-05 NY and New York 07-10 NY (Ep12)
 
 input group "Shared test parameters (TEST PARAM - freeze on training data)"
@@ -68,6 +77,7 @@ input int    InpExLookback  = 48;    // M5 bars to look back for the pushes (4 h
 input int    InpExFresh     = 12;    // reversal must come within this many M5 bars of the extreme
 input double InpExTargetR   = 2.0;
 input double InpContTargetR = 2.0;
+input bool   InpContAddOnly = false; // owner 7 Dec 2026: continuation only ADDS to an open trade in the same direction (needs InpMaxPositions > 1)
 
 input group "Brad Goh (BG) - Market Mechanics Ep 17 mechanical plan"
 input int    InpBgMode       = 0;     // 0 intraday: H4 range+zone, M15 trigger | 1 scalper: H1 range, M15 zone, M1 trigger
@@ -158,6 +168,7 @@ double   g_invalid = 0, g_riskMoney = 0, g_entry = 0, g_sl = 0, g_tp = 0, g_lots
 // add-on trades (reconfirmation), only when InpMaxPositions > 1
 #define MAXADD 8
 ulong ad_pid[MAXADD]; int ad_sid[MAXADD], ad_dir[MAXADD]; double ad_risk[MAXADD], ad_entry[MAXADD], ad_sl[MAXADD], ad_best[MAXADD];
+int g_lyPlan = 1, g_lyN = 0; bool g_lyRec = false, g_lyBE = false; double g_lyLots = 0; datetime g_lyStart = 0;
 datetime ad_flat[MAXADD]; int ad_n = 0; bool g_addMode = false; bool ad_tp1[MAXADD]; bool g_tp1 = false;
 int AdFind(ulong pid) { for(int i = 0; i < ad_n; i++) if(ad_pid[i] == pid) return i; return -1; }
 void AdRemove(int i) { for(int j = i; j < ad_n - 1; j++) { ad_pid[j] = ad_pid[j+1]; ad_sid[j] = ad_sid[j+1]; ad_dir[j] = ad_dir[j+1]; ad_risk[j] = ad_risk[j+1];
@@ -325,6 +336,11 @@ bool Place(int sid, int d, bool market, double entry, double sl, double tpR, dou
    double step = SymbolInfoDouble(_Symbol, SYMBOL_VOLUME_STEP), minL = SymbolInfoDouble(_Symbol, SYMBOL_VOLUME_MIN), maxL = SymbolInfoDouble(_Symbol, SYMBOL_VOLUME_MAX);
    if(lossLot <= 0 || step <= 0) return false;
    double lots = MathMin(maxL, MathFloor(riskMon / lossLot / step) * step);
+   int lyPlan = 1; double ld = InpLyPips * InpPipSize;
+   if(InpLyPips > 0 && !g_addMode)                                           // split the SAME risk across first + layers
+     { lyPlan = MathMax(1, MathMin(InpLyMax, 1 + (int)MathFloor((risk - 1e-9) / ld)));
+       double sumLoss = 0; for(int k = 0; k < lyPlan; k++) sumLoss += (risk - k * ld) * vpp + InpCommissionPerLot;
+       lots = MathMin(maxL, MathFloor(riskMon / sumLoss / step) * step); lossLot = sumLoss; }
    if(lots < minL) { st_blocked[sid]++; Log(sid, "BLOCK", d, "stop too wide for the minimum lot"); return false; }
    if(lots * lossLot > eq * RiskCapPct() / 100.0) { st_blocked[sid]++; Log(sid, "BLOCK", d, "risk above hard cap"); return false; }
    if(g_addMode)
@@ -346,6 +362,7 @@ bool Place(int sid, int d, bool market, double entry, double sl, double tpR, dou
    g_entry = entry; g_sl = sl; g_tp = tp; g_lots = lots;
    if(!ok) { Log(sid, "ERROR", d, "order rejected: " + trade.ResultRetcodeDescription()); return false; }
    g_sid = sid; g_dir = d; g_riskMoney = lots * lossLot; g_flatUtc = flat;
+   g_lyPlan = lyPlan; g_lyN = 0; g_lyRec = false; g_lyBE = false; g_lyLots = lots;
    if(market) { g_open = true; g_pending = false; }
    else { g_pending = true; g_ticket = trade.ResultOrder(); g_pendExpiry = expiry; g_invalid = invalid; }
    Log(sid, (market ? "GO_MARKET" : "GO_LIMIT"), d, why);
@@ -394,6 +411,44 @@ void ManageLive()
      { double px = (ad_dir[i] > 0 ? SymbolInfoDouble(_Symbol, SYMBOL_BID) : SymbolInfoDouble(_Symbol, SYMBOL_ASK));
        if(ad_best[i] == 0 || ad_dir[i] * (px - ad_best[i]) > 0) ad_best[i] = px;
        if(ad_flat[i] > 0 && u >= ad_flat[i] && PositionSelectByTicket(ad_pid[i])) trade.PositionClose(ad_pid[i]); }
+   if(InpLyPips > 0 && g_open)
+     {
+      int d = g_dir; double ld = InpLyPips * InpPipSize;
+      double px = (d > 0 ? SymbolInfoDouble(_Symbol, SYMBOL_BID) : SymbolInfoDouble(_Symbol, SYMBOL_ASK));
+      double ep = (d > 0 ? SymbolInfoDouble(_Symbol, SYMBOL_ASK) : SymbolInfoDouble(_Symbol, SYMBOL_BID));
+      if(!g_lyBE && g_lyN + 1 < g_lyPlan && -d * (ep - g_entry) >= (g_lyN + 1) * ld && d * (ep - g_sl) > 0)
+        { bool ok = (d > 0 ? trade.Buy(g_lyLots, _Symbol, 0, g_sl, 0, "RX layer") : trade.Sell(g_lyLots, _Symbol, 0, g_sl, 0, "RX layer"));
+          if(ok) { g_lyN++; Log(g_sid, "LAYER", d, StringFormat("layer %d added %.0f pips against the first entry", g_lyN, g_lyN * InpLyPips)); }
+          else g_lyPlan = g_lyN + 1; }
+      if(g_lyN > 0 && d * (px - g_entry) >= 0) g_lyRec = true;
+      bool closeAll = false;
+      if(InpLyCut && g_lyRec && !g_lyBE && d * (px - (g_entry - d * ld)) <= 0) { closeAll = true; Log(g_sid, "CUT", d, "back to the first entry, then back to layer 1: close all"); }
+      if(!closeAll && InpLyBEPips > 0 && !g_lyBE && (!InpLyBEOnlyLayered || g_lyN > 0) && d * (px - g_entry) >= InpLyBEPips * InpPipSize)
+        { g_lyBE = true;
+          for(int i = PositionsTotal() - 1; i >= 0; i--) { ulong t = PositionGetTicket(i);
+             if(t > 0 && PositionGetString(POSITION_SYMBOL) == _Symbol && PositionGetInteger(POSITION_MAGIC) == InpMagic) trade.PositionModify(t, NormalizeDouble(g_entry, _Digits), PositionGetDouble(POSITION_TP)); }
+          Log(g_sid, "BE_FIRST", d, StringFormat("%.0f pips past the first entry: every stop to the first entry (%d layers)", InpLyBEPips, g_lyN)); }
+      if(closeAll)
+         for(int i = PositionsTotal() - 1; i >= 0; i--) { ulong t = PositionGetTicket(i);
+            if(t > 0 && PositionGetString(POSITION_SYMBOL) == _Symbol && PositionGetInteger(POSITION_MAGIC) == InpMagic) trade.PositionClose(t); }
+     }
+   if(InpBEAllPips > 0 && (g_open || ad_n > 0))
+     {
+      double vs = 0, ws = 0; int dd = 0;
+      for(int i = PositionsTotal() - 1; i >= 0; i--) { ulong t = PositionGetTicket(i);
+         if(t == 0 || PositionGetString(POSITION_SYMBOL) != _Symbol || PositionGetInteger(POSITION_MAGIC) != InpMagic) continue;
+         double v = PositionGetDouble(POSITION_VOLUME); vs += v; ws += v * PositionGetDouble(POSITION_PRICE_OPEN);
+         dd = (PositionGetInteger(POSITION_TYPE) == POSITION_TYPE_BUY ? 1 : -1); }
+      if(vs > 0)
+        { double avg = (InpBEAnchor == 1 && g_open ? g_entry : ws / vs), px = (dd > 0 ? SymbolInfoDouble(_Symbol, SYMBOL_BID) : SymbolInfoDouble(_Symbol, SYMBOL_ASK));
+          if(dd * (px - avg) >= InpBEAllPips * InpPipSize)
+            { double nsl = NormalizeDouble(avg + dd * (SymbolInfoDouble(_Symbol, SYMBOL_ASK) - SymbolInfoDouble(_Symbol, SYMBOL_BID)), _Digits); bool moved = false;
+              for(int i = PositionsTotal() - 1; i >= 0; i--) { ulong t = PositionGetTicket(i);
+                 if(t == 0 || PositionGetString(POSITION_SYMBOL) != _Symbol || PositionGetInteger(POSITION_MAGIC) != InpMagic) continue;
+                 double sl = PositionGetDouble(POSITION_SL);
+                 if(sl == 0 || dd * (nsl - sl) > 0) { if(trade.PositionModify(t, nsl, PositionGetDouble(POSITION_TP))) moved = true; } }
+              if(moved) Log(g_sid, "BE_ALL", dd, StringFormat("price %.0f pips past the %s entry: all stops to breakeven", InpBEAllPips, (InpBEAnchor == 1 ? "first" : "average"))); } }
+     }
    if(InpTP1R > 0)
      { if(g_open) { ulong pt = PrimaryTicket(); if(pt > 0) TP1Check(pt, g_dir, g_entry, g_sl, g_tp1); }
        for(int i = 0; i < ad_n; i++) { bool dn = ad_tp1[i]; TP1Check(ad_pid[i], ad_dir[i], ad_entry[i], ad_sl[i], dn); ad_tp1[i] = dn; } }
@@ -916,6 +971,7 @@ void StepCONTEXH()
       for(int k = n - 4; k <= n - 1; k++) if(Beyond(e50, e[k].close, d)) return;   // closes held EMA50
       if(!Beyond(b.close, Fav(p, d), d)) return;                             // resumption: close past the prior bar's high/low
       if(d * (b.close - e50) / atr >= InpExStretch) return;                  // not already stretched
+      if(InpContAddOnly && !(g_open && g_dir == d)) return;                 // add-on only: needs an open trade our way
       if(p.time <= cx_lastSig) return; cx_lastSig = b.time;
       double lo = Adv(b, d); for(int k = n - 6; k < n; k++) if(Beyond(lo, Adv(e[k], d), d)) lo = Adv(e[k], d);
       Place(S_CONT, d, true, 0, lo - d * buf, InpContTargetR, 0, 0, 0, "continuation: pullback to M5 EMA20 held EMA50, M5 close past the prior bar");
@@ -973,6 +1029,8 @@ void OnTradeTransaction(const MqlTradeTransaction &tr, const MqlTradeRequest &rq
    if(HistoryDealGetInteger(tr.deal, DEAL_MAGIC) != InpMagic) return;
    long et = HistoryDealGetInteger(tr.deal, DEAL_ENTRY);
    long pid0 = HistoryDealGetInteger(tr.deal, DEAL_POSITION_ID);
+   if(InpLyPips > 0 && et == DEAL_ENTRY_IN && g_lyStart != 0 && AdFind((ulong)pid0) < 0) { Log(g_sid, "FILLED", g_dir, "layer filled"); return; }
+   if(InpLyPips > 0 && (et == DEAL_ENTRY_OUT || et == DEAL_ENTRY_OUT_BY) && (PosOpen() || g_lyStart == 0)) return;   // basket not finished / already counted
    if((et == DEAL_ENTRY_OUT || et == DEAL_ENTRY_OUT_BY) && PositionSelectByTicket((ulong)pid0))
      { Log(g_sid, "TP1", g_dir, StringFormat("TP1: %.0f%% closed at %.1fR, stop to breakeven", InpTP1Pct, InpTP1R)); return; }
    int ai = AdFind((ulong)pid0);
@@ -991,14 +1049,20 @@ void OnTradeTransaction(const MqlTradeTransaction &tr, const MqlTradeRequest &rq
       AdRemove(ai); return;
      }
    if(et == DEAL_ENTRY_IN)
-     { g_tradesToday++; g_pending = false; g_open = true; g_openStart = UtcNow(); g_best = 0; g_tp1 = false;
+     { g_tradesToday++; g_pending = false; g_open = true; g_openStart = UtcNow(); g_best = 0; g_tp1 = false; g_lyStart = TimeCurrent();
        double fp = HistoryDealGetDouble(tr.deal, DEAL_PRICE); if(fp > 0) g_entry = fp;
        Log(g_sid, "FILLED", g_dir, "order filled"); return; }
    if(et != DEAL_ENTRY_OUT && et != DEAL_ENTRY_OUT_BY) return;
    // total the whole position from history (entry commission included)
    long pid = HistoryDealGetInteger(tr.deal, DEAL_POSITION_ID);
    double p = 0;
-   if(HistorySelectByPosition(pid))
+   if(InpLyPips > 0)                                                         // whole basket: every deal of ours since the first fill
+     { if(HistorySelect(g_lyStart - 1, TimeCurrent() + 1))
+         for(int i = 0; i < HistoryDealsTotal(); i++) { ulong dl = HistoryDealGetTicket(i);
+            if(HistoryDealGetInteger(dl, DEAL_MAGIC) != InpMagic) continue;
+            p += HistoryDealGetDouble(dl, DEAL_PROFIT) + HistoryDealGetDouble(dl, DEAL_COMMISSION) + HistoryDealGetDouble(dl, DEAL_SWAP); }
+       g_lyStart = 0; }
+   else if(HistorySelectByPosition(pid))
       for(int i = 0; i < HistoryDealsTotal(); i++) { ulong dl = HistoryDealGetTicket(i);
          p += HistoryDealGetDouble(dl, DEAL_PROFIT) + HistoryDealGetDouble(dl, DEAL_COMMISSION) + HistoryDealGetDouble(dl, DEAL_SWAP); }
    double r = (g_riskMoney > 0 ? p / g_riskMoney : 0);

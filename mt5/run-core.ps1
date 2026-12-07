@@ -3,7 +3,8 @@
 param(
   [string] $TrainFrom = "2025.01.01", [string] $TrainTo = "2026.06.30", [int] $TrainModel = 1,
   [string] $HoldFrom  = "2026.07.01", [string] $HoldTo  = "2026.11.30", [int] $HoldModel  = 4,
-  [string[]] $Only = @(), [string[]] $Periods = @("train", "holdout"), [string] $Symbol = "XAUUSD.m"
+  [string[]] $Only = @(), [string[]] $Periods = @("train", "holdout"), [string] $Symbol = "XAUUSD.m",
+  [hashtable] $Extra = @{}, [string] $TrainLabel = "train"
 )
 $ErrorActionPreference = "Stop"
 $root = Split-Path $PSScriptRoot -Parent
@@ -62,6 +63,17 @@ $runs = [ordered]@{
   V61T_TP1      = @{ InpV61 = "true"; InpLeaveOpen = "true"; InpRiskPctLower = 0.25; InpMaxTradesDay = 99; InpNoLossLock = "true"; InpTP1R = 1.0 }
   V61T_ADD3     = @{ InpV61 = "true"; InpLeaveOpen = "true"; InpRiskPctLower = 0.25; InpMaxTradesDay = 99; InpNoLossLock = "true"; InpMaxPositions = 3 }
   V61T_TP1_ADD3 = @{ InpV61 = "true"; InpLeaveOpen = "true"; InpRiskPctLower = 0.25; InpMaxTradesDay = 99; InpNoLossLock = "true"; InpTP1R = 1.0; InpMaxPositions = 3 }
+  ALL3_ADD4_BE30 = @{ InpV61 = "true"; InpCONT = "true"; InpEXH = "true"; InpLeaveOpen = "true"; InpRiskPctLower = 0.25; InpMaxTradesDay = 99; InpNoLossLock = "true"; InpMaxPositions = 4; InpBEAllPips = 30 }
+  ALL3_ADD4_BE40 = @{ InpV61 = "true"; InpCONT = "true"; InpEXH = "true"; InpLeaveOpen = "true"; InpRiskPctLower = 0.25; InpMaxTradesDay = 99; InpNoLossLock = "true"; InpMaxPositions = 4; InpBEAllPips = 40 }
+  ALL3_ADD4_BE50 = @{ InpV61 = "true"; InpCONT = "true"; InpEXH = "true"; InpLeaveOpen = "true"; InpRiskPctLower = 0.25; InpMaxTradesDay = 99; InpNoLossLock = "true"; InpMaxPositions = 4; InpBEAllPips = 50 }
+  ALL3_ADD4_BEAVG30 = @{ InpV61 = "true"; InpCONT = "true"; InpEXH = "true"; InpLeaveOpen = "true"; InpRiskPctLower = 0.25; InpMaxTradesDay = 99; InpNoLossLock = "true"; InpMaxPositions = 4; InpBEAllPips = 30; InpBEAnchor = 0 }
+  ALL3_ADD4_BEAVG50 = @{ InpV61 = "true"; InpCONT = "true"; InpEXH = "true"; InpLeaveOpen = "true"; InpRiskPctLower = 0.25; InpMaxTradesDay = 99; InpNoLossLock = "true"; InpMaxPositions = 4; InpBEAllPips = 50; InpBEAnchor = 0 }
+  LY_NOBE     = @{ InpV61 = "true"; InpLeaveOpen = "true"; InpRiskPctLower = 0.25; InpMaxTradesDay = 99; InpNoLossLock = "true"; InpLyPips = 40 }
+  LY_BE30     = @{ InpV61 = "true"; InpLeaveOpen = "true"; InpRiskPctLower = 0.25; InpMaxTradesDay = 99; InpNoLossLock = "true"; InpLyPips = 40; InpLyBEPips = 30 }
+  LY_BE40     = @{ InpV61 = "true"; InpLeaveOpen = "true"; InpRiskPctLower = 0.25; InpMaxTradesDay = 99; InpNoLossLock = "true"; InpLyPips = 40; InpLyBEPips = 40 }
+  LY_BE50     = @{ InpV61 = "true"; InpLeaveOpen = "true"; InpRiskPctLower = 0.25; InpMaxTradesDay = 99; InpNoLossLock = "true"; InpLyPips = 40; InpLyBEPips = 50 }
+  LY_BE50_LO  = @{ InpV61 = "true"; InpLeaveOpen = "true"; InpRiskPctLower = 0.25; InpMaxTradesDay = 99; InpNoLossLock = "true"; InpLyPips = 40; InpLyBEPips = 50; InpLyBEOnlyLayered = "true" }
+  LY_BE50_NOCUT = @{ InpV61 = "true"; InpLeaveOpen = "true"; InpRiskPctLower = 0.25; InpMaxTradesDay = 99; InpNoLossLock = "true"; InpLyPips = 40; InpLyBEPips = 50; InpLyCut = "false" }
   # round 2 (train first): handover queued tests + Brad Goh killzones on the best candidates
   V61_KZ   = @{ InpV61 = "true"; InpKillzonesOnly = "true" }
   V61_ST   = @{ InpV61 = "true"; InpV61Strict = "true" }
@@ -72,11 +84,12 @@ $runs = [ordered]@{
   SB_ALL   = @{ InpSB = "true"; InpSbBias = "false" }
   ALL_KZ   = @{ InpCAL = "true"; InpV61 = "true"; InpORB = "true"; InpSB = "true"; InpKillzonesOnly = "true" }
 }
+foreach ($k in $Extra.Keys) { $runs[$k] = $Extra[$k] }
 if ($Only.Count -gt 0) { foreach ($k in @($runs.Keys)) { if ($Only -notcontains $k) { $runs.Remove($k) } } }
 $per = @(
-  @{ name = "train"; from = $TrainFrom; to = $TrainTo; model = $TrainModel },
+  @{ name = $TrainLabel; from = $TrainFrom; to = $TrainTo; model = $TrainModel },
   @{ name = "holdout"; from = $HoldFrom; to = $HoldTo; model = $HoldModel }
-) | Where-Object { $Periods -contains $_.name }
+) | Where-Object { $Periods -contains $_.name -or ($_.name -eq $TrainLabel -and $Periods -contains "train") }
 
 foreach ($p in $per) {
   foreach ($r in $runs.Keys) {
