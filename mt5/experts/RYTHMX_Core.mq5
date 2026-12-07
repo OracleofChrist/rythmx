@@ -31,6 +31,7 @@ input bool InpV61  = false;  // TCE Scalper V6.1
 input bool InpORB  = false;  // Opening range breakout + retest
 input bool InpASW  = false;  // Asian Sweep
 input bool InpSB   = false;  // Silver Bullet (Intraday stand-in)
+input bool InpTCEX = false;  // TCE combo: Madam TCE H1 flip+trendline zone (WHERE) + TCE scalper M1 confirmation (WHEN)
 
 input group "Rulebook (rulebook.json) - never loosened by a strategy"
 input ENUM_RX_MODE InpRiskMode         = MODE_DEFAULT;
@@ -66,6 +67,12 @@ input bool   InpCalBias       = true; // H1 bias gate
 input group "Madam TCE proxy (MTCE)"
 input double InpMtZoneAtr     = 0.25; // zone = level +/- this x ATR14(H1)
 input int    InpMtLookback    = 120;  // H1 bars searched
+
+input group "TCE combo (TCEX)"
+input int    InpTxArmMin      = 240;  // minutes a confluence zone stays armed after it is found
+input bool   InpTxBias        = true; // H1 and M15 trends must not disagree with the trade (V6.1 filter)
+input double InpTxTargetR     = 2.0;  // single target
+input bool   InpTxNeedTL      = true; // false = flipped level only (no trendline), for comparison
 
 input group "TCE Scalper V6.1 (V61)"
 input double InpV61ZoneHalf   = 0.50; // zone half-width (price)
@@ -108,9 +115,9 @@ input string InpLogFile = "RYTHMX_Core_log.csv";
 input long   InpMagic   = 2612070;
 
 //====================================================================
-#define NSTRAT 7
-string SID[NSTRAT] = {"BG", "CAL", "MTCE", "V61", "ORB", "ASW", "SB"};
-enum { S_BG=0, S_CAL=1, S_MTCE=2, S_V61=3, S_ORB=4, S_ASW=5, S_SB=6 };
+#define NSTRAT 8
+string SID[NSTRAT] = {"BG", "CAL", "MTCE", "V61", "ORB", "ASW", "SB", "TCEX"};
+enum { S_BG=0, S_CAL=1, S_MTCE=2, S_V61=3, S_ORB=4, S_ASW=5, S_SB=6, S_TCEX=7 };
 
 CTrade trade;
 int    g_fh = INVALID_HANDLE;
@@ -495,6 +502,75 @@ void StepMTCE()
   }
 
 //====================================================================
+//  Madam TCE confluence (shared): H1 swing level closed through (flip) + trendline through the last two
+//  swings on the same side meeting it. Returns the level, zone half-width and the swing time.
+//====================================================================
+bool MtConfluence(const MqlRates &h[], int n, double atr, int d, bool needTL, double &lvl, double &w, datetime &piv)
+  {
+   int ip = LastPiv(h, n, InpSwingBars, d > 0, n - 1); if(ip < 0) return false;
+   lvl = (d > 0 ? h[ip].high : h[ip].low);
+   int brk = -1; for(int k = ip + 1; k < n; k++) if(Beyond(h[k].close, lvl, d)) { brk = k; break; }
+   if(brk < 0) return false;
+   w = InpMtZoneAtr * atr; piv = h[ip].time;
+   if(!needTL) return true;
+   int l2 = LastPiv(h, n, InpSwingBars, d < 0, n - 1); if(l2 < 0) return false;
+   int l1 = LastPiv(h, n, InpSwingBars, d < 0, l2);    if(l1 < 0) return false;
+   double p1 = (d > 0 ? h[l1].low : h[l1].high), p2 = (d > 0 ? h[l2].low : h[l2].high);
+   if(!Beyond(p2, p1, d)) return false;
+   double tl = p2 + (p2 - p1) / (double)(l2 - l1) * (n - l2);
+   return (MathAbs(tl - lvl) <= 2 * w);
+  }
+
+//====================================================================
+//  TCEX: TCE combo. WHERE = Madam TCE confluence zone (H1). WHEN = TCE scalper M1 confirmation
+//  (engulfing or M1 CHOCH) inside the zone. Stop beyond the zone's far edge (fixes the V6.1 $10-fallback defect).
+//====================================================================
+struct TxState { int st; int d; double lvl, w, atr; datetime piv, until; };
+TxState tx; datetime tx_lastM15 = 0, tx_used = 0;
+
+void StepTCEX()
+  {
+   datetime u = UtcNow();
+   datetime t15 = iTime(_Symbol, PERIOD_M15, 0);
+   if(t15 != tx_lastM15)
+     {
+      tx_lastM15 = t15;
+      MqlRates h[]; int n = Bars_(PERIOD_H1, InpMtLookback, h); if(n < 40) return;
+      double atr = Atr(h, n, 14); if(atr <= 0) return;
+      MqlRates q[]; int qn = Bars_(PERIOD_M15, 3, q); if(qn < 1) return;
+      if(tx.st == 1)
+        {
+         if(u > tx.until) { Log(S_TCEX, "CANCEL", tx.d, "no confirmation in time"); tx.st = 0; }
+         else if(Beyond(tx.lvl - tx.d * tx.w, q[qn-1].close, tx.d)) { Log(S_TCEX, "CANCEL", tx.d, "M15 closed through the confluence zone"); tx.st = 0; }
+        }
+      if(tx.st == 0)
+         for(int d = 1; d >= -1; d -= 2)
+           {
+            double lvl, w; datetime piv;
+            if(!MtConfluence(h, n, atr, d, InpTxNeedTL, lvl, w, piv) || piv == tx_used) continue;
+            tx.st = 1; tx.d = d; tx.lvl = lvl; tx.w = w; tx.atr = atr; tx.piv = piv; tx.until = u + InpTxArmMin * 60; tx_used = piv;
+            Log(S_TCEX, "ZONE", d, (InpTxNeedTL ? "H1 flipped level meets the trendline" : "H1 flipped level"));
+            break;
+           }
+     }
+   if(tx.st != 1) return;
+   MqlRates m[]; int n = Bars_(PERIOD_M1, 40, m); if(n < 20) return;
+   MqlRates b = m[n-1], p = m[n-2]; int d = tx.d;
+   if(!(b.low <= tx.lvl + tx.w && b.high >= tx.lvl - tx.w)) return;      // inside the zone
+   bool engulf = (d > 0 ? b.close > b.open && p.close < p.open && b.close >= p.open && b.open <= p.close
+                        : b.close < b.open && p.close > p.open && b.close <= p.open && b.open >= p.close);
+   int ip = LastPiv(m, n, InpLtfSwingBars, d > 0, n - 1);
+   double sw = (ip >= 0 ? (d > 0 ? m[ip].high : m[ip].low) : 0);
+   bool choch = (ip >= 0 && Beyond(b.close, sw, d) && !Beyond(p.close, sw, d));
+   if(!engulf && !choch) return;
+   if(InpTxBias) { int b1 = Bias(PERIOD_H1), b15 = Bias(PERIOD_M15); if(b1 == -d || b15 == -d) return; }
+   double spr = SymbolInfoDouble(_Symbol, SYMBOL_ASK) - SymbolInfoDouble(_Symbol, SYMBOL_BID);
+   double sl = tx.lvl - d * (tx.w + MathMax(2 * spr, InpStopAtrMult * tx.atr * 0.5));
+   tx.st = 0;
+   Place(S_TCEX, d, true, 0, sl, InpTxTargetR, 0, 0, 0, (engulf ? "confluence zone + M1 engulfing" : "confluence zone + M1 CHOCH"));
+  }
+
+//====================================================================
 //  V61: TCE Scalper V6.1 (H1/M15 no conflict; M5 broken level +/-0.5 zone; M1 confirmation)
 //====================================================================
 struct V61State { int st; int d; double lvl; datetime made, left, retestUntil; bool hasLeft; };
@@ -690,11 +766,11 @@ int OnInit()
    if(!MQLInfoInteger(MQL_TESTER)) { Alert("RYTHMX core is for the Strategy Tester only."); return INIT_FAILED; }
    trade.SetExpertMagicNumber(InpMagic); trade.SetDeviationInPoints(InpSlippagePoints);
    g_initBal = AccountInfoDouble(ACCOUNT_BALANCE);
-   ZeroMemory(bg); ZeroMemory(cal); ZeroMemory(v6); ZeroMemory(asw); ZeroMemory(sb); ZeroMemory(orb[0]); ZeroMemory(orb[1]);
+   ZeroMemory(bg); ZeroMemory(cal); ZeroMemory(v6); ZeroMemory(asw); ZeroMemory(sb); ZeroMemory(orb[0]); ZeroMemory(orb[1]); ZeroMemory(tx);
    ArrayInitialize(st_trades, 0); ArrayInitialize(st_wins, 0); ArrayInitialize(st_signals, 0); ArrayInitialize(st_blocked, 0); ArrayInitialize(st_sumR, 0);
    OpenLog(); UpdatePeriods();
    PrintFormat("RYTHMX core v1.00 | BG=%d CAL=%d MTCE=%d V61=%d ORB=%d ASW=%d SB=%d | log Common\\Files\\%s",
-               InpBG, InpCAL, InpMTCE, InpV61, InpORB, InpASW, InpSB, InpLogFile);
+               InpBG, InpCAL, InpMTCE, InpV61, InpORB, InpASW, InpSB, InpLogFile); if(InpTCEX) Print("RYTHMX core: TCE combo on");
    return INIT_SUCCEEDED;
   }
 
@@ -723,6 +799,7 @@ void OnTick()
    if(InpORB)  StepORB();
    if(InpASW)  StepASW();
    if(InpSB)   StepSB();
+   if(InpTCEX) StepTCEX();
   }
 
 void OnTradeTransaction(const MqlTradeTransaction &tr, const MqlTradeRequest &rq, const MqlTradeResult &rs)
