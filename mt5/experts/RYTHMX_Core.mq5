@@ -88,7 +88,8 @@ input double InpV61MinStop    = 5.0;  // 50 pips
 input double InpV61MaxStop    = 15.0; // 150 pips
 input double InpV61FallStop   = 10.0; // 100-pip fallback
 input double InpV61TargetR    = 3.0;  // single final target (partials stay research-only)
-input int    InpV61StopMode   = 0;     // stop: 0 original (M1 swing, $5-15 else $10) | 1 retest extreme | 2 zone far edge | 3 M5 swing before the break | 4 widest of 1 and 2
+input int    InpV61StopMode   = 0;     // stop: 0 original (M1 swing, $5-15 else $10) | 1 retest extreme | 2 zone far edge | 3 M5 swing before the break | 4 widest of 1 and 2 | 5 M5 swing, at least InpV61AtrK x ATR(H1) | 6 InpV61AtrK x ATR(H1) from entry
+input double InpV61AtrK      = 1.0;   // volatility multiple for stop modes 5 and 6
 input bool   InpV61Strict     = false; // handover queued test: H1 and M15 must AGREE (not just not conflict)
 
 input group "Opening range (ORB)"
@@ -648,6 +649,12 @@ void StepV61()
       if(InpV61StopMode == 1) { inv = retest; sw = "retest extreme"; }
       if(InpV61StopMode == 2) { inv = edge; sw = "zone far edge"; }
       if(InpV61StopMode == 3) { inv = v6.org; sw = "M5 swing before the break"; }
+      if(InpV61StopMode == 5 || InpV61StopMode == 6)
+        { MqlRates h1[]; int nh = Bars_(PERIOD_H1, 30, h1); double va = (nh > 15 ? InpV61AtrK * Atr(h1, nh, 14) : 0);
+          if(va <= 0) { v6.st = 0; return; }
+          if(InpV61StopMode == 6) { inv = ent - d * va; buf = 0; sw = StringFormat("%.2f x ATR(H1)", InpV61AtrK); }
+          else { inv = v6.org; sw = "M5 swing before the break";
+                 if(inv == 0 || d * (ent - (inv - d * buf)) < va) { inv = ent - d * va; buf = 0; sw = StringFormat("minimum %.2f x ATR(H1) (M5 swing too close)", InpV61AtrK); } } }
       if(InpV61StopMode == 4) { bool r = (retest != 0 && Beyond(edge, retest, d)); inv = (r ? retest : edge); sw = (r ? "widest: retest extreme" : "widest: zone far edge"); }
       if(inv == 0 || !Beyond(ent, inv, d)) { v6.st = 0; Log(S_V61, "CANCEL", d, "invalidation area already crossed: " + sw); return; }
       sl = inv - d * buf;

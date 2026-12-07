@@ -238,3 +238,17 @@ max(2 x spread, 0.25 x ATR14 of M5). Every GO line in the log says which area wa
   take a big share of each loss, so drawdowns are large even at 0.25% risk.
 - The M5 swing before the break is the best invalidation choice but still worse than the original fixed ~$10 stop.
 - Conclusion: the old "$10 fallback" works because it is wider than the structure, not because of the structure.
+
+### Swing stop with a minimum distance, and a volatility stop (ATR of H1)
+| Stop | Train: trades, avg R, PF, DD | 2023-24: trades, avg R, PF, DD |
+|---|---|---|
+| Original (~$10 fixed) | 298, +0.24, 1.36, 4.7% | 472, +0.05, 1.13, 3.2% |
+| M5 swing, at least 0.5 x ATR(H1) | 267, +0.14, 1.16, 6.0% | 536, +0.01, 1.00, 13.6% |
+| M5 swing, at least 0.75 x ATR(H1) | 262, +0.13, 1.18, 4.7% | 525, +0.01, 0.99, 13.7% |
+| M5 swing, at least 1.0 x ATR(H1) | 245, +0.13, 1.19, 4.7% | 517, +0.02, 1.02, 11.7% |
+| 0.5 x ATR(H1) | 308, -0.04, 0.92, 15.2% | 564, -0.01, 0.97, 21.9% |
+| 0.75 x ATR(H1) | 282, +0.09, 1.11, 6.2% | 539, +0.00, 0.99, 18.8% |
+| 1.0 x ATR(H1) | 257, +0.12, 1.17, 4.9% | 521, +0.02, 1.00, 14.9% |
+
+- None beats the original fixed ~$10 stop in either period. In 2023-24 every stop choice is about break-even:
+  the V6.1 entry itself carries little or no edge there.

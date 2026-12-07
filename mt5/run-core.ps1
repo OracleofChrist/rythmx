@@ -43,6 +43,12 @@ $runs = [ordered]@{
   V61_INV2 = @{ InpV61 = "true"; InpLeaveOpen = "true"; InpRiskPctLower = 0.25; InpV61StopMode = 2 }
   V61_INV3 = @{ InpV61 = "true"; InpLeaveOpen = "true"; InpRiskPctLower = 0.25; InpV61StopMode = 3 }
   V61_INV4 = @{ InpV61 = "true"; InpLeaveOpen = "true"; InpRiskPctLower = 0.25; InpV61StopMode = 4 }
+  V61_SWMIN05 = @{ InpV61 = "true"; InpLeaveOpen = "true"; InpRiskPctLower = 0.25; InpV61StopMode = 5; InpV61AtrK = 0.5 }
+  V61_VOL05   = @{ InpV61 = "true"; InpLeaveOpen = "true"; InpRiskPctLower = 0.25; InpV61StopMode = 6; InpV61AtrK = 0.5 }
+  V61_SWMIN075 = @{ InpV61 = "true"; InpLeaveOpen = "true"; InpRiskPctLower = 0.25; InpV61StopMode = 5; InpV61AtrK = 0.75 }
+  V61_VOL075   = @{ InpV61 = "true"; InpLeaveOpen = "true"; InpRiskPctLower = 0.25; InpV61StopMode = 6; InpV61AtrK = 0.75 }
+  V61_SWMIN10 = @{ InpV61 = "true"; InpLeaveOpen = "true"; InpRiskPctLower = 0.25; InpV61StopMode = 5; InpV61AtrK = 1.0 }
+  V61_VOL10   = @{ InpV61 = "true"; InpLeaveOpen = "true"; InpRiskPctLower = 0.25; InpV61StopMode = 6; InpV61AtrK = 1.0 }
   # round 2 (train first): handover queued tests + Brad Goh killzones on the best candidates
   V61_KZ   = @{ InpV61 = "true"; InpKillzonesOnly = "true" }
   V61_ST   = @{ InpV61 = "true"; InpV61Strict = "true" }
