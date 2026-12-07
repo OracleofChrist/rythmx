@@ -1,0 +1,747 @@
+//+------------------------------------------------------------------+
+//| RYTHMX_Core.mq5                                                  |
+//| RYTHMX multi-strategy pattern engine  -  BACKTEST ONLY           |
+//|                                                                  |
+//| One shared Rulebook gate (rulebook.json) + one detector per      |
+//| strategy in the Master Handover list (section 5):                |
+//|   BG   Brad Goh A+ (Market Mechanics Ep 15/18/20/21/25/31)        |
+//|   CAL  Callisto M15 FVG tap -> M1 CHOCH -> retest                 |
+//|   MTCE Madam TCE proxy: H1 flipped S/R + trendline retest         |
+//|   V61  TCE Scalper V6.1: M5 broken-level POI + M1 confirmation    |
+//|   ORB  Opening range breakout + retest (London / New York)       |
+//|   ASW  Asian range sweep -> M5 break of structure (ICT version)   |
+//|   SB   Silver Bullet stand-in for "Intraday" (NY 10-11 FVG)      |
+//| Strategies are never blended: each signal is tagged with its id. |
+//| Refuses to run outside the MT5 Strategy Tester.                  |
+//+------------------------------------------------------------------+
+#property copyright "Gomok Multimedia - RYTHMX"
+#property version   "1.00"
+#property description "RYTHMX core - multi-strategy, Strategy Tester only. Not validated. No profit claim."
+
+#include <Trade/Trade.mqh>
+
+enum ENUM_RX_MODE { MODE_DEFAULT=0,      // 0.5% risk, 2% daily, 5% weekly, 3 trades/day
+                    MODE_COMPETITION=1 };// 1% risk, 4% daily, 8% overall, 5 trades/day
+
+input group "Strategies to run (each tagged; one position at a time across all)"
+input bool InpBG   = true;   // Brad Goh A+
+input bool InpCAL  = false;  // Callisto M15 -> M1
+input bool InpMTCE = false;  // Madam TCE proxy (H1 flip + trendline)
+input bool InpV61  = false;  // TCE Scalper V6.1
+input bool InpORB  = false;  // Opening range breakout + retest
+input bool InpASW  = false;  // Asian Sweep
+input bool InpSB   = false;  // Silver Bullet (Intraday stand-in)
+
+input group "Rulebook (rulebook.json) - never loosened by a strategy"
+input ENUM_RX_MODE InpRiskMode         = MODE_DEFAULT;
+input double       InpMinRR            = 1.5;   // minimum net reward-to-risk
+input double       InpTargetR          = 2.0;   // fixed target, net R (Brad Goh beginner 2R; TEST PARAM)
+input double       InpCommissionPerLot = 7.0;   // round-turn commission per lot
+input int          InpSlippagePoints   = 10;
+input int          InpMaxSpreadPoints  = 0;     // 0 = off
+input int          InpCooldownMin      = 10;    // Brad Goh Ep22: no new trade for N minutes after a loss
+
+input group "Shared test parameters (TEST PARAM - freeze on training data)"
+input int    InpSwingBars    = 3;     // pivot bars each side (higher TFs)
+input int    InpLtfSwingBars = 2;     // pivot bars each side (M5/M1)
+input double InpDisplMult    = 1.5;   // displacement body vs 10-bar average body
+input double InpStopAtrMult  = 0.25;  // stop buffer = max(2 x spread, this x ATR14 of the trigger TF)
+
+input group "Brad Goh (BG) - Market Mechanics Ep 17 mechanical plan"
+input int    InpBgWindow     = 0;     // killzone for the trigger: 0 London 02-05 NY, 1 New York 07-10 NY, 2 both
+input bool   InpBgPremDisc   = true;  // sell only in 4H premium, buy only in 4H discount
+input bool   InpBgNeedSweep  = true;  // Ep17: sweep + market shift ("two things")
+input int    InpBgTargetMode = 1;     // 0 fixed InpTargetR, 1 nearest opposing M15 swing (Ep17)
+input bool   InpBgNoMonFri   = true;  // Ep19: no Mondays/Fridays (New York days)
+input bool   InpBgNoDecember = true;  // Ep19: no December
+input int    InpBgTouchBars  = 96;    // M15 bars a touched zone stays armed (24 h)
+input int    InpBgFillBars   = 8;     // M15 bars a limit order may wait
+
+input group "Callisto (CAL)"
+input int    InpCalRetestBars = 15;   // M1 bars for the retest
+input bool   InpCalBias       = true; // H1 bias gate
+
+input group "Madam TCE proxy (MTCE)"
+input double InpMtZoneAtr     = 0.25; // zone = level +/- this x ATR14(H1)
+input int    InpMtLookback    = 120;  // H1 bars searched
+
+input group "TCE Scalper V6.1 (V61)"
+input double InpV61ZoneHalf   = 0.50; // zone half-width (price)
+input int    InpV61ExpiryMin  = 120;
+input int    InpV61RetestMin  = 45;
+input double InpV61StopBuf    = 1.0;  // 10 pips
+input double InpV61MinStop    = 5.0;  // 50 pips
+input double InpV61MaxStop    = 15.0; // 150 pips
+input double InpV61FallStop   = 10.0; // 100-pip fallback
+input double InpV61TargetR    = 3.0;  // single final target (partials stay research-only)
+
+input group "Opening range (ORB)"
+input int    InpOrbAnchor     = 2;    // 0 London 08:00 local, 1 New York 09:30 local, 2 both
+input int    InpOrbMinutes    = 15;   // range length
+input int    InpOrbWindowMin  = 120;  // trade window after the range
+input bool   InpOrbBias       = true; // H1 bias gate (handover: required)
+
+input group "Asian Sweep (ASW) - New York clock"
+input int    InpAswRangeFrom  = 1200; // 20:00 NY (previous day)
+input int    InpAswRangeTo    = 0;    // 00:00 NY
+input int    InpAswSweepFrom  = 120;  // 02:00 NY
+input int    InpAswSweepTo    = 300;  // 05:00 NY
+input bool   InpAswBias       = true; // H4 bias gate
+
+input group "Silver Bullet (SB) - New York clock"
+input int    InpSbFrom        = 600;  // 10:00 NY
+input int    InpSbTo          = 660;  // 11:00 NY
+input int    InpSbFlat        = 955;  // 15:55 NY flat
+input bool   InpSbBias        = true;
+
+input group "Time"
+input int  InpBrokerGMTOffset = 2;    // broker offset in winter
+input bool InpBrokerUsDst     = true; // broker adds 1 hour during US daylight time (common GMT+2/+3 servers)
+input int  InpRollStart       = 1245; // 20:45 UTC rollover block
+input int  InpRollEnd         = 1335; // 22:15 UTC
+
+input group "Output"
+input string InpLogFile = "RYTHMX_Core_log.csv";
+input long   InpMagic   = 2612070;
+
+//====================================================================
+#define NSTRAT 7
+string SID[NSTRAT] = {"BG", "CAL", "MTCE", "V61", "ORB", "ASW", "SB"};
+enum { S_BG=0, S_CAL=1, S_MTCE=2, S_V61=3, S_ORB=4, S_ASW=5, S_SB=6 };
+
+CTrade trade;
+int    g_fh = INVALID_HANDLE;
+double g_dayStartEq = 0, g_weekStartEq = 0, g_initBal = 0;
+int    g_dayKey = 0, g_weekKey = 0, g_tradesToday = 0, g_consecLoss = 0, g_sessDay = 0;
+int    g_lockDay = -1;
+datetime g_lastLossUtc = 0, g_lastM1 = 0;
+
+// the one live order/position
+int      g_sid = -1, g_dir = 0;
+ulong    g_ticket = 0;
+bool     g_pending = false, g_open = false;
+datetime g_pendExpiry = 0, g_flatUtc = 0, g_openStart = 0;
+double   g_invalid = 0, g_riskMoney = 0, g_entry = 0, g_sl = 0, g_tp = 0, g_lots = 0;
+
+// per-strategy stats
+int    st_trades[NSTRAT], st_wins[NSTRAT], st_signals[NSTRAT], st_blocked[NSTRAT];
+double st_sumR[NSTRAT];
+int    g_closed = 0, g_wins = 0; double g_sumR = 0;
+
+//====================================================================
+//  Bars and structure helpers (index 0 = oldest, closed bars only)
+//====================================================================
+int Bars_(ENUM_TIMEFRAMES tf, int count, MqlRates &r[])
+  { ArraySetAsSeries(r, false); int n = CopyRates(_Symbol, tf, 1, count, r); return (n < 0 ? 0 : n); }
+
+bool PivHi(const MqlRates &r[], int n, int k, int s)
+  { if(k - s < 0 || k + s >= n) return false;
+    for(int j = k - s; j <= k + s; j++) if(j != k && r[j].high >= r[k].high) return false; return true; }
+bool PivLo(const MqlRates &r[], int n, int k, int s)
+  { if(k - s < 0 || k + s >= n) return false;
+    for(int j = k - s; j <= k + s; j++) if(j != k && r[j].low <= r[k].low) return false; return true; }
+
+// most recent confirmed pivot with index < before; returns index or -1
+int LastPiv(const MqlRates &r[], int n, int s, bool high, int before)
+  { for(int k = MathMin(before - 1, n - 1 - s); k >= s; k--) if(high ? PivHi(r, n, k, s) : PivLo(r, n, k, s)) return k; return -1; }
+
+double Atr(const MqlRates &r[], int n, int p)
+  { if(n < p + 1) return 0; double s = 0;
+    for(int i = n - p; i < n; i++) s += MathMax(r[i].high, r[i-1].close) - MathMin(r[i].low, r[i-1].close); return s / p; }
+
+double AvgBody(const MqlRates &r[], int to, int p)
+  { double s = 0; int c = 0; for(int i = MathMax(0, to - p); i < to; i++) { s += MathAbs(r[i].close - r[i].open); c++; } return (c > 0 ? s / c : 0); }
+
+// bias = direction of the latest close beyond a confirmed swing (Brad Goh Ep5: body close)
+int Bias(ENUM_TIMEFRAMES tf, int count = 150)
+  {
+   MqlRates r[]; int n = Bars_(tf, count, r); if(n < 20) return 0;
+   int s = InpSwingBars; double lh = 0, ll = 0; bool hH = false, hL = false; int b = 0;
+   for(int i = 0; i < n; i++)
+     {
+      if(hH && r[i].close > lh) { b = 1;  hH = false; }
+      if(hL && r[i].close < ll) { b = -1; hL = false; }
+      int k = i - s;
+      if(k >= s) { if(PivHi(r, n, k, s)) { lh = r[k].high; hH = true; } if(PivLo(r, n, k, s)) { ll = r[k].low; hL = true; } }
+     }
+   return b;
+  }
+
+double Adv(const MqlRates &b, int d) { return (d > 0 ? b.low : b.high); }   // adverse extreme of a bar
+double Fav(const MqlRates &b, int d) { return (d > 0 ? b.high : b.low); }   // favourable extreme
+bool   Beyond(double a, double b, int d) { return d * (a - b) > 0; }        // a is past b in direction d
+
+//====================================================================
+//  Time: broker -> UTC, New York and London local minutes (DST aware)
+//====================================================================
+datetime MakeDate(int y, int m, int d) { MqlDateTime t; ZeroMemory(t); t.year = y; t.mon = m; t.day = d; return StructToTime(t); }
+datetime NthSunday(int y, int m, int nth)
+  { datetime d = MakeDate(y, m, 1); MqlDateTime t; TimeToStruct(d, t); return d + ((7 - t.day_of_week) % 7 + 7 * (nth - 1)) * 86400; }
+datetime LastSunday31(int y, int m)
+  { datetime d = MakeDate(y, m, 31); MqlDateTime t; TimeToStruct(d, t); return d - t.day_of_week * 86400; }
+bool UsDst(datetime utc)
+  { MqlDateTime t; TimeToStruct(utc, t);
+    return (utc >= NthSunday(t.year, 3, 2) + 7 * 3600 && utc < NthSunday(t.year, 11, 1) + 6 * 3600); }
+bool UkDst(datetime utc)
+  { MqlDateTime t; TimeToStruct(utc, t);
+    return (utc >= LastSunday31(t.year, 3) + 3600 && utc < LastSunday31(t.year, 10) + 3600); }
+datetime ToUtc(datetime broker)
+  { datetime u = broker - InpBrokerGMTOffset * 3600; if(InpBrokerUsDst && UsDst(u)) u -= 3600; return u; }
+datetime UtcNow() { return ToUtc(TimeCurrent()); }
+datetime NyTime(datetime utc)  { return utc - (UsDst(utc) ? 4 : 5) * 3600; }
+datetime LonTime(datetime utc) { return utc + (UkDst(utc) ? 1 : 0) * 3600; }
+int MinOfDay(datetime t) { MqlDateTime d; TimeToStruct(t, d); return d.hour * 60 + d.min; }
+int DayKey(datetime t)   { MqlDateTime d; TimeToStruct(t, d); return d.year * 10000 + d.mon * 100 + d.day; }
+bool InWin(int m, int a, int b) { if(a <= b) return (m >= a && m < b); return (m >= a || m < b); }
+
+//====================================================================
+//  Rulebook
+//====================================================================
+double RiskPct()      { return (InpRiskMode == MODE_COMPETITION ? 1.0 : 0.5); }
+double RiskCapPct()   { return (InpRiskMode == MODE_COMPETITION ? 2.0 : 1.0); }
+double DailyStopPct() { return (InpRiskMode == MODE_COMPETITION ? 4.0 : 2.0); }
+int    MaxTrades()    { return (InpRiskMode == MODE_COMPETITION ? 5 : 3); }
+
+double ValuePerPrice()
+  { double tv = SymbolInfoDouble(_Symbol, SYMBOL_TRADE_TICK_VALUE_LOSS); if(tv <= 0) tv = SymbolInfoDouble(_Symbol, SYMBOL_TRADE_TICK_VALUE);
+    double ts = SymbolInfoDouble(_Symbol, SYMBOL_TRADE_TICK_SIZE); return (ts > 0 ? tv / ts : 0); }
+
+void UpdatePeriods()
+  {
+   datetime u = UtcNow(); double eq = AccountInfoDouble(ACCOUNT_EQUITY);
+   int dk = DayKey(u);
+   if(dk != g_dayKey) { g_dayKey = dk; g_dayStartEq = eq; g_tradesToday = 0; g_consecLoss = 0; }
+   int wk = (int)(((long)u + 3 * 86400) / 604800);
+   if(wk != g_weekKey) { g_weekKey = wk; g_weekStartEq = eq; }
+  }
+
+bool RulebookOK(string &why)
+  {
+   double eq = AccountInfoDouble(ACCOUNT_EQUITY); datetime u = UtcNow();
+   if(InWin(MinOfDay(u), InpRollStart, InpRollEnd)) { why = "timing: daily rollover window"; return false; }
+   if(g_dayStartEq > 0 && (g_dayStartEq - eq) / g_dayStartEq * 100.0 >= DailyStopPct()) { why = "rulebook: daily loss stop"; return false; }
+   if(InpRiskMode == MODE_DEFAULT)
+     { if(g_weekStartEq > 0 && (g_weekStartEq - eq) / g_weekStartEq * 100.0 >= 5.0) { why = "rulebook: weekly loss stop"; return false; } }
+   else if(g_initBal > 0 && (g_initBal - eq) / g_initBal * 100.0 >= 8.0) { why = "rulebook: overall loss stop"; return false; }
+   if(g_tradesToday >= MaxTrades())  { why = "rulebook: max trades per day"; return false; }
+   if(g_lockDay == g_dayKey)         { why = "rulebook: two losses in a row, locked for the day"; return false; }
+   if(InpCooldownMin > 0 && g_lastLossUtc > 0 && u - g_lastLossUtc < InpCooldownMin * 60) { why = "rulebook: cooldown after a loss"; return false; }
+   if(g_open || g_pending)           { why = "rulebook: one position at a time"; return false; }
+   if(InpMaxSpreadPoints > 0 && SymbolInfoInteger(_Symbol, SYMBOL_SPREAD) > InpMaxSpreadPoints) { why = "rulebook: spread above maximum"; return false; }
+   return true;
+  }
+
+//====================================================================
+//  Log
+//====================================================================
+void OpenLog()
+  {
+   g_fh = FileOpen(InpLogFile, FILE_WRITE | FILE_CSV | FILE_COMMON | FILE_SHARE_READ | FILE_ANSI, ',');
+   if(g_fh == INVALID_HANDLE) return;
+   FileWrite(g_fh, "time_utc", "strategy", "event", "dir", "entry", "sl", "tp", "lots", "result_money", "result_R", "reason");
+  }
+void Log(int sid, string ev, int dir, string reason, double money = 0, double r = 0)
+  {
+   if(g_fh == INVALID_HANDLE) return;
+   FileWrite(g_fh, TimeToString(UtcNow(), TIME_DATE | TIME_MINUTES), (sid >= 0 ? SID[sid] : ""), ev,
+             (dir > 0 ? "buy" : (dir < 0 ? "sell" : "")), DoubleToString(g_entry, _Digits), DoubleToString(g_sl, _Digits),
+             DoubleToString(g_tp, _Digits), DoubleToString(g_lots, 2), DoubleToString(money, 2), DoubleToString(r, 2), reason);
+  }
+
+//====================================================================
+//  Placing a signal (the only place an order is created)
+//====================================================================
+// market=true: enter now. tpR<=0 -> InpTargetR. expiry/flat are UTC (0 = none).
+bool Place(int sid, int d, bool market, double entry, double sl, double tpR, double invalid, datetime expiry, datetime flat, string why)
+  {
+   st_signals[sid]++;
+   string gate;
+   if(!RulebookOK(gate)) { st_blocked[sid]++; Log(sid, "BLOCK", d, gate); return false; }
+   double ask = SymbolInfoDouble(_Symbol, SYMBOL_ASK), bid = SymbolInfoDouble(_Symbol, SYMBOL_BID);
+   if(market) entry = (d > 0 ? ask : bid);
+   else if(Beyond(entry, (d > 0 ? ask : bid), d)) { market = true; entry = (d > 0 ? ask : bid); }   // price already through the level
+   double vpp = ValuePerPrice();
+   double cost = (ask - bid) + InpSlippagePoints * _Point + (vpp > 0 ? InpCommissionPerLot / vpp : 0);
+   double risk = d * (entry - sl);
+   if(risk <= 0) { st_blocked[sid]++; Log(sid, "BLOCK", d, "stop on the wrong side"); return false; }
+   double R = (tpR > 0 ? tpR : InpTargetR);
+   double tp = entry + d * (R * (risk + cost) + cost);
+   double netR = (MathAbs(tp - entry) - cost) / (risk + cost);
+   if(netR < InpMinRR - 1e-6) { st_blocked[sid]++; Log(sid, "BLOCK", d, "net R below minimum"); return false; }
+   double eq = AccountInfoDouble(ACCOUNT_EQUITY), riskMon = eq * RiskPct() / 100.0;
+   double lossLot = risk * vpp + InpCommissionPerLot;
+   double step = SymbolInfoDouble(_Symbol, SYMBOL_VOLUME_STEP), minL = SymbolInfoDouble(_Symbol, SYMBOL_VOLUME_MIN), maxL = SymbolInfoDouble(_Symbol, SYMBOL_VOLUME_MAX);
+   if(lossLot <= 0 || step <= 0) return false;
+   double lots = MathMin(maxL, MathFloor(riskMon / lossLot / step) * step);
+   if(lots < minL) { st_blocked[sid]++; Log(sid, "BLOCK", d, "stop too wide for the minimum lot"); return false; }
+   if(lots * lossLot > eq * RiskCapPct() / 100.0) { st_blocked[sid]++; Log(sid, "BLOCK", d, "risk above hard cap"); return false; }
+   entry = NormalizeDouble(entry, _Digits); sl = NormalizeDouble(sl, _Digits); tp = NormalizeDouble(tp, _Digits);
+   string cmt = "RX " + SID[sid];
+   bool ok = market ? (d > 0 ? trade.Buy(lots, _Symbol, 0, sl, tp, cmt) : trade.Sell(lots, _Symbol, 0, sl, tp, cmt))
+                    : (d > 0 ? trade.BuyLimit(lots, entry, _Symbol, sl, tp, ORDER_TIME_GTC, 0, cmt)
+                             : trade.SellLimit(lots, entry, _Symbol, sl, tp, ORDER_TIME_GTC, 0, cmt));
+   g_entry = entry; g_sl = sl; g_tp = tp; g_lots = lots;
+   if(!ok) { Log(sid, "ERROR", d, "order rejected: " + trade.ResultRetcodeDescription()); return false; }
+   g_sid = sid; g_dir = d; g_riskMoney = lots * lossLot; g_flatUtc = flat;
+   if(market) { g_open = true; g_pending = false; }
+   else { g_pending = true; g_ticket = trade.ResultOrder(); g_pendExpiry = expiry; g_invalid = invalid; }
+   Log(sid, (market ? "GO_MARKET" : "GO_LIMIT"), d, why);
+   return true;
+  }
+
+bool PosOpen()
+  { for(int i = PositionsTotal() - 1; i >= 0; i--) { ulong t = PositionGetTicket(i);
+      if(t > 0 && PositionGetString(POSITION_SYMBOL) == _Symbol && PositionGetInteger(POSITION_MAGIC) == InpMagic) return true; } return false; }
+
+void ManageLive()
+  {
+   datetime u = UtcNow();
+   if(g_pending)
+     {
+      if(!OrderSelect(g_ticket)) { g_pending = false; if(PosOpen()) { g_open = true; g_openStart = u; } return; }
+      double px = (g_dir > 0 ? SymbolInfoDouble(_Symbol, SYMBOL_BID) : SymbolInfoDouble(_Symbol, SYMBOL_ASK));
+      string why = "";
+      if(g_pendExpiry > 0 && u >= g_pendExpiry) why = "limit not filled in time";
+      else if(g_invalid != 0 && Beyond(g_invalid, px, g_dir)) why = "setup invalidated before fill";
+      if(why != "") { trade.OrderDelete(g_ticket); g_pending = false; Log(g_sid, "CANCEL", g_dir, why); g_sid = -1; }
+     }
+   if(g_open && g_flatUtc > 0 && u >= g_flatUtc)
+      for(int i = PositionsTotal() - 1; i >= 0; i--) { ulong t = PositionGetTicket(i);
+         if(t > 0 && PositionGetString(POSITION_SYMBOL) == _Symbol && PositionGetInteger(POSITION_MAGIC) == InpMagic) trade.PositionClose(t); }
+  }
+
+//====================================================================
+//  BG: Brad Goh Ep 17 plan. 4H trend + 4H range + premium/discount -> extreme 4H zone (pivot candle)
+//      -> touched -> M15 sweep + M15 market shift in the killzone -> limit in the M15 shift zone,
+//      stop a few pips beyond the sweep, target the nearest opposing M15 swing. Set and forget.
+//====================================================================
+struct BgState { int st; int d; double zTop, zBot, ext; datetime zTime, touchTime; int bars; };
+BgState bg; datetime bg_lastM15 = 0;
+
+bool BgDayOK(datetime ny)
+  {
+   MqlDateTime t; TimeToStruct(ny, t);
+   if(InpBgNoMonFri && (t.day_of_week == 1 || t.day_of_week == 5)) return false;
+   if(InpBgNoDecember && t.mon == 12) return false;
+   return true;
+  }
+
+bool BgWindow(int nyMin)
+  { return ((InpBgWindow != 1 && InWin(nyMin, 120, 300)) || (InpBgWindow != 0 && InWin(nyMin, 420, 600))); }
+
+// extreme valid 4H pivot-candle zone inside the current 4H swing range, on the right side of 50%
+bool BgFindZone(int d, double &top, double &bot, datetime &zt, double &mid)
+  {
+   MqlRates h[]; int n = Bars_(PERIOD_H4, 150, h); if(n < 40) return false;
+   int ih = LastPiv(h, n, InpSwingBars, true, n), il = LastPiv(h, n, InpSwingBars, false, n);
+   if(ih < 0 || il < 0) return false;
+   double hi = h[ih].high, lo = h[il].low; if(hi <= lo) return false;
+   mid = (hi + lo) / 2.0;
+   int from = MathMin(ih, il) - 30; if(from < 11) from = 11;
+   bool found = false;
+   for(int i = from; i < n - 1; i++)
+     {
+      MqlRates c = h[i], x = h[i+1];
+      bool opp  = (d > 0 ? c.close < c.open : c.close > c.open);
+      bool disp = (d > 0 ? x.close > x.open : x.close < x.open) && MathAbs(x.close - x.open) >= InpDisplMult * AvgBody(h, i + 1, 10);
+      if(!opp || !disp) continue;
+      double t = c.high, b = c.low;
+      if(d > 0 ? t < lo || b > hi : b > hi || t < lo) continue;               // inside the range
+      if(InpBgPremDisc && (d > 0 ? b >= mid : t <= mid)) continue;            // right half only
+      bool broken = false; for(int k = i + 2; k < n; k++) if(d > 0 ? h[k].close < b : h[k].close > t) { broken = true; break; }
+      if(broken) continue;
+      if(!found || (d > 0 ? b < bot : t > top)) { top = t; bot = b; zt = c.time; found = true; }   // most extreme
+     }
+   return found;
+  }
+
+void StepBG()
+  {
+   datetime t15 = iTime(_Symbol, PERIOD_M15, 0); if(t15 == bg_lastM15) return; bg_lastM15 = t15;
+   MqlRates e[]; int n = Bars_(PERIOD_M15, 160, e); if(n < 80) return;
+   MqlRates b = e[n-1]; datetime u = UtcNow(), ny = NyTime(u);
+   if(bg.st == 0)
+     {
+      int d = Bias(PERIOD_H4); if(d == 0) return;
+      double top = 0, bot = 0, mid = 0; datetime zt = 0;
+      if(!BgFindZone(d, top, bot, zt, mid)) return;
+      if(!(d > 0 ? b.low <= top && b.close > bot : b.high >= bot && b.close < top)) return;   // touched, not broken
+      bg.st = 1; bg.d = d; bg.zTop = top; bg.zBot = bot; bg.zTime = zt; bg.touchTime = b.time; bg.ext = Adv(b, d); bg.bars = 0;
+      Log(S_BG, "TAP", d, "price touched an extreme 4H zone in the right half");
+      return;
+     }
+   int d = bg.d; bg.bars++;
+   if(d * (Adv(b, d) - bg.ext) < 0) bg.ext = Adv(b, d);
+   if(Beyond((d > 0 ? bg.zBot : bg.zTop), b.close, d)) { Log(S_BG, "CANCEL", d, "M15 closed through the 4H zone"); bg.st = 0; return; }
+   if(bg.bars > InpBgTouchBars) { Log(S_BG, "CANCEL", d, "no entry trigger in time"); bg.st = 0; return; }
+   if(!BgWindow(MinOfDay(ny)) || !BgDayOK(ny)) return;                      // trigger only inside the killzone
+   int extIdx = n - 1; for(int k = n - 1; k >= 0 && e[k].time >= bg.touchTime; k--) if(Adv(e[k], d) == bg.ext) { extIdx = k; break; }
+   if(InpBgNeedSweep)                                                        // the extreme ran a prior M15 swing
+     {
+      int sp = LastPiv(e, n, InpLtfSwingBars, d < 0, extIdx);
+      if(sp < 0 || !Beyond((d > 0 ? e[sp].low : e[sp].high), bg.ext, d)) return;
+     }
+   int ip = LastPiv(e, n, InpLtfSwingBars, d > 0, extIdx + 1); if(ip < 0) return;
+   double lvl = (d > 0 ? e[ip].high : e[ip].low);
+   if(!Beyond(b.close, lvl, d) || Beyond(e[n-2].close, lvl, d)) return;     // fresh market shift on this bar
+   double ent = 0;                                                           // M15 zone that caused the shift
+   for(int k = n - 2; k >= extIdx; k--) if(d > 0 ? e[k].close < e[k].open : e[k].close > e[k].open) { ent = (d > 0 ? e[k].high : e[k].low); break; }
+   if(ent == 0) ent = (e[extIdx].open + e[extIdx].close) / 2.0;
+   double spr = SymbolInfoDouble(_Symbol, SYMBOL_ASK) - SymbolInfoDouble(_Symbol, SYMBOL_BID);
+   double sl = bg.ext - d * MathMax(2 * spr, InpStopAtrMult * Atr(e, n, 14));
+   double tpR = 0;
+   if(InpBgTargetMode == 1)                                                  // nearest opposing M15 swing beyond the entry
+     {
+      double best = 0;
+      for(int k = n - 1 - InpLtfSwingBars; k >= InpLtfSwingBars; k--)
+        { bool ph = (d > 0 ? PivHi(e, n, k, InpLtfSwingBars) : PivLo(e, n, k, InpLtfSwingBars)); if(!ph) continue;
+          double lv = (d > 0 ? e[k].high : e[k].low);
+          if(Beyond(lv, ent, d) && (best == 0 || Beyond(best, lv, d))) best = lv; }
+      if(best == 0) { Log(S_BG, "CANCEL", d, "no opposing swing for a target"); bg.st = 0; return; }
+      tpR = d * (best - ent) / (d * (ent - sl));
+     }
+   bg.st = 0;
+   Place(S_BG, d, false, ent, sl, tpR, bg.ext, u + InpBgFillBars * 900, 0, "Ep17: 4H zone touched, sweep + M15 shift in the killzone");
+  }
+
+//====================================================================
+//  CAL: Callisto (M15 FVG first tap -> M1 CHOCH body close -> limit at the broken level)
+//====================================================================
+struct CalState { int st; int d; double fTop, fBot, lvl, ext; datetime fTime, tapTime, until; };
+CalState cal; datetime cal_lastM1 = 0, cal_usedFvg = 0;
+
+void StepCAL()
+  {
+   MqlRates m[]; int n = Bars_(PERIOD_M1, 90, m); if(n < 40) return;
+   MqlRates b = m[n-1];
+   if(cal.st == 0)
+     {
+      int d = (InpCalBias ? Bias(PERIOD_H1) : 0);
+      MqlRates z[]; int zn = Bars_(PERIOD_M15, 60, z); if(zn < 10) return;
+      for(int i = zn - 2; i >= 2; i--)                                       // most recent unmitigated M15 FVG
+        {
+         int fd = 0; double t = 0, bt = 0;
+         if(z[i-1].high < z[i+1].low) { fd = 1;  bt = z[i-1].high; t = z[i+1].low; }
+         if(z[i-1].low > z[i+1].high) { fd = -1; t = z[i-1].low;  bt = z[i+1].high; }
+         if(fd == 0 || (InpCalBias && fd != d) || z[i].time == cal_usedFvg) continue;
+         bool touched = false; for(int k = i + 2; k < zn; k++) if(fd > 0 ? z[k].low <= t : z[k].high >= bt) { touched = true; break; }
+         if(touched) break;                                                  // only the most recent one
+         if(fd > 0 ? b.low <= t : b.high >= bt)
+           { cal.st = 1; cal.d = fd; cal.fTop = t; cal.fBot = bt; cal.fTime = z[i].time; cal.tapTime = b.time; cal.ext = Adv(b, fd);
+             cal_usedFvg = z[i].time; cal.until = b.time + 60 * 60; Log(S_CAL, "TAP", fd, "first tap of the M15 FVG"); }
+         break;
+        }
+      return;
+     }
+   int d = cal.d;
+   if(d * (Adv(b, d) - cal.ext) < 0) cal.ext = Adv(b, d);
+   if(b.time > cal.until || Beyond(d > 0 ? cal.fBot : cal.fTop, b.close, d)) { Log(S_CAL, "CANCEL", d, "no CHOCH / FVG failed"); cal.st = 0; return; }
+   int ip = LastPiv(m, n, InpLtfSwingBars, d > 0, n - 1);
+   if(ip < 0 || m[ip].time < cal.tapTime - 30 * 60) return;
+   double lvl = (d > 0 ? m[ip].high : m[ip].low);
+   if(!Beyond(b.close, lvl, d)) return;
+   double atr = Atr(m, n, 14), spr = SymbolInfoDouble(_Symbol, SYMBOL_ASK) - SymbolInfoDouble(_Symbol, SYMBOL_BID);
+   double sl = cal.ext - d * MathMax(2 * spr, InpStopAtrMult * atr * 3);
+   cal.st = 0;
+   Place(S_CAL, d, false, lvl, sl, 0, cal.ext, UtcNow() + InpCalRetestBars * 60, 0, "M1 CHOCH after M15 FVG tap; retest of the broken level");
+  }
+
+//====================================================================
+//  MTCE: Madam TCE proxy (H1 broken S/R becomes the zone; rising/falling trendline meets it)
+//====================================================================
+datetime mt_lastM15 = 0, mt_usedLvl = 0;
+void StepMTCE()
+  {
+   datetime t15 = iTime(_Symbol, PERIOD_M15, 0); if(t15 == mt_lastM15) return; mt_lastM15 = t15;
+   MqlRates h[]; int n = Bars_(PERIOD_H1, InpMtLookback, h); if(n < 40) return;
+   double atr = Atr(h, n, 14); if(atr <= 0) return;
+   MqlRates q[]; int qn = Bars_(PERIOD_M15, 3, q); if(qn < 1) return; MqlRates b = q[qn-1];
+   for(int d = 1; d >= -1; d -= 2)
+     {
+      // latest H1 swing high (resistance) closed through upward -> demand (mirror for sells)
+      int ip = LastPiv(h, n, InpSwingBars, d > 0, n - 1); if(ip < 0) continue;
+      double lvl = (d > 0 ? h[ip].high : h[ip].low);
+      int brk = -1; for(int k = ip + 1; k < n; k++) if(Beyond(h[k].close, lvl, d)) { brk = k; break; }
+      if(brk < 0 || h[ip].time == mt_usedLvl) continue;
+      // trendline through the last two swing lows (rising) for buys
+      int l2 = LastPiv(h, n, InpSwingBars, d < 0, n - 1); if(l2 < 0) continue;
+      int l1 = LastPiv(h, n, InpSwingBars, d < 0, l2); if(l1 < 0) continue;
+      double p1 = (d > 0 ? h[l1].low : h[l1].high), p2 = (d > 0 ? h[l2].low : h[l2].high);
+      if(!Beyond(p2, p1, d)) continue;                                      // must be rising (falling for sells)
+      double slope = (p2 - p1) / (double)(l2 - l1);
+      double tl = p2 + slope * (n - 1 - l2 + 1);
+      double w = InpMtZoneAtr * atr;
+      if(MathAbs(tl - lvl) > 2 * w) continue;                                // trendline meets the flipped level
+      bool retest = (d > 0 ? b.low <= lvl + w && b.close > lvl : b.high >= lvl - w && b.close < lvl);
+      if(!retest) continue;
+      mt_usedLvl = h[ip].time;
+      double spr = SymbolInfoDouble(_Symbol, SYMBOL_ASK) - SymbolInfoDouble(_Symbol, SYMBOL_BID);
+      double sl = lvl - d * (w + MathMax(2 * spr, InpStopAtrMult * atr));
+      Place(S_MTCE, d, true, 0, sl, 0, 0, 0, 0, "H1 flipped level + trendline retest (proxy rules)");
+      return;
+     }
+  }
+
+//====================================================================
+//  V61: TCE Scalper V6.1 (H1/M15 no conflict; M5 broken level +/-0.5 zone; M1 confirmation)
+//====================================================================
+struct V61State { int st; int d; double lvl; datetime made, left, retestUntil; bool hasLeft; };
+V61State v6; datetime v6_lastM5 = 0, v6_usedPiv = 0;
+
+void StepV61()
+  {
+   datetime m5 = iTime(_Symbol, PERIOD_M5, 0);
+   if(m5 != v6_lastM5)
+     {
+      v6_lastM5 = m5;
+      MqlRates e[]; int n = Bars_(PERIOD_M5, 80, e); if(n < 30) return;
+      MqlRates b = e[n-1];
+      int b1 = Bias(PERIOD_H1), b15 = Bias(PERIOD_M15);
+      int d = (b1 != 0 ? b1 : b15);
+      if(b1 != 0 && b15 != 0 && b1 != b15) d = 0;                          // H1 and M15 conflict
+      if(v6.st != 0)
+        {
+         // a close through the zone kills it; expiry after 120 min
+         if(Beyond(v6.lvl - v6.d * InpV61ZoneHalf, b.close, v6.d) || UtcNow() - v6.made > InpV61ExpiryMin * 60) { v6.st = 0; }
+        }
+      if(v6.st == 0 && d != 0)
+        {
+         int ip = LastPiv(e, n, InpSwingBars, d > 0, n - 1);
+         if(ip >= 0 && e[ip].time != v6_usedPiv)
+           { double lvl = (d > 0 ? e[ip].high : e[ip].low);
+             if(Beyond(b.close, lvl, d) && !Beyond(e[n-2].close, lvl, d))
+               { v6.st = 1; v6.d = d; v6.lvl = lvl; v6.made = UtcNow(); v6.hasLeft = false; v6_usedPiv = e[ip].time;
+                 Log(S_V61, "POI", d, "M5 close beyond the last M5 swing"); } }
+        }
+      return;
+     }
+   if(v6.st == 0) return;
+   MqlRates m[]; int n = Bars_(PERIOD_M1, 40, m); if(n < 20) return;
+   MqlRates b = m[n-1]; int d = v6.d; double zt = v6.lvl + InpV61ZoneHalf, zb = v6.lvl - InpV61ZoneHalf;
+   bool inZone = (b.low <= zt && b.high >= zb);
+   if(!v6.hasLeft) { if(!inZone) { v6.hasLeft = true; v6.retestUntil = UtcNow() + InpV61RetestMin * 60; } return; }
+   if(UtcNow() > v6.retestUntil) { v6.st = 0; return; }
+   if(!inZone) return;
+   // M1 confirmation: engulfing in direction, or close beyond the last M1 opposing swing
+   MqlRates p = m[n-2];
+   bool engulf = (d > 0 ? b.close > b.open && p.close < p.open && b.close >= p.open && b.open <= p.close
+                        : b.close < b.open && p.close > p.open && b.close <= p.open && b.open >= p.close);
+   int ip = LastPiv(m, n, InpLtfSwingBars, d > 0, n - 1);
+   bool choch = (ip >= 0 && Beyond(b.close, (d > 0 ? m[ip].high : m[ip].low), d) && !Beyond(p.close, (d > 0 ? m[ip].high : m[ip].low), d));
+   if(!engulf && !choch) return;
+   int il = LastPiv(m, n, InpLtfSwingBars, d < 0, n);
+   double ask = SymbolInfoDouble(_Symbol, SYMBOL_ASK), bid = SymbolInfoDouble(_Symbol, SYMBOL_BID), ent = (d > 0 ? ask : bid);
+   double sl = (il >= 0 ? (d > 0 ? m[il].low : m[il].high) - d * InpV61StopBuf : ent - d * InpV61FallStop);
+   double dist = d * (ent - sl);
+   if(dist < InpV61MinStop || dist > InpV61MaxStop) sl = ent - d * InpV61FallStop;
+   v6.st = 0;
+   Place(S_V61, d, true, 0, sl, InpV61TargetR, 0, 0, 0, (engulf ? "M1 engulfing in the M5 retest" : "M1 CHOCH in the M5 retest"));
+  }
+
+//====================================================================
+//  ORB: opening range (London 08:00 / NY 09:30 local) -> M5 close beyond -> limit on the retest
+//====================================================================
+struct OrbState { int day; double hi, lo; datetime rangeEnd, windowEnd; int st; int d; };
+OrbState orb[2]; datetime orb_lastM5 = 0;
+
+void StepORB()
+  {
+   datetime m5 = iTime(_Symbol, PERIOD_M5, 0); if(m5 == orb_lastM5) return; orb_lastM5 = m5;
+   datetime u = UtcNow();
+   MqlRates e[]; int n = Bars_(PERIOD_M5, 60, e); if(n < 20) return;
+   MqlRates b = e[n-1];
+   for(int a = 0; a < 2; a++)
+     {
+      if(InpOrbAnchor != 2 && InpOrbAnchor != a) continue;
+      datetime loc = (a == 0 ? LonTime(u) : NyTime(u));
+      int anchor = (a == 0 ? 480 : 570), lm = MinOfDay(loc), dk = DayKey(loc);
+      if(orb[a].day != dk && lm >= anchor + InpOrbMinutes && lm < anchor + InpOrbMinutes + 10)
+        {
+         // build the range from M1 bars of the first InpOrbMinutes after the anchor
+         datetime startUtc = u - (lm - anchor) * 60;
+         MqlRates m[]; int mn = Bars_(PERIOD_M1, InpOrbMinutes + 20, m);
+         double hi = -DBL_MAX, lo = DBL_MAX; int c = 0;
+         for(int k = 0; k < mn; k++) { datetime mu = ToUtc(m[k].time); if(mu >= startUtc && mu < startUtc + InpOrbMinutes * 60) { hi = MathMax(hi, m[k].high); lo = MathMin(lo, m[k].low); c++; } }
+         if(c < InpOrbMinutes / 2) continue;
+         orb[a].day = dk; orb[a].hi = hi; orb[a].lo = lo; orb[a].st = 1;
+         orb[a].windowEnd = startUtc + (InpOrbMinutes + InpOrbWindowMin) * 60;
+         Log(S_ORB, "RANGE", 0, (a == 0 ? "London" : "New York") + StringFormat(" range %.2f-%.2f", lo, hi));
+        }
+      if(orb[a].st != 1 || orb[a].day != dk) continue;
+      if(u > orb[a].windowEnd) { orb[a].st = 0; continue; }
+      int d = (b.close > orb[a].hi ? 1 : (b.close < orb[a].lo ? -1 : 0));
+      if(d == 0) continue;
+      orb[a].st = 0;                                                        // one break per range
+      if(InpOrbBias && Bias(PERIOD_H1) != d) { Log(S_ORB, "CANCEL", d, "break against the H1 bias"); continue; }
+      double lvl = (d > 0 ? orb[a].hi : orb[a].lo), opp = (d > 0 ? orb[a].lo : orb[a].hi);
+      double atr = Atr(e, n, 14), spr = SymbolInfoDouble(_Symbol, SYMBOL_ASK) - SymbolInfoDouble(_Symbol, SYMBOL_BID);
+      double sl = opp - d * MathMax(2 * spr, InpStopAtrMult * atr);
+      Place(S_ORB, d, false, lvl, sl, 0, opp, orb[a].windowEnd, 0, (a == 0 ? "London" : "NY") + string(" range break, retest of the level"));
+     }
+  }
+
+//====================================================================
+//  ASW: Asian range (20:00-00:00 NY) swept in 02:00-05:00 NY -> M5 break of structure the other way
+//====================================================================
+struct AswState { int day; double hi, lo; int st; int d; double ext; datetime sweepTime; };
+AswState asw; datetime asw_lastM5 = 0;
+
+void StepASW()
+  {
+   datetime m5 = iTime(_Symbol, PERIOD_M5, 0); if(m5 == asw_lastM5) return; asw_lastM5 = m5;
+   datetime u = UtcNow(), ny = NyTime(u); int lm = MinOfDay(ny), dk = DayKey(ny);
+   MqlRates e[]; int n = Bars_(PERIOD_M5, 120, e); if(n < 80) return;
+   MqlRates b = e[n-1];
+   if(asw.day != dk && InWin(lm, InpAswSweepFrom, InpAswSweepTo))
+     {
+      double hi = -DBL_MAX, lo = DBL_MAX; int c = 0;
+      MqlRates m[]; int mn = Bars_(PERIOD_M5, 160, m);
+      for(int k = 0; k < mn; k++)
+        { datetime kn = NyTime(ToUtc(m[k].time)); int km = MinOfDay(kn);
+          bool inRange = InWin(km, InpAswRangeFrom, InpAswRangeTo) && (u - ToUtc(m[k].time)) < 10 * 3600;
+          if(inRange) { hi = MathMax(hi, m[k].high); lo = MathMin(lo, m[k].low); c++; } }
+      if(c < 24) return;
+      asw.day = dk; asw.hi = hi; asw.lo = lo; asw.st = 1;
+      Log(S_ASW, "RANGE", 0, StringFormat("Asian range %.2f-%.2f", lo, hi));
+     }
+   if(asw.day != dk || asw.st == 0) return;
+   if(!InWin(lm, InpAswSweepFrom, InpAswSweepTo + 60)) { asw.st = 0; return; }
+   if(asw.st == 1)
+     {
+      if(!InWin(lm, InpAswSweepFrom, InpAswSweepTo)) return;
+      int d = 0;
+      if(b.high > asw.hi) d = -1;                                            // swept the high -> look to sell
+      else if(b.low < asw.lo) d = 1;                                         // swept the low -> look to buy
+      if(d == 0) return;
+      if(InpAswBias && Bias(PERIOD_H4) != d) { Log(S_ASW, "CANCEL", d, "sweep against the H4 bias"); asw.st = 0; return; }
+      asw.st = 2; asw.d = d; asw.ext = Adv(b, d); asw.sweepTime = b.time;
+      Log(S_ASW, "SWEEP", d, "Asian range swept"); return;
+     }
+   int d = asw.d;
+   if(d * (Adv(b, d) - asw.ext) < 0) asw.ext = Adv(b, d);
+   int extIdx = n - 1; for(int k = n - 1; k >= 0 && e[k].time >= asw.sweepTime; k--) if(Adv(e[k], d) == asw.ext) { extIdx = k; break; }
+   int ip = LastPiv(e, n, InpLtfSwingBars, d > 0, extIdx + 1); if(ip < 0) return;
+   double lvl = (d > 0 ? e[ip].high : e[ip].low);
+   if(!Beyond(b.close, lvl, d)) return;
+   MqlRates q[]; int qn = Bars_(PERIOD_M15, 30, q);
+   double spr = SymbolInfoDouble(_Symbol, SYMBOL_ASK) - SymbolInfoDouble(_Symbol, SYMBOL_BID);
+   double sl = asw.ext - d * MathMax(2 * spr, 0.1 * Atr(q, qn, 14));
+   asw.st = 0;
+   Place(S_ASW, d, true, 0, sl, 0, 0, 0, 0, "Asian range swept, M5 break of structure");
+  }
+
+//====================================================================
+//  SB: Silver Bullet stand-in (NY 10-11: after a sweep of the London range, first M5 FVG the other way)
+//====================================================================
+struct SbState { int day; int st; double lonHi, lonLo; int d; };
+SbState sb; datetime sb_lastM5 = 0;
+
+void StepSB()
+  {
+   datetime m5 = iTime(_Symbol, PERIOD_M5, 0); if(m5 == sb_lastM5) return; sb_lastM5 = m5;
+   datetime u = UtcNow(), ny = NyTime(u); int lm = MinOfDay(ny), dk = DayKey(ny);
+   MqlRates e[]; int n = Bars_(PERIOD_M5, 200, e); if(n < 100) return;
+   if(sb.day != dk && lm >= InpSbFrom && lm < InpSbTo)
+     {
+      // London range = 02:00-05:00 NY today; was it swept between 05:00 NY and now?
+      double hi = -DBL_MAX, lo = DBL_MAX;
+      for(int k = 0; k < n; k++) { datetime kn = NyTime(ToUtc(e[k].time)); if(DayKey(kn) != dk) continue; int km = MinOfDay(kn);
+         if(km >= 120 && km < 300) { hi = MathMax(hi, e[k].high); lo = MathMin(lo, e[k].low); } }
+      if(hi == -DBL_MAX || lo == DBL_MAX) return;
+      int d = 0;
+      for(int k = 0; k < n; k++) { datetime kn = NyTime(ToUtc(e[k].time)); if(DayKey(kn) != dk || MinOfDay(kn) < 300) continue;
+         if(e[k].high > hi) d = -1; if(e[k].low < lo) d = (d == -1 ? 0 : 1); }
+      sb.day = dk; sb.st = (d != 0 ? 1 : 0); sb.d = d; sb.lonHi = hi; sb.lonLo = lo;
+      if(d == 0) return;
+      if(InpSbBias && Bias(PERIOD_H4) != d) { Log(S_SB, "CANCEL", d, "sweep against the H4 bias"); sb.st = 0; return; }
+      Log(S_SB, "SWEEP", d, "London range swept before the window");
+     }
+   if(sb.day != dk || sb.st != 1) return;
+   if(lm >= InpSbTo) { sb.st = 0; return; }
+   int d = sb.d; MqlRates c1 = e[n-3], c3 = e[n-1];
+   bool fvg = (d > 0 ? c1.high < c3.low : c1.low > c3.high);
+   if(!fvg) return;
+   sb.st = 0;                                                               // first FVG only
+   double edge = (d > 0 ? c3.low : c3.high);
+   double spr = SymbolInfoDouble(_Symbol, SYMBOL_ASK) - SymbolInfoDouble(_Symbol, SYMBOL_BID);
+   double sl = Adv(c1, d) - d * MathMax(2 * spr, InpStopAtrMult * Atr(e, n, 14));
+   datetime cancelAt = u + (InpSbTo - lm) * 60, flat = u + (InpSbFlat - lm) * 60;
+   Place(S_SB, d, false, edge, sl, 0, Adv(c1, d), cancelAt, flat, "Silver Bullet: first M5 FVG after the London sweep");
+  }
+
+//====================================================================
+//  Events
+//====================================================================
+int OnInit()
+  {
+   if(!MQLInfoInteger(MQL_TESTER)) { Alert("RYTHMX core is for the Strategy Tester only."); return INIT_FAILED; }
+   trade.SetExpertMagicNumber(InpMagic); trade.SetDeviationInPoints(InpSlippagePoints);
+   g_initBal = AccountInfoDouble(ACCOUNT_BALANCE);
+   ZeroMemory(bg); ZeroMemory(cal); ZeroMemory(v6); ZeroMemory(asw); ZeroMemory(sb); ZeroMemory(orb[0]); ZeroMemory(orb[1]);
+   ArrayInitialize(st_trades, 0); ArrayInitialize(st_wins, 0); ArrayInitialize(st_signals, 0); ArrayInitialize(st_blocked, 0); ArrayInitialize(st_sumR, 0);
+   OpenLog(); UpdatePeriods();
+   PrintFormat("RYTHMX core v1.00 | BG=%d CAL=%d MTCE=%d V61=%d ORB=%d ASW=%d SB=%d | log Common\\Files\\%s",
+               InpBG, InpCAL, InpMTCE, InpV61, InpORB, InpASW, InpSB, InpLogFile);
+   return INIT_SUCCEEDED;
+  }
+
+void OnDeinit(const int reason)
+  {
+   for(int s = 0; s < NSTRAT; s++)
+      if(st_signals[s] > 0 || st_trades[s] > 0)
+         PrintFormat("RYTHMX strategy %s: signals=%d blocked=%d trades=%d wins=%d avg net R=%.3f",
+                     SID[s], st_signals[s], st_blocked[s], st_trades[s], st_wins[s], (st_trades[s] > 0 ? st_sumR[s] / st_trades[s] : 0.0));
+   PrintFormat("RYTHMX summary: closed trades=%d wins=%d avg net R=%.3f", g_closed, g_wins, (g_closed > 0 ? g_sumR / g_closed : 0.0));
+   if(g_fh != INVALID_HANDLE) FileClose(g_fh);
+  }
+
+void OnTick()
+  {
+   ManageLive();
+   datetime m1 = iTime(_Symbol, PERIOD_M1, 0);
+   if(m1 == g_lastM1) return;
+   g_lastM1 = m1;
+   UpdatePeriods();
+   if(g_open && !PosOpen()) g_open = false;                                  // safety
+   if(InpBG)   StepBG();
+   if(InpCAL)  StepCAL();
+   if(InpMTCE) StepMTCE();
+   if(InpV61)  StepV61();
+   if(InpORB)  StepORB();
+   if(InpASW)  StepASW();
+   if(InpSB)   StepSB();
+  }
+
+void OnTradeTransaction(const MqlTradeTransaction &tr, const MqlTradeRequest &rq, const MqlTradeResult &rs)
+  {
+   if(tr.type != TRADE_TRANSACTION_DEAL_ADD || !HistoryDealSelect(tr.deal)) return;
+   if(HistoryDealGetInteger(tr.deal, DEAL_MAGIC) != InpMagic) return;
+   long et = HistoryDealGetInteger(tr.deal, DEAL_ENTRY);
+   if(et == DEAL_ENTRY_IN)
+     { g_tradesToday++; g_pending = false; g_open = true; g_openStart = UtcNow(); Log(g_sid, "FILLED", g_dir, "order filled"); return; }
+   if(et != DEAL_ENTRY_OUT && et != DEAL_ENTRY_OUT_BY) return;
+   // total the whole position from history (entry commission included)
+   long pid = HistoryDealGetInteger(tr.deal, DEAL_POSITION_ID);
+   double p = 0;
+   if(HistorySelectByPosition(pid))
+      for(int i = 0; i < HistoryDealsTotal(); i++) { ulong dl = HistoryDealGetTicket(i);
+         p += HistoryDealGetDouble(dl, DEAL_PROFIT) + HistoryDealGetDouble(dl, DEAL_COMMISSION) + HistoryDealGetDouble(dl, DEAL_SWAP); }
+   double r = (g_riskMoney > 0 ? p / g_riskMoney : 0);
+   int s = (g_sid >= 0 ? g_sid : 0);
+   g_closed++; g_sumR += r; st_trades[s]++; st_sumR[s] += r;
+   if(p > 0) { g_wins++; st_wins[s]++; g_consecLoss = 0; }
+   else { g_consecLoss++; g_lastLossUtc = UtcNow(); if(g_consecLoss >= 2) { g_lockDay = g_dayKey; Log(s, "LOCK", g_dir, "two losses in a row: done for the day"); } }
+   Log(s, "CLOSED", g_dir, (p > 0 ? "win" : "loss"), p, r);
+   g_open = false; g_sid = -1; g_flatUtc = 0;
+  }
+
+double OnTester()
+  {
+   double pf = TesterStatistics(STAT_PROFIT_FACTOR), dd = TesterStatistics(STAT_EQUITY_DDREL_PERCENT);
+   double avgR = (g_closed > 0 ? g_sumR / g_closed : 0);
+   bool pass = (pf >= 1.3 && avgR >= 0.15 && g_closed >= 60 && dd < 6.0);
+   PrintFormat("RYTHMX 5.8 check: PF=%.2f (>=1.3) avgR=%.3f (>=0.15) trades=%d (>=60) DD=%.2f%% (<6) => %s",
+               pf, avgR, g_closed, dd, (pass ? "PASS" : "FAIL"));
+   return avgR;
+  }
+//+------------------------------------------------------------------+

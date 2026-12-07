@@ -8,6 +8,7 @@ param(
   [Parameter(Mandatory)] [string] $From,   # yyyy.MM.dd
   [Parameter(Mandatory)] [string] $To,     # yyyy.MM.dd
   [string] $Symbol = "XAUUSD.m",
+  [string] $Expert = "RYTHMX_BradGoh_Core",
   [hashtable] $Inputs = @{},
   [int] $Model = 4,          # 4 = every tick based on real ticks
   [int] $DelayMs = 100,
@@ -27,7 +28,7 @@ New-Item -ItemType Directory -Force (Join-Path $DataDir "RYTHMX") | Out-Null
 $ini = Join-Path $env:TEMP "rythmx_$Name.ini"
 @"
 [Tester]
-Expert=RYTHMX\RYTHMX_BradGoh_Core.ex5
+Expert=RYTHMX\$Expert.ex5
 ExpertParameters=RYTHMX_$Name.set
 Symbol=$Symbol
 Period=M5

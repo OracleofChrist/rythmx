@@ -1,0 +1,59 @@
+# Runs each RYTHMX_Core strategy ALONE on gold: training period, then the untouched holdout.
+# One line per run in mt5/results/core-results.csv. Backtest only (Strategy Tester).
+param(
+  [string] $TrainFrom = "2025.01.01", [string] $TrainTo = "2026.06.30", [int] $TrainModel = 1,
+  [string] $HoldFrom  = "2026.07.01", [string] $HoldTo  = "2026.11.30", [int] $HoldModel  = 4,
+  [string[]] $Only = @(), [string[]] $Periods = @("train", "holdout")
+)
+$ErrorActionPreference = "Stop"
+$root = Split-Path $PSScriptRoot -Parent
+$agentLogs = "$env:APPDATA\MetaQuotes\Tester\D0E8209F77C8CF37AD8BF550E51FF075\Agent-127.0.0.1-3000\logs"
+$common = "$env:APPDATA\MetaQuotes\Terminal\Common\Files"
+$out = Join-Path $root "mt5\results"; New-Item -ItemType Directory -Force $out | Out-Null
+$csv = Join-Path $out "core-results.csv"
+if (-not (Test-Path $csv)) { "run,period,model,signals,blocked,trades,wins,win_rate_pct,avg_net_R,profit_factor,max_dd_pct,check_5_8" | Set-Content $csv }
+
+$off = @{ InpBG = "false"; InpCAL = "false"; InpMTCE = "false"; InpV61 = "false"; InpORB = "false"; InpASW = "false"; InpSB = "false" }
+$runs = [ordered]@{
+  BG       = @{ InpBG = "true" }
+  BG_BOTH  = @{ InpBG = "true"; InpBgWindow = 2 }
+  BG_2R    = @{ InpBG = "true"; InpBgWindow = 2; InpBgTargetMode = 0 }
+  CAL      = @{ InpCAL = "true" }
+  MTCE     = @{ InpMTCE = "true" }
+  V61      = @{ InpV61 = "true" }
+  ORB      = @{ InpORB = "true" }
+  ASW      = @{ InpASW = "true" }
+  SB       = @{ InpSB = "true" }
+}
+if ($Only.Count -gt 0) { foreach ($k in @($runs.Keys)) { if ($Only -notcontains $k) { $runs.Remove($k) } } }
+$per = @(
+  @{ name = "train"; from = $TrainFrom; to = $TrainTo; model = $TrainModel },
+  @{ name = "holdout"; from = $HoldFrom; to = $HoldTo; model = $HoldModel }
+) | Where-Object { $Periods -contains $_.name }
+
+foreach ($p in $per) {
+  foreach ($r in $runs.Keys) {
+    $name = "core_${r}_$($p.name)"
+    $inputs = @{}; foreach ($k in $off.Keys) { $inputs[$k] = $off[$k] }; foreach ($k in $runs[$r].Keys) { $inputs[$k] = $runs[$r][$k] }
+    $before = Get-Date
+    & (Join-Path $PSScriptRoot "run-backtest.ps1") -Name $name -Expert "RYTHMX_Core" -From $p.from -To $p.to -Model $p.model -Inputs $inputs | Out-Host
+    $log = Get-ChildItem $agentLogs -Filter *.log | Sort-Object LastWriteTime | Select-Object -Last 1
+    $lines = Get-Content $log.FullName -Encoding Unicode
+    $check = ($lines | Select-String "RYTHMX 5.8 check" | Select-Object -Last 1).Line
+    $strat = ($lines | Select-String "RYTHMX strategy" | Select-Object -Last 1).Line
+    $summ  = ($lines | Select-String "RYTHMX summary" | Select-Object -Last 1).Line
+    $sig = [regex]::Match("$strat", "signals=(\d+)").Groups[1].Value
+    $blk = [regex]::Match("$strat", "blocked=(\d+)").Groups[1].Value
+    $trades = [int]([regex]::Match("$summ", "closed trades=(\d+)").Groups[1].Value)
+    $wins   = [int]([regex]::Match("$summ", "wins=(\d+)").Groups[1].Value)
+    $avgR   = [regex]::Match("$summ", "avg net R=(-?[\d.]+)").Groups[1].Value
+    $pf     = [regex]::Match("$check", "PF=(-?[\d.]+)").Groups[1].Value
+    $dd     = [regex]::Match("$check", "DD=(-?[\d.]+)").Groups[1].Value
+    $verdict = if ("$check" -match "=> PASS") { "PASS" } else { "FAIL" }
+    $wr = if ($trades -gt 0) { [math]::Round(100 * $wins / $trades, 1) } else { "" }
+    "$r,$($p.name),$($p.model),$sig,$blk,$trades,$wins,$wr,$avgR,$pf,$dd,$verdict" | Add-Content $csv
+    if (Test-Path "$common\RYTHMX_Core_log.csv") { Copy-Item "$common\RYTHMX_Core_log.csv" (Join-Path $out "corelog_$name.csv") -Force }
+    "{0}: signals={1} trades={2} wins={3} avgR={4} PF={5} DD={6} {7} ({8:n1} min)" -f $name, $sig, $trades, $wins, $avgR, $pf, $dd, $verdict, ((Get-Date) - $before).TotalMinutes
+  }
+}
+"ALL DONE"
