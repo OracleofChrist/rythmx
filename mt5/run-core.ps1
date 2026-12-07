@@ -58,6 +58,10 @@ $runs = [ordered]@{
   ALL3_NOCAP  = @{ InpV61 = "true"; InpCONT = "true"; InpEXH = "true"; InpLeaveOpen = "true"; InpRiskPctLower = 0.25; InpMaxTradesDay = 99; InpNoLossLock = "true" }
   ALL3_ADD2   = @{ InpV61 = "true"; InpCONT = "true"; InpEXH = "true"; InpLeaveOpen = "true"; InpRiskPctLower = 0.25; InpMaxTradesDay = 99; InpNoLossLock = "true"; InpMaxPositions = 2 }
   ALL3_ADD4   = @{ InpV61 = "true"; InpCONT = "true"; InpEXH = "true"; InpLeaveOpen = "true"; InpRiskPctLower = 0.25; InpMaxTradesDay = 99; InpNoLossLock = "true"; InpMaxPositions = 4 }
+  V61T_BASE     = @{ InpV61 = "true"; InpLeaveOpen = "true"; InpRiskPctLower = 0.25; InpMaxTradesDay = 99; InpNoLossLock = "true" }
+  V61T_TP1      = @{ InpV61 = "true"; InpLeaveOpen = "true"; InpRiskPctLower = 0.25; InpMaxTradesDay = 99; InpNoLossLock = "true"; InpTP1R = 1.0 }
+  V61T_ADD3     = @{ InpV61 = "true"; InpLeaveOpen = "true"; InpRiskPctLower = 0.25; InpMaxTradesDay = 99; InpNoLossLock = "true"; InpMaxPositions = 3 }
+  V61T_TP1_ADD3 = @{ InpV61 = "true"; InpLeaveOpen = "true"; InpRiskPctLower = 0.25; InpMaxTradesDay = 99; InpNoLossLock = "true"; InpTP1R = 1.0; InpMaxPositions = 3 }
   # round 2 (train first): handover queued tests + Brad Goh killzones on the best candidates
   V61_KZ   = @{ InpV61 = "true"; InpKillzonesOnly = "true" }
   V61_ST   = @{ InpV61 = "true"; InpV61Strict = "true" }

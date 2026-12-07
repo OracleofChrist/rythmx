@@ -50,7 +50,9 @@ input int          InpOpenFlatNy       = 1655;
 input int          InpMaxTradesDay     = 0;     // TEST ONLY (owner 7 Dec 2026): 0 = rulebook (3), else this cap
 input bool         InpNoLossLock       = false;
 input int          InpMaxPositions     = 1;     // TEST ONLY: >1 lets a same-direction MARKET signal (reconfirmation) add a trade
-input double       InpAddMinR          = 0.5;   // ...only if every open trade is at least this many R in profit (never add to losers) // TEST ONLY: no "two losses = done for the day"  // HHMM New York: leave-open trades closed here
+input double       InpAddMinR          = 0.5;
+input double       InpTP1R             = 0;     // TEST ONLY (owner V18 idea): close InpTP1Pct at this many R (0 = off), then stop to breakeven
+input double       InpTP1Pct           = 50;   // ...only if every open trade is at least this many R in profit (never add to losers) // TEST ONLY: no "two losses = done for the day"  // HHMM New York: leave-open trades closed here
 input bool         InpKillzonesOnly    = false; // all strategies: entries only in London 02-05 NY and New York 07-10 NY (Ep12)
 
 input group "Shared test parameters (TEST PARAM - freeze on training data)"
@@ -156,10 +158,10 @@ double   g_invalid = 0, g_riskMoney = 0, g_entry = 0, g_sl = 0, g_tp = 0, g_lots
 // add-on trades (reconfirmation), only when InpMaxPositions > 1
 #define MAXADD 8
 ulong ad_pid[MAXADD]; int ad_sid[MAXADD], ad_dir[MAXADD]; double ad_risk[MAXADD], ad_entry[MAXADD], ad_sl[MAXADD], ad_best[MAXADD];
-datetime ad_flat[MAXADD]; int ad_n = 0; bool g_addMode = false;
+datetime ad_flat[MAXADD]; int ad_n = 0; bool g_addMode = false; bool ad_tp1[MAXADD]; bool g_tp1 = false;
 int AdFind(ulong pid) { for(int i = 0; i < ad_n; i++) if(ad_pid[i] == pid) return i; return -1; }
 void AdRemove(int i) { for(int j = i; j < ad_n - 1; j++) { ad_pid[j] = ad_pid[j+1]; ad_sid[j] = ad_sid[j+1]; ad_dir[j] = ad_dir[j+1]; ad_risk[j] = ad_risk[j+1];
-                       ad_entry[j] = ad_entry[j+1]; ad_sl[j] = ad_sl[j+1]; ad_best[j] = ad_best[j+1]; ad_flat[j] = ad_flat[j+1]; } ad_n--; }
+                       ad_entry[j] = ad_entry[j+1]; ad_sl[j] = ad_sl[j+1]; ad_best[j] = ad_best[j+1]; ad_flat[j] = ad_flat[j+1]; ad_tp1[j] = ad_tp1[j+1]; } ad_n--; }
 
 // per-strategy stats
 int    st_trades[NSTRAT], st_wins[NSTRAT], st_signals[NSTRAT], st_blocked[NSTRAT];
@@ -333,7 +335,7 @@ bool Place(int sid, int d, bool market, double entry, double sl, double tpR, dou
        g_addMode = false;
        if(!ok2) { Log(sid, "ERROR", d, "add-on rejected: " + trade.ResultRetcodeDescription()); return false; }
        ad_pid[ad_n] = trade.ResultOrder(); ad_sid[ad_n] = sid; ad_dir[ad_n] = d; ad_risk[ad_n] = lots * lossLot;
-       ad_entry[ad_n] = entry; ad_sl[ad_n] = sl; ad_best[ad_n] = 0; ad_flat[ad_n] = flat; ad_n++;
+       ad_entry[ad_n] = entry; ad_sl[ad_n] = sl; ad_best[ad_n] = 0; ad_flat[ad_n] = flat; ad_tp1[ad_n] = false; ad_n++;
        Log(sid, "GO_ADD", d, StringFormat("reconfirmation add-on #%d (open trades in profit >= %.1fR): %s", ad_n, InpAddMinR, why));
        return true; }
    entry = NormalizeDouble(entry, _Digits); sl = NormalizeDouble(sl, _Digits); tp = NormalizeDouble(tp, _Digits);
@@ -354,6 +356,25 @@ bool PosOpen()
   { for(int i = PositionsTotal() - 1; i >= 0; i--) { ulong t = PositionGetTicket(i);
       if(t > 0 && PositionGetString(POSITION_SYMBOL) == _Symbol && PositionGetInteger(POSITION_MAGIC) == InpMagic) return true; } return false; }
 
+// TP1: close part at InpTP1R x the trade's own risk, then stop to breakeven (entry + spread). done=true after.
+void TP1Check(ulong pid, int d, double entry, double sl, bool &done)
+  {
+   if(done || InpTP1R <= 0 || !PositionSelectByTicket(pid)) return;
+   double risk = d * (entry - sl); if(risk <= 0) return;
+   double px = (d > 0 ? SymbolInfoDouble(_Symbol, SYMBOL_BID) : SymbolInfoDouble(_Symbol, SYMBOL_ASK));
+   if(d * (px - entry) < InpTP1R * risk) return;
+   done = true;
+   double vol = PositionGetDouble(POSITION_VOLUME), tp = PositionGetDouble(POSITION_TP);
+   double step = SymbolInfoDouble(_Symbol, SYMBOL_VOLUME_STEP), minL = SymbolInfoDouble(_Symbol, SYMBOL_VOLUME_MIN);
+   double cut = MathFloor(vol * InpTP1Pct / 100.0 / step) * step;
+   if(cut >= minL && vol - cut >= minL) trade.PositionClosePartial(pid, cut);
+   double spr = SymbolInfoDouble(_Symbol, SYMBOL_ASK) - SymbolInfoDouble(_Symbol, SYMBOL_BID);
+   trade.PositionModify(pid, NormalizeDouble(entry + d * spr, _Digits), tp);
+  }
+ulong PrimaryTicket()
+  { for(int i = PositionsTotal() - 1; i >= 0; i--) { ulong t = PositionGetTicket(i);
+      if(t > 0 && PositionGetString(POSITION_SYMBOL) == _Symbol && PositionGetInteger(POSITION_MAGIC) == InpMagic && AdFind(t) < 0) return t; } return 0; }
+
 void ManageLive()
   {
    datetime u = UtcNow();
@@ -373,6 +394,9 @@ void ManageLive()
      { double px = (ad_dir[i] > 0 ? SymbolInfoDouble(_Symbol, SYMBOL_BID) : SymbolInfoDouble(_Symbol, SYMBOL_ASK));
        if(ad_best[i] == 0 || ad_dir[i] * (px - ad_best[i]) > 0) ad_best[i] = px;
        if(ad_flat[i] > 0 && u >= ad_flat[i] && PositionSelectByTicket(ad_pid[i])) trade.PositionClose(ad_pid[i]); }
+   if(InpTP1R > 0)
+     { if(g_open) { ulong pt = PrimaryTicket(); if(pt > 0) TP1Check(pt, g_dir, g_entry, g_sl, g_tp1); }
+       for(int i = 0; i < ad_n; i++) { bool dn = ad_tp1[i]; TP1Check(ad_pid[i], ad_dir[i], ad_entry[i], ad_sl[i], dn); ad_tp1[i] = dn; } }
    if(g_open && g_flatUtc > 0 && u >= g_flatUtc)
       for(int i = PositionsTotal() - 1; i >= 0; i--) { ulong t = PositionGetTicket(i);
          if(t > 0 && PositionGetString(POSITION_SYMBOL) == _Symbol && PositionGetInteger(POSITION_MAGIC) == InpMagic) trade.PositionClose(t); }
@@ -949,6 +973,8 @@ void OnTradeTransaction(const MqlTradeTransaction &tr, const MqlTradeRequest &rq
    if(HistoryDealGetInteger(tr.deal, DEAL_MAGIC) != InpMagic) return;
    long et = HistoryDealGetInteger(tr.deal, DEAL_ENTRY);
    long pid0 = HistoryDealGetInteger(tr.deal, DEAL_POSITION_ID);
+   if((et == DEAL_ENTRY_OUT || et == DEAL_ENTRY_OUT_BY) && PositionSelectByTicket((ulong)pid0))
+     { Log(g_sid, "TP1", g_dir, StringFormat("TP1: %.0f%% closed at %.1fR, stop to breakeven", InpTP1Pct, InpTP1R)); return; }
    int ai = AdFind((ulong)pid0);
    if(et == DEAL_ENTRY_IN && ai >= 0)
      { g_tradesToday++; double fp = HistoryDealGetDouble(tr.deal, DEAL_PRICE); if(fp > 0) ad_entry[ai] = fp; Log(ad_sid[ai], "FILLED", ad_dir[ai], "add-on filled"); return; }
@@ -965,7 +991,7 @@ void OnTradeTransaction(const MqlTradeTransaction &tr, const MqlTradeRequest &rq
       AdRemove(ai); return;
      }
    if(et == DEAL_ENTRY_IN)
-     { g_tradesToday++; g_pending = false; g_open = true; g_openStart = UtcNow(); g_best = 0;
+     { g_tradesToday++; g_pending = false; g_open = true; g_openStart = UtcNow(); g_best = 0; g_tp1 = false;
        double fp = HistoryDealGetDouble(tr.deal, DEAL_PRICE); if(fp > 0) g_entry = fp;
        Log(g_sid, "FILLED", g_dir, "order filled"); return; }
    if(et != DEAL_ENTRY_OUT && et != DEAL_ENTRY_OUT_BY) return;
@@ -986,7 +1012,7 @@ void OnTradeTransaction(const MqlTradeTransaction &tr, const MqlTradeRequest &rq
    g_open = false; g_sid = -1; g_flatUtc = 0;
    if(ad_n > 0)                                                              // promote the oldest add-on to the main trade
      { g_open = true; g_sid = ad_sid[0]; g_dir = ad_dir[0]; g_entry = ad_entry[0]; g_sl = ad_sl[0]; g_riskMoney = ad_risk[0];
-       g_best = ad_best[0]; g_flatUtc = ad_flat[0]; AdRemove(0); }
+       g_best = ad_best[0]; g_flatUtc = ad_flat[0]; g_tp1 = ad_tp1[0]; AdRemove(0); }
   }
 
 double OnTester()

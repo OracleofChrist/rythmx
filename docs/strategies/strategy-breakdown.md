@@ -280,3 +280,18 @@ max(2 x spread, 0.25 x ATR14 of M5). Every GO line in the log says which area wa
   (e.g. V6.1 add-ons +0.29R / +0.20R in 2023-24), but CONT add-ons lost in 2023-24.
 - Exhaustion exit cuts V6.1's results (+0.24R -> +0.06R): it closes winners early.
 - Known small bug: 1 trade per run is credited to "BG" (strategy id missing at close); does not change totals.
+
+## TCE scalper (V6.1) + TP1/breakeven + profit add-ons (owner 7 Dec 2026), gold, 0.25% risk, left open
+TP1 = close 50% at 1R, then stop to entry + spread; the rest runs (stop or 16:55 NY). Add-ons = up to 3 trades,
+a new V6.1 signal in the same direction only when every open trade is >= 0.5R in profit. No daily cap / loss lock (test).
+
+| Version | Train: trades/day, avg R, PF, DD | 2023-24: trades/day, avg R, PF, DD |
+|---|---|---|
+| Base | 0.8, +0.26, 1.39, 4.7% (PASS) | 0.9, +0.05, 1.12, 3.2% |
+| + TP1 50% at 1R + breakeven | 0.8, +0.04, 1.10, 4.9% | 0.9, +0.02, 1.05, 2.6% |
+| + add-ons (max 3) | 0.9, +0.24, 1.36, 5.9% (PASS) | 1.1, +0.04, 1.10, 5.1% |
+| + TP1 + add-ons | 0.9, +0.05, 1.11, 4.9% | 1.1, +0.02, 1.06, 3.3% |
+
+- TP1 hit on 120 of 313 trades, but it removes most of the profit: V6.1 makes its money from a few trades that run far.
+- Add-ons fired 59 / 98 times: a few more trades, about the same result.
+- The TCE scalper alone gives about 1 trade a day.
