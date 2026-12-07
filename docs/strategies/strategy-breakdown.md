@@ -221,3 +221,20 @@ rulebook 0.5%; everything else as the rulebook).
 - 0.5% risk gave the same R but a 10.3% drawdown in training; 0.30% gave 6.3%.
 - Known defect still in: the stop falls back to a fixed $10 on most trades; in 2023-24 gold was ~$2,000, so $10
   was a much wider stop in % terms. A stop sized to volatility (ATR) would treat all periods alike.
+
+## V6.1 stop at the invalidation area (owner 7 Dec 2026)
+Same as the focus setup (left open, 0.25% risk); only the stop changes. Buffer beyond the area =
+max(2 x spread, 0.25 x ATR14 of M5). Every GO line in the log says which area was used and how far it was.
+
+| Stop | Where (buy; mirror for sell) | Median stop train / 2023-24 | Train: trades, win %, avg R, PF, DD | 2023-24: avg R, PF, DD |
+|---|---|---|---|---|
+| Original | M1 swing - $1, only if $5-15, else $10 (most trades) | ~$10 | 298, 29%, +0.24, 1.36, 4.7% | +0.05, 1.13, 3.2% |
+| 1 Retest extreme | lowest price of the pullback into the zone | $2.83 / $1.22 | 324, 12%, +0.11, 1.10, 16.9% | -0.21, 0.72, 40.7% |
+| 2 Zone far edge | broken level - $0.50 | $2.43 / $1.57 | 323, 10%, +0.19, 1.22, 14.6% | -0.19, 0.74, 34.6% |
+| 3 M5 swing before the break | the M5 swing low the breakout started from | $9.05 / $3.72 | 268, 30%, +0.14, 1.15, 5.9% | -0.04, 0.92, 15.5% |
+| 4 Widest of 1 and 2 | lower of retest low and zone edge | $3.02 / $1.63 | 324, 12%, +0.05, 1.06, 15.1% | -0.14, 0.82, 31.7% |
+
+- The invalidation areas on M1/M5 sit only $1-3 away on gold: about 9 in 10 trades are wicked out and costs
+  take a big share of each loss, so drawdowns are large even at 0.25% risk.
+- The M5 swing before the break is the best invalidation choice but still worse than the original fixed ~$10 stop.
+- Conclusion: the old "$10 fallback" works because it is wider than the structure, not because of the structure.

@@ -39,6 +39,10 @@ $runs = [ordered]@{
   V61_NOCAP      = @{ InpV61 = "true"; InpMaxTradesDay = 99; InpNoLossLock = "true" }
   V61_OPEN_R30 = @{ InpV61 = "true"; InpLeaveOpen = "true"; InpRiskPctLower = 0.30 }
   V61_OPEN_R25 = @{ InpV61 = "true"; InpLeaveOpen = "true"; InpRiskPctLower = 0.25 }
+  V61_INV1 = @{ InpV61 = "true"; InpLeaveOpen = "true"; InpRiskPctLower = 0.25; InpV61StopMode = 1 }
+  V61_INV2 = @{ InpV61 = "true"; InpLeaveOpen = "true"; InpRiskPctLower = 0.25; InpV61StopMode = 2 }
+  V61_INV3 = @{ InpV61 = "true"; InpLeaveOpen = "true"; InpRiskPctLower = 0.25; InpV61StopMode = 3 }
+  V61_INV4 = @{ InpV61 = "true"; InpLeaveOpen = "true"; InpRiskPctLower = 0.25; InpV61StopMode = 4 }
   # round 2 (train first): handover queued tests + Brad Goh killzones on the best candidates
   V61_KZ   = @{ InpV61 = "true"; InpKillzonesOnly = "true" }
   V61_ST   = @{ InpV61 = "true"; InpV61Strict = "true" }

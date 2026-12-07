@@ -88,6 +88,7 @@ input double InpV61MinStop    = 5.0;  // 50 pips
 input double InpV61MaxStop    = 15.0; // 150 pips
 input double InpV61FallStop   = 10.0; // 100-pip fallback
 input double InpV61TargetR    = 3.0;  // single final target (partials stay research-only)
+input int    InpV61StopMode   = 0;     // stop: 0 original (M1 swing, $5-15 else $10) | 1 retest extreme | 2 zone far edge | 3 M5 swing before the break | 4 widest of 1 and 2
 input bool   InpV61Strict     = false; // handover queued test: H1 and M15 must AGREE (not just not conflict)
 
 input group "Opening range (ORB)"
@@ -586,7 +587,7 @@ void StepTCEX()
 //====================================================================
 //  V61: TCE Scalper V6.1 (H1/M15 no conflict; M5 broken level +/-0.5 zone; M1 confirmation)
 //====================================================================
-struct V61State { int st; int d; double lvl; datetime made, left, retestUntil; bool hasLeft; };
+struct V61State { int st; int d; double lvl, org, retExt; datetime made, left, retestUntil; bool hasLeft; };
 V61State v6; datetime v6_lastM5 = 0, v6_usedPiv = 0;
 
 void StepV61()
@@ -612,7 +613,8 @@ void StepV61()
          if(ip >= 0 && e[ip].time != v6_usedPiv)
            { double lvl = (d > 0 ? e[ip].high : e[ip].low);
              if(Beyond(b.close, lvl, d) && !Beyond(e[n-2].close, lvl, d))
-               { v6.st = 1; v6.d = d; v6.lvl = lvl; v6.made = UtcNow(); v6.hasLeft = false; v6_usedPiv = e[ip].time;
+               { v6.st = 1; v6.d = d; v6.lvl = lvl; v6.made = UtcNow(); v6.hasLeft = false; v6_usedPiv = e[ip].time; v6.retExt = 0;
+                 int io = LastPiv(e, n, InpSwingBars, d < 0, n - 1); v6.org = (io >= 0 ? Adv(e[io], d) : 0);   // M5 swing the break started from
                  Log(S_V61, "POI", d, "M5 close beyond the last M5 swing"); } }
         }
       return;
@@ -623,6 +625,7 @@ void StepV61()
    bool inZone = (b.low <= zt && b.high >= zb);
    if(!v6.hasLeft) { if(!inZone) { v6.hasLeft = true; v6.retestUntil = UtcNow() + InpV61RetestMin * 60; } return; }
    if(UtcNow() > v6.retestUntil) { v6.st = 0; return; }
+   if(v6.retExt == 0 || Beyond(v6.retExt, Adv(b, d), d)) v6.retExt = Adv(b, d);   // most adverse price of the retest
    if(!inZone) return;
    // M1 confirmation: engulfing in direction, or close beyond the last M1 opposing swing
    MqlRates p = m[n-2];
@@ -636,8 +639,22 @@ void StepV61()
    double sl = (il >= 0 ? (d > 0 ? m[il].low : m[il].high) - d * InpV61StopBuf : ent - d * InpV61FallStop);
    double dist = d * (ent - sl);
    if(dist < InpV61MinStop || dist > InpV61MaxStop) sl = ent - d * InpV61FallStop;
+   string sw = "original";
+   if(InpV61StopMode > 0)                                                    // stop at the invalidation area + buffer
+     {
+      MqlRates e5[]; int n5 = Bars_(PERIOD_M5, 30, e5);
+      double spr = ask - bid, buf = MathMax(2 * spr, (n5 > 15 ? InpStopAtrMult * Atr(e5, n5, 14) : 2 * spr));
+      double retest = v6.retExt, edge = v6.lvl - d * InpV61ZoneHalf, inv = 0;
+      if(InpV61StopMode == 1) { inv = retest; sw = "retest extreme"; }
+      if(InpV61StopMode == 2) { inv = edge; sw = "zone far edge"; }
+      if(InpV61StopMode == 3) { inv = v6.org; sw = "M5 swing before the break"; }
+      if(InpV61StopMode == 4) { bool r = (retest != 0 && Beyond(edge, retest, d)); inv = (r ? retest : edge); sw = (r ? "widest: retest extreme" : "widest: zone far edge"); }
+      if(inv == 0 || !Beyond(ent, inv, d)) { v6.st = 0; Log(S_V61, "CANCEL", d, "invalidation area already crossed: " + sw); return; }
+      sl = inv - d * buf;
+      sw = StringFormat("%s, %.2f away", sw, d * (ent - sl));
+     }
    v6.st = 0;
-   Place(S_V61, d, true, 0, sl, InpV61TargetR, 0, 0, 0, (engulf ? "M1 engulfing in the M5 retest" : "M1 CHOCH in the M5 retest"));
+   Place(S_V61, d, true, 0, sl, InpV61TargetR, 0, 0, 0, (engulf ? "M1 engulfing in the M5 retest" : "M1 CHOCH in the M5 retest") + " | stop: " + sw);
   }
 
 //====================================================================
