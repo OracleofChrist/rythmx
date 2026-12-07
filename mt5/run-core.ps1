@@ -30,6 +30,11 @@ $runs = [ordered]@{
   TCEX     = @{ InpTCEX = "true" }
   TCEX_3R  = @{ InpTCEX = "true"; InpTxTargetR = 3.0 }
   TCEX_NOTL= @{ InpTCEX = "true"; InpTxNeedTL = "false" }
+  # owner 7 Dec 2026: take the trade, no target, leave it open (stop or 16:55 NY); logs how far each trade went
+  BG_OPEN  = @{ InpBG = "true"; InpBgWindow = 2; InpLeaveOpen = "true" }
+  BGS_OPEN = @{ InpBG = "true"; InpBgMode = 1; InpBgWindow = 2; InpLeaveOpen = "true" }
+  V61_OPEN = @{ InpV61 = "true"; InpLeaveOpen = "true" }
+  TCEX_OPEN= @{ InpTCEX = "true"; InpLeaveOpen = "true" }
   # round 2 (train first): handover queued tests + Brad Goh killzones on the best candidates
   V61_KZ   = @{ InpV61 = "true"; InpKillzonesOnly = "true" }
   V61_ST   = @{ InpV61 = "true"; InpV61Strict = "true" }

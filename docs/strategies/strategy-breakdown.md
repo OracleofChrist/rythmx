@@ -172,3 +172,28 @@ against; market entry; stop beyond the zone + buffer; 2R (3R version). "No trend
 - On gold the combo beats both parents in training (Madam TCE alone +0.05R, V6.1 alone +0.07R) and the trendline
   clearly matters (without it: -0.08R). Still below the bar (needs +0.15R, PF 1.3).
 - On EURUSD/GBPUSD it loses in every version. Holdout not used.
+
+## Leave-open test (owner 7 Dec 2026): take the trade, no target, exit at the stop or 16:55 New York
+Test only: the net-R gate is skipped and no take-profit is set; every trade logs how far it went in its favour
+(`mfe` in R, in the CLOSED row). Table: % of trades that reached each level before the stop (training).
+"Best fixed" = estimate of the best fixed target from those reaches (**costs not included, so optimistic**).
+
+| Run | Trades | 0.5R | 1R | 1.5R | 2R | 3R | 4R | 5R | Left open: avg R / PF | Best fixed (est.) |
+|---|---|---|---|---|---|---|---|---|---|---|
+| Gold BG intraday | 10 | 30% | 30% | 30% | 30% | 10% | 0% | 0% | -0.57 / 0.30 | too few |
+| Gold BG scalper | 84 | 65% | 42% | 33% | 26% | 19% | 15% | 12% | -0.12 / 0.85 | 4R, +0.11 |
+| Gold V6.1 scalper | 298 | 57% | 40% | 34% | 26% | 18% | 11% | 8% | **+0.24 / 1.31** (DD 10.3%) | 5R, +0.06 |
+| Gold TCE combo | 73 | 63% | 51% | 41% | 34% | 29% | 16% | 14% | -0.47 / 0.44 | 3R, +0.16 |
+| EURUSD BG intraday | 9 | 67% | 67% | 56% | 22% | 11% | 11% | 11% | +0.45 / 2.03 | too few |
+| EURUSD BG scalper | 111 | 56% | 41% | 32% | 24% | 20% | 15% | 11% | -0.02 / 0.95 | 3R, -0.05 |
+| EURUSD TCE combo | 75 | 56% | 40% | 33% | 27% | 15% | 11% | 5% | -0.23 / 0.68 | 1.5R, -0.06 |
+| GBPUSD BG intraday | 16 | 50% | 31% | 19% | 12% | 0% | 0% | 0% | -0.44 / 0.30 | too few |
+| GBPUSD BG scalper | 97 | 49% | 39% | 31% | 24% | 12% | 8% | 5% | -0.11 / 0.83 | 1R, -0.12 |
+| GBPUSD TCE combo | 73 | 58% | 37% | 30% | 27% | 14% | 11% | 10% | -0.13 / 0.81 | 2R, -0.02 |
+
+- Pattern on every strategy and pair: about 6 in 10 trades reach 0.5R, 4 in 10 reach 1R, 3 in 10 reach 1.5R,
+  1 in 4 reach 2R, 1 in 5 reach 3R, about 1 in 10 reach 4-5R.
+- V6.1 has dollar-sized stops ($5-$15) built for gold, so it does not trade forex (0 trades; ignore those rows).
+- Gold V6.1 left open: +0.24R, PF 1.31 over 298 trades, but drawdown 10.3% (bar: < 6%). Closest to passing so far;
+  chosen after seeing results, so only the untouched holdout can confirm it.
+- Analysis script: `python mt5/tools/rr-reach.py "mt5/results/corelog_core_*OPEN_train.csv"`.

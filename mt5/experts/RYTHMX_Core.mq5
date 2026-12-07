@@ -41,6 +41,8 @@ input double       InpCommissionPerLot = 7.0;   // round-turn commission per lot
 input int          InpSlippagePoints   = 10;
 input int          InpMaxSpreadPoints  = 0;     // 0 = off
 input int          InpCooldownMin      = 10;    // Brad Goh Ep22: no new trade for N minutes after a loss
+input bool         InpLeaveOpen        = false; // TEST ONLY (owner 7 Dec 2026): no take-profit, skip the net-R gate; exit at stop or InpOpenFlatNy
+input int          InpOpenFlatNy       = 1655;  // HHMM New York: leave-open trades closed here
 input bool         InpKillzonesOnly    = false; // all strategies: entries only in London 02-05 NY and New York 07-10 NY (Ep12)
 
 input group "Shared test parameters (TEST PARAM - freeze on training data)"
@@ -131,6 +133,7 @@ int      g_sid = -1, g_dir = 0;
 ulong    g_ticket = 0;
 bool     g_pending = false, g_open = false;
 datetime g_pendExpiry = 0, g_flatUtc = 0, g_openStart = 0;
+double g_best = 0, g_planR = 0;                       // best price since fill (how far it went), planned target R
 double   g_invalid = 0, g_riskMoney = 0, g_entry = 0, g_sl = 0, g_tp = 0, g_lots = 0;
 
 // per-strategy stats
@@ -279,7 +282,11 @@ bool Place(int sid, int d, bool market, double entry, double sl, double tpR, dou
    double R = (tpR > 0 ? tpR : InpTargetR);
    double tp = entry + d * (R * (risk + cost) + cost);
    double netR = (MathAbs(tp - entry) - cost) / (risk + cost);
-   if(netR < InpMinRR - 1e-6) { st_blocked[sid]++; Log(sid, "BLOCK", d, "net R below minimum"); return false; }
+   g_planR = netR;
+   if(!InpLeaveOpen && netR < InpMinRR - 1e-6) { st_blocked[sid]++; Log(sid, "BLOCK", d, "net R below minimum"); return false; }
+   if(InpLeaveOpen)
+     { int fm = (InpOpenFlatNy / 100) * 60 + InpOpenFlatNy % 100, mins = fm - MinOfDay(NyTime(UtcNow())); if(mins <= 0) mins += 1440;
+       datetime fl = UtcNow() + mins * 60; if(flat == 0 || fl < flat) flat = fl; tp = 0; }
    double eq = AccountInfoDouble(ACCOUNT_EQUITY), riskMon = eq * RiskPct() / 100.0;
    double lossLot = risk * vpp + InpCommissionPerLot;
    double step = SymbolInfoDouble(_Symbol, SYMBOL_VOLUME_STEP), minL = SymbolInfoDouble(_Symbol, SYMBOL_VOLUME_MIN), maxL = SymbolInfoDouble(_Symbol, SYMBOL_VOLUME_MAX);
@@ -317,6 +324,9 @@ void ManageLive()
       else if(g_invalid != 0 && Beyond(g_invalid, px, g_dir)) why = "setup invalidated before fill";
       if(why != "") { trade.OrderDelete(g_ticket); g_pending = false; Log(g_sid, "CANCEL", g_dir, why); g_sid = -1; }
      }
+   if(g_open && g_sl != 0)
+     { double px = (g_dir > 0 ? SymbolInfoDouble(_Symbol, SYMBOL_BID) : SymbolInfoDouble(_Symbol, SYMBOL_ASK));
+       if(g_best == 0 || g_dir * (px - g_best) > 0) g_best = px; }
    if(g_open && g_flatUtc > 0 && u >= g_flatUtc)
       for(int i = PositionsTotal() - 1; i >= 0; i--) { ulong t = PositionGetTicket(i);
          if(t > 0 && PositionGetString(POSITION_SYMBOL) == _Symbol && PositionGetInteger(POSITION_MAGIC) == InpMagic) trade.PositionClose(t); }
@@ -808,7 +818,9 @@ void OnTradeTransaction(const MqlTradeTransaction &tr, const MqlTradeRequest &rq
    if(HistoryDealGetInteger(tr.deal, DEAL_MAGIC) != InpMagic) return;
    long et = HistoryDealGetInteger(tr.deal, DEAL_ENTRY);
    if(et == DEAL_ENTRY_IN)
-     { g_tradesToday++; g_pending = false; g_open = true; g_openStart = UtcNow(); Log(g_sid, "FILLED", g_dir, "order filled"); return; }
+     { g_tradesToday++; g_pending = false; g_open = true; g_openStart = UtcNow(); g_best = 0;
+       double fp = HistoryDealGetDouble(tr.deal, DEAL_PRICE); if(fp > 0) g_entry = fp;
+       Log(g_sid, "FILLED", g_dir, "order filled"); return; }
    if(et != DEAL_ENTRY_OUT && et != DEAL_ENTRY_OUT_BY) return;
    // total the whole position from history (entry commission included)
    long pid = HistoryDealGetInteger(tr.deal, DEAL_POSITION_ID);
@@ -821,7 +833,9 @@ void OnTradeTransaction(const MqlTradeTransaction &tr, const MqlTradeRequest &rq
    g_closed++; g_sumR += r; st_trades[s]++; st_sumR[s] += r;
    if(p > 0) { g_wins++; st_wins[s]++; g_consecLoss = 0; }
    else { g_consecLoss++; g_lastLossUtc = UtcNow(); if(g_consecLoss >= 2) { g_lockDay = g_dayKey; Log(s, "LOCK", g_dir, "two losses in a row: done for the day"); } }
-   Log(s, "CLOSED", g_dir, (p > 0 ? "win" : "loss"), p, r);
+   double rd = g_dir * (g_entry - g_sl), mfe = (rd > 0 && g_best != 0 ? g_dir * (g_best - g_entry) / rd : 0);
+   Log(s, "CLOSED", g_dir, StringFormat("%s mfe=%.2f plan=%.2f", (p > 0 ? "win" : "loss"), mfe, g_planR), p, r);
+   g_best = 0;
    g_open = false; g_sid = -1; g_flatUtc = 0;
   }
 

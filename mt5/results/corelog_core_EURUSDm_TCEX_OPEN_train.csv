@@ -1,0 +1,471 @@
+time_utc,strategy,event,dir,entry,sl,tp,lots,result_money,result_R,reason
+2025.01.03 09:00,TCEX,ZONE,buy,0.00000,0.00000,0.00000,0.00,0.00,0.00,H1 flipped level meets the trendline
+2025.01.03 13:15,TCEX,CANCEL,buy,0.00000,0.00000,0.00000,0.00,0.00,0.00,no confirmation in time
+2025.01.06 04:00,TCEX,ZONE,buy,0.00000,0.00000,0.00000,0.00,0.00,0.00,H1 flipped level meets the trendline
+2025.01.06 05:22,TCEX,GO_MARKET,buy,1.03143,1.03049,0.00000,0.49,0.00,0.00,confluence zone + M1 engulfing
+2025.01.06 05:22,TCEX,FILLED,buy,1.03143,1.03049,0.00000,0.49,0.00,0.00,order filled
+2025.01.06 08:00,TCEX,ZONE,buy,1.03143,1.03049,0.00000,0.49,0.00,0.00,H1 flipped level meets the trendline
+2025.01.06 12:15,TCEX,CANCEL,buy,1.03143,1.03049,0.00000,0.49,0.00,0.00,no confirmation in time
+2025.01.06 21:55,TCEX,CLOSED,buy,1.03143,1.03049,0.00000,0.49,368.97,7.47,win mfe=12.99 plan=2.00
+2025.01.08 13:00,TCEX,ZONE,sell,1.03143,1.03049,0.00000,0.49,0.00,0.00,H1 flipped level meets the trendline
+2025.01.08 17:15,TCEX,CANCEL,sell,1.03143,1.03049,0.00000,0.49,0.00,0.00,no confirmation in time
+2025.01.13 08:00,TCEX,ZONE,sell,1.03143,1.03049,0.00000,0.49,0.00,0.00,H1 flipped level meets the trendline
+2025.01.13 08:15,TCEX,CANCEL,sell,1.03143,1.03049,0.00000,0.49,0.00,0.00,M15 closed through the confluence zone
+2025.01.14 00:00,TCEX,ZONE,buy,1.03143,1.03049,0.00000,0.49,0.00,0.00,H1 flipped level meets the trendline
+2025.01.14 04:15,TCEX,CANCEL,buy,1.03143,1.03049,0.00000,0.49,0.00,0.00,no confirmation in time
+2025.01.24 06:00,TCEX,ZONE,buy,1.03143,1.03049,0.00000,0.49,0.00,0.00,H1 flipped level meets the trendline
+2025.01.24 10:15,TCEX,CANCEL,buy,1.03143,1.03049,0.00000,0.49,0.00,0.00,no confirmation in time
+2025.01.31 02:00,TCEX,ZONE,sell,1.03143,1.03049,0.00000,0.49,0.00,0.00,H1 flipped level meets the trendline
+2025.01.31 02:03,TCEX,GO_MARKET,sell,1.03886,1.03983,0.00000,0.49,0.00,0.00,confluence zone + M1 engulfing
+2025.01.31 02:03,TCEX,FILLED,sell,1.03886,1.03983,0.00000,0.49,0.00,0.00,order filled
+2025.01.31 07:05,TCEX,CLOSED,sell,1.03886,1.03983,0.00000,0.49,-47.53,-0.94,loss mfe=0.56 plan=2.00
+2025.02.04 16:00,TCEX,ZONE,buy,1.03886,1.03983,0.00000,0.49,0.00,0.00,H1 flipped level meets the trendline
+2025.02.04 20:15,TCEX,CANCEL,buy,1.03886,1.03983,0.00000,0.49,0.00,0.00,no confirmation in time
+2025.02.07 09:00,TCEX,ZONE,buy,1.03886,1.03983,0.00000,0.49,0.00,0.00,H1 flipped level meets the trendline
+2025.02.07 09:29,TCEX,GO_MARKET,buy,1.03929,1.03867,0.00000,0.74,0.00,0.00,confluence zone + M1 engulfing
+2025.02.07 09:29,TCEX,FILLED,buy,1.03929,1.03867,0.00000,0.74,0.00,0.00,order filled
+2025.02.07 10:05,TCEX,CLOSED,buy,1.03929,1.03867,0.00000,0.74,-45.88,-0.90,loss mfe=0.82 plan=2.00
+2025.02.11 12:00,TCEX,ZONE,buy,1.03929,1.03867,0.00000,0.74,0.00,0.00,H1 flipped level meets the trendline
+2025.02.11 16:15,TCEX,CANCEL,buy,1.03929,1.03867,0.00000,0.74,0.00,0.00,no confirmation in time
+2025.02.13 05:00,TCEX,ZONE,buy,1.03929,1.03867,0.00000,0.74,0.00,0.00,H1 flipped level meets the trendline
+2025.02.13 05:09,TCEX,GO_MARKET,buy,1.04353,1.04215,0.00000,0.35,0.00,0.00,confluence zone + M1 engulfing
+2025.02.13 05:09,TCEX,FILLED,buy,1.04353,1.04215,0.00000,0.35,0.00,0.00,order filled
+2025.02.13 08:05,TCEX,CLOSED,buy,1.04353,1.04215,0.00000,0.35,-48.30,-0.95,loss mfe=0.31 plan=2.00
+2025.02.14 09:00,TCEX,ZONE,buy,1.04353,1.04215,0.00000,0.35,0.00,0.00,H1 flipped level meets the trendline
+2025.02.14 10:48,TCEX,GO_MARKET,buy,1.04704,1.04625,0.00000,0.59,0.00,0.00,confluence zone + M1 engulfing
+2025.02.14 10:48,TCEX,FILLED,buy,1.04704,1.04625,0.00000,0.59,0.00,0.00,order filled
+2025.02.14 11:06,TCEX,CLOSED,buy,1.04704,1.04625,0.00000,0.59,-46.61,-0.92,loss mfe=-0.04 plan=2.00
+2025.02.18 14:00,TCEX,ZONE,sell,1.04704,1.04625,0.00000,0.59,0.00,0.00,H1 flipped level meets the trendline
+2025.02.18 14:58,TCEX,GO_MARKET,sell,1.04508,1.04558,0.00000,0.88,0.00,0.00,confluence zone + M1 engulfing
+2025.02.18 14:58,TCEX,FILLED,sell,1.04508,1.04558,0.00000,0.88,0.00,0.00,order filled
+2025.02.18 15:01,TCEX,CLOSED,sell,1.04508,1.04558,0.00000,0.88,-44.00,-0.87,loss mfe=0.06 plan=2.00
+2025.02.20 05:00,TCEX,ZONE,buy,1.04508,1.04558,0.00000,0.88,0.00,0.00,H1 flipped level meets the trendline
+2025.02.20 05:04,TCEX,GO_MARKET,buy,1.04315,1.04275,0.00000,1.08,0.00,0.00,confluence zone + M1 CHOCH
+2025.02.20 05:04,TCEX,FILLED,buy,1.04315,1.04275,0.00000,1.08,0.00,0.00,order filled
+2025.02.20 05:47,TCEX,CLOSED,buy,1.04315,1.04275,0.00000,1.08,-43.20,-0.85,loss mfe=0.57 plan=2.00
+2025.02.20 16:00,TCEX,ZONE,buy,1.04315,1.04275,0.00000,1.08,0.00,0.00,H1 flipped level meets the trendline
+2025.02.20 20:15,TCEX,CANCEL,buy,1.04315,1.04275,0.00000,1.08,0.00,0.00,no confirmation in time
+2025.02.21 18:00,TCEX,ZONE,sell,1.04315,1.04275,0.00000,1.08,0.00,0.00,H1 flipped level meets the trendline
+2025.02.23 22:00,TCEX,CANCEL,sell,1.04315,1.04275,0.00000,1.08,0.00,0.00,no confirmation in time
+2025.02.26 03:00,TCEX,ZONE,buy,1.04315,1.04275,0.00000,1.08,0.00,0.00,H1 flipped level meets the trendline
+2025.02.26 03:15,TCEX,CANCEL,buy,1.04315,1.04275,0.00000,1.08,0.00,0.00,M15 closed through the confluence zone
+2025.02.27 03:00,TCEX,ZONE,sell,1.04315,1.04275,0.00000,1.08,0.00,0.00,H1 flipped level meets the trendline
+2025.02.27 03:11,TCEX,GO_MARKET,sell,1.04721,1.04801,0.00000,0.57,0.00,0.00,confluence zone + M1 engulfing
+2025.02.27 03:11,TCEX,FILLED,sell,1.04721,1.04801,0.00000,0.57,0.00,0.00,order filled
+2025.02.27 07:50,TCEX,CLOSED,sell,1.04721,1.04801,0.00000,0.57,-45.60,-0.92,loss mfe=1.59 plan=2.00
+2025.03.03 20:00,TCEX,ZONE,buy,1.04721,1.04801,0.00000,0.57,0.00,0.00,H1 flipped level meets the trendline
+2025.03.04 00:15,TCEX,CANCEL,buy,1.04721,1.04801,0.00000,0.57,0.00,0.00,no confirmation in time
+2025.03.05 08:00,TCEX,ZONE,buy,1.04721,1.04801,0.00000,0.57,0.00,0.00,H1 flipped level meets the trendline
+2025.03.05 12:15,TCEX,CANCEL,buy,1.04721,1.04801,0.00000,0.57,0.00,0.00,no confirmation in time
+2025.03.05 16:00,TCEX,ZONE,buy,1.04721,1.04801,0.00000,0.57,0.00,0.00,H1 flipped level meets the trendline
+2025.03.05 20:15,TCEX,CANCEL,buy,1.04721,1.04801,0.00000,0.57,0.00,0.00,no confirmation in time
+2025.03.06 02:00,TCEX,ZONE,buy,1.04721,1.04801,0.00000,0.57,0.00,0.00,H1 flipped level meets the trendline
+2025.03.06 02:24,TCEX,GO_MARKET,buy,1.08032,1.07872,0.00000,0.30,0.00,0.00,confluence zone + M1 engulfing
+2025.03.06 02:24,TCEX,FILLED,buy,1.08032,1.07872,0.00000,0.30,0.00,0.00,order filled
+2025.03.06 04:01,TCEX,CLOSED,buy,1.08032,1.07872,0.00000,0.30,-48.00,-0.96,loss mfe=0.34 plan=2.00
+2025.03.11 15:00,TCEX,ZONE,buy,1.08032,1.07872,0.00000,0.30,0.00,0.00,H1 flipped level meets the trendline
+2025.03.11 15:09,TCEX,GO_MARKET,buy,1.09220,1.09118,0.00000,0.45,0.00,0.00,confluence zone + M1 engulfing
+2025.03.11 15:09,TCEX,FILLED,buy,1.09220,1.09118,0.00000,0.45,0.00,0.00,order filled
+2025.03.11 17:00,TCEX,ZONE,buy,1.09220,1.09118,0.00000,0.45,0.00,0.00,H1 flipped level meets the trendline
+2025.03.11 17:00,TCEX,BLOCK,buy,1.09220,1.09118,0.00000,0.45,0.00,0.00,rulebook: one position at a time
+2025.03.11 19:29,TCEX,CLOSED,buy,1.09220,1.09118,0.00000,0.45,-45.90,-0.93,loss mfe=2.43 plan=2.00
+2025.03.13 06:00,TCEX,ZONE,sell,1.09220,1.09118,0.00000,0.45,0.00,0.00,H1 flipped level meets the trendline
+2025.03.13 06:19,TCEX,GO_MARKET,sell,1.08826,1.08866,0.00000,1.06,0.00,0.00,confluence zone + M1 engulfing
+2025.03.13 06:19,TCEX,FILLED,sell,1.08826,1.08866,0.00000,1.06,0.00,0.00,order filled
+2025.03.13 20:55,TCEX,CLOSED,sell,1.08826,1.08866,0.00000,1.06,299.98,6.06,win mfe=14.95 plan=2.00
+2025.03.14 03:00,TCEX,ZONE,sell,1.08826,1.08866,0.00000,1.06,0.00,0.00,H1 flipped level meets the trendline
+2025.03.14 03:09,TCEX,GO_MARKET,sell,1.08435,1.08502,0.00000,0.69,0.00,0.00,confluence zone + M1 CHOCH
+2025.03.14 03:09,TCEX,FILLED,sell,1.08435,1.08502,0.00000,0.69,0.00,0.00,order filled
+2025.03.14 04:55,TCEX,CLOSED,sell,1.08435,1.08502,0.00000,0.69,-46.23,-0.91,loss mfe=0.79 plan=2.00
+2025.03.28 11:00,TCEX,ZONE,sell,1.08435,1.08502,0.00000,0.69,0.00,0.00,H1 flipped level meets the trendline
+2025.03.28 11:59,TCEX,GO_MARKET,sell,1.07871,1.07919,0.00000,0.93,0.00,0.00,confluence zone + M1 engulfing
+2025.03.28 11:59,TCEX,FILLED,sell,1.07871,1.07919,0.00000,0.93,0.00,0.00,order filled
+2025.03.28 12:08,TCEX,CLOSED,sell,1.07871,1.07919,0.00000,0.93,-44.64,-0.88,loss mfe=0.40 plan=2.00
+2025.03.31 05:00,TCEX,ZONE,buy,1.07871,1.07919,0.00000,0.93,0.00,0.00,H1 flipped level meets the trendline
+2025.03.31 05:13,TCEX,GO_MARKET,buy,1.08368,1.08304,0.00000,0.71,0.00,0.00,confluence zone + M1 CHOCH
+2025.03.31 05:13,TCEX,FILLED,buy,1.08368,1.08304,0.00000,0.71,0.00,0.00,order filled
+2025.03.31 06:01,TCEX,CLOSED,buy,1.08368,1.08304,0.00000,0.71,-45.44,-0.90,loss mfe=0.89 plan=2.00
+2025.04.07 10:00,TCEX,ZONE,buy,1.08368,1.08304,0.00000,0.71,0.00,0.00,H1 flipped level meets the trendline
+2025.04.07 10:15,TCEX,CANCEL,buy,1.08368,1.08304,0.00000,0.71,0.00,0.00,M15 closed through the confluence zone
+2025.04.11 00:00,TCEX,ZONE,buy,1.08368,1.08304,0.00000,0.71,0.00,0.00,H1 flipped level meets the trendline
+2025.04.11 04:15,TCEX,CANCEL,buy,1.08368,1.08304,0.00000,0.71,0.00,0.00,no confirmation in time
+2025.04.11 09:00,TCEX,ZONE,buy,1.08368,1.08304,0.00000,0.71,0.00,0.00,H1 flipped level meets the trendline
+2025.04.11 09:39,TCEX,GO_MARKET,buy,1.14051,1.13628,0.00000,0.11,0.00,0.00,confluence zone + M1 engulfing
+2025.04.11 09:39,TCEX,FILLED,buy,1.14051,1.13628,0.00000,0.11,0.00,0.00,order filled
+2025.04.11 10:00,TCEX,CLOSED,buy,1.14051,1.13628,0.00000,0.11,-46.53,-0.98,loss mfe=0.26 plan=2.00
+2025.04.21 05:00,TCEX,ZONE,buy,1.14051,1.13628,0.00000,0.11,0.00,0.00,H1 flipped level meets the trendline
+2025.04.21 09:15,TCEX,CANCEL,buy,1.14051,1.13628,0.00000,0.11,0.00,0.00,no confirmation in time
+2025.04.24 13:00,TCEX,ZONE,buy,1.14051,1.13628,0.00000,0.11,0.00,0.00,H1 flipped level meets the trendline
+2025.04.24 15:21,TCEX,GO_MARKET,buy,1.13547,1.13500,0.00000,0.93,0.00,0.00,confluence zone + M1 engulfing
+2025.04.24 15:21,TCEX,FILLED,buy,1.13547,1.13500,0.00000,0.93,0.00,0.00,order filled
+2025.04.24 15:40,TCEX,CLOSED,buy,1.13547,1.13500,0.00000,0.93,-43.71,-0.87,loss mfe=1.81 plan=2.00
+2025.04.29 08:00,TCEX,ZONE,buy,1.13547,1.13500,0.00000,0.93,0.00,0.00,H1 flipped level meets the trendline
+2025.04.29 12:00,TCEX,CANCEL,buy,1.13547,1.13500,0.00000,0.93,0.00,0.00,M15 closed through the confluence zone
+2025.04.30 02:00,TCEX,ZONE,sell,1.13547,1.13500,0.00000,0.93,0.00,0.00,H1 flipped level meets the trendline
+2025.04.30 02:35,TCEX,GO_MARKET,sell,1.13680,1.13834,0.00000,0.31,0.00,0.00,confluence zone + M1 engulfing
+2025.04.30 02:35,TCEX,FILLED,sell,1.13680,1.13834,0.00000,0.31,0.00,0.00,order filled
+2025.04.30 05:55,TCEX,CLOSED,sell,1.13680,1.13834,0.00000,0.31,-47.74,-0.95,loss mfe=0.29 plan=2.00
+2025.05.06 20:00,TCEX,ZONE,buy,1.13680,1.13834,0.00000,0.31,0.00,0.00,H1 flipped level meets the trendline
+2025.05.06 22:15,TCEX,CANCEL,buy,1.13680,1.13834,0.00000,0.31,0.00,0.00,M15 closed through the confluence zone
+2025.05.13 20:00,TCEX,ZONE,buy,1.13680,1.13834,0.00000,0.31,0.00,0.00,H1 flipped level meets the trendline
+2025.05.14 00:15,TCEX,CANCEL,buy,1.13680,1.13834,0.00000,0.31,0.00,0.00,no confirmation in time
+2025.05.16 08:00,TCEX,ZONE,buy,1.13680,1.13834,0.00000,0.31,0.00,0.00,H1 flipped level meets the trendline
+2025.05.16 08:00,TCEX,GO_MARKET,buy,1.12093,1.12042,0.00000,0.85,0.00,0.00,confluence zone + M1 engulfing
+2025.05.16 08:00,TCEX,FILLED,buy,1.12093,1.12042,0.00000,0.85,0.00,0.00,order filled
+2025.05.16 08:00,TCEX,CLOSED,buy,1.12093,1.12042,0.00000,0.85,-43.35,-0.87,loss mfe=-0.16 plan=2.00
+2025.05.19 07:00,TCEX,ZONE,buy,1.12093,1.12042,0.00000,0.85,0.00,0.00,H1 flipped level meets the trendline
+2025.05.19 11:15,TCEX,CANCEL,buy,1.12093,1.12042,0.00000,0.85,0.00,0.00,no confirmation in time
+2025.05.22 15:00,TCEX,ZONE,sell,1.12093,1.12042,0.00000,0.85,0.00,0.00,H1 flipped level meets the trendline
+2025.05.22 19:15,TCEX,CANCEL,sell,1.12093,1.12042,0.00000,0.85,0.00,0.00,no confirmation in time
+2025.05.28 06:00,TCEX,ZONE,sell,1.12093,1.12042,0.00000,0.85,0.00,0.00,H1 flipped level meets the trendline
+2025.05.28 09:00,TCEX,CANCEL,sell,1.12093,1.12042,0.00000,0.85,0.00,0.00,M15 closed through the confluence zone
+2025.05.29 02:00,TCEX,ZONE,sell,1.12093,1.12042,0.00000,0.85,0.00,0.00,H1 flipped level meets the trendline
+2025.05.29 06:15,TCEX,CANCEL,sell,1.12093,1.12042,0.00000,0.85,0.00,0.00,no confirmation in time
+2025.05.29 22:00,TCEX,ZONE,buy,1.12093,1.12042,0.00000,0.85,0.00,0.00,H1 flipped level meets the trendline
+2025.05.30 02:15,TCEX,CANCEL,buy,1.12093,1.12042,0.00000,0.85,0.00,0.00,no confirmation in time
+2025.06.02 01:00,TCEX,ZONE,buy,1.12093,1.12042,0.00000,0.85,0.00,0.00,H1 flipped level meets the trendline
+2025.06.02 01:08,TCEX,GO_MARKET,buy,1.13736,1.13603,0.00000,0.35,0.00,0.00,confluence zone + M1 engulfing
+2025.06.02 01:08,TCEX,FILLED,buy,1.13736,1.13603,0.00000,0.35,0.00,0.00,order filled
+2025.06.02 03:06,TCEX,CLOSED,buy,1.13736,1.13603,0.00000,0.35,-46.55,-0.95,loss mfe=0.60 plan=2.00
+2025.06.03 00:00,TCEX,ZONE,buy,1.13736,1.13603,0.00000,0.35,0.00,0.00,H1 flipped level meets the trendline
+2025.06.03 00:01,TCEX,GO_MARKET,buy,1.14547,1.14438,0.00000,0.42,0.00,0.00,confluence zone + M1 engulfing
+2025.06.03 00:01,TCEX,FILLED,buy,1.14547,1.14438,0.00000,0.42,0.00,0.00,order filled
+2025.06.03 00:12,TCEX,CLOSED,buy,1.14547,1.14438,0.00000,0.42,-45.78,-0.94,loss mfe=-0.06 plan=2.00
+2025.06.03 14:00,TCEX,ZONE,sell,1.14547,1.14438,0.00000,0.42,0.00,0.00,H1 flipped level meets the trendline
+2025.06.03 18:15,TCEX,CANCEL,sell,1.14547,1.14438,0.00000,0.42,0.00,0.00,no confirmation in time
+2025.06.04 16:00,TCEX,ZONE,buy,1.14547,1.14438,0.00000,0.42,0.00,0.00,H1 flipped level meets the trendline
+2025.06.04 20:15,TCEX,CANCEL,buy,1.14547,1.14438,0.00000,0.42,0.00,0.00,no confirmation in time
+2025.06.06 08:00,TCEX,ZONE,sell,1.14547,1.14438,0.00000,0.42,0.00,0.00,H1 flipped level meets the trendline
+2025.06.06 12:15,TCEX,CANCEL,sell,1.14547,1.14438,0.00000,0.42,0.00,0.00,no confirmation in time
+2025.06.09 09:00,TCEX,ZONE,buy,1.14547,1.14438,0.00000,0.42,0.00,0.00,H1 flipped level meets the trendline
+2025.06.09 10:04,TCEX,GO_MARKET,buy,1.14265,1.14203,0.00000,0.71,0.00,0.00,confluence zone + M1 engulfing
+2025.06.09 10:04,TCEX,FILLED,buy,1.14265,1.14203,0.00000,0.71,0.00,0.00,order filled
+2025.06.09 10:38,TCEX,CLOSED,buy,1.14265,1.14203,0.00000,0.71,-44.02,-0.90,loss mfe=0.32 plan=2.00
+2025.06.10 02:00,TCEX,ZONE,sell,1.14265,1.14203,0.00000,0.71,0.00,0.00,H1 flipped level meets the trendline
+2025.06.10 06:15,TCEX,CANCEL,sell,1.14265,1.14203,0.00000,0.71,0.00,0.00,no confirmation in time
+2025.06.11 23:00,TCEX,ZONE,buy,1.14265,1.14203,0.00000,0.71,0.00,0.00,H1 flipped level meets the trendline
+2025.06.12 00:20,TCEX,GO_MARKET,buy,1.15038,1.14926,0.00000,0.41,0.00,0.00,confluence zone + M1 engulfing
+2025.06.12 00:20,TCEX,FILLED,buy,1.15038,1.14926,0.00000,0.41,0.00,0.00,order filled
+2025.06.12 13:00,TCEX,ZONE,buy,1.15038,1.14926,0.00000,0.41,0.00,0.00,H1 flipped level meets the trendline
+2025.06.12 17:15,TCEX,CANCEL,buy,1.15038,1.14926,0.00000,0.41,0.00,0.00,no confirmation in time
+2025.06.12 20:55,TCEX,CLOSED,buy,1.15038,1.14926,0.00000,0.41,335.79,6.86,win mfe=11.37 plan=2.00
+2025.06.13 12:00,TCEX,ZONE,sell,1.15038,1.14926,0.00000,0.41,0.00,0.00,H1 flipped level meets the trendline
+2025.06.13 12:24,TCEX,GO_MARKET,sell,1.15136,1.15212,0.00000,0.60,0.00,0.00,confluence zone + M1 engulfing
+2025.06.13 12:24,TCEX,FILLED,sell,1.15136,1.15212,0.00000,0.60,0.00,0.00,order filled
+2025.06.13 12:35,TCEX,CLOSED,sell,1.15136,1.15212,0.00000,0.60,-45.60,-0.91,loss mfe=0.09 plan=2.00
+2025.06.16 15:00,TCEX,ZONE,buy,1.15136,1.15212,0.00000,0.60,0.00,0.00,H1 flipped level meets the trendline
+2025.06.16 15:05,TCEX,GO_MARKET,buy,1.15931,1.15801,0.00000,0.36,0.00,0.00,confluence zone + M1 engulfing
+2025.06.16 15:05,TCEX,FILLED,buy,1.15931,1.15801,0.00000,0.36,0.00,0.00,order filled
+2025.06.16 15:34,TCEX,CLOSED,buy,1.15931,1.15801,0.00000,0.36,-46.80,-0.95,loss mfe=0.11 plan=2.00
+2025.06.17 15:00,TCEX,ZONE,sell,1.15931,1.15801,0.00000,0.36,0.00,0.00,H1 flipped level meets the trendline
+2025.06.17 19:15,TCEX,CANCEL,sell,1.15931,1.15801,0.00000,0.36,0.00,0.00,no confirmation in time
+2025.06.19 02:00,TCEX,ZONE,sell,1.15931,1.15801,0.00000,0.36,0.00,0.00,H1 flipped level meets the trendline
+2025.06.19 02:08,TCEX,GO_MARKET,sell,1.14560,1.14687,0.00000,0.37,0.00,0.00,confluence zone + M1 engulfing
+2025.06.19 02:08,TCEX,FILLED,sell,1.14560,1.14687,0.00000,0.37,0.00,0.00,order filled
+2025.06.19 04:14,TCEX,CLOSED,sell,1.14560,1.14687,0.00000,0.37,-46.99,-0.95,loss mfe=0.39 plan=2.00
+2025.06.27 14:00,TCEX,ZONE,buy,1.14560,1.14687,0.00000,0.37,0.00,0.00,H1 flipped level meets the trendline
+2025.06.27 14:04,TCEX,GO_MARKET,buy,1.17328,1.17192,0.00000,0.35,0.00,0.00,confluence zone + M1 CHOCH
+2025.06.27 14:04,TCEX,FILLED,buy,1.17328,1.17192,0.00000,0.35,0.00,0.00,order filled
+2025.06.27 14:22,TCEX,CLOSED,buy,1.17328,1.17192,0.00000,0.35,-47.60,-0.95,loss mfe=0.37 plan=2.00
+2025.07.03 01:00,TCEX,ZONE,buy,1.17328,1.17192,0.00000,0.35,0.00,0.00,H1 flipped level meets the trendline
+2025.07.03 01:00,TCEX,GO_MARKET,buy,1.18071,1.17973,0.00000,0.47,0.00,0.00,confluence zone + M1 engulfing
+2025.07.03 01:00,TCEX,FILLED,buy,1.18071,1.17973,0.00000,0.47,0.00,0.00,order filled
+2025.07.03 02:10,TCEX,CLOSED,buy,1.18071,1.17973,0.00000,0.47,-46.06,-0.93,loss mfe=0.28 plan=2.00
+2025.07.07 20:00,TCEX,ZONE,sell,1.18071,1.17973,0.00000,0.47,0.00,0.00,H1 flipped level meets the trendline
+2025.07.07 20:00,TCEX,GO_MARKET,sell,1.17190,1.17246,0.00000,0.78,0.00,0.00,confluence zone + M1 CHOCH
+2025.07.07 20:00,TCEX,FILLED,sell,1.17190,1.17246,0.00000,0.78,0.00,0.00,order filled
+2025.07.07 20:55,TCEX,CLOSED,sell,1.17190,1.17246,0.00000,0.78,78.78,1.61,win mfe=2.12 plan=2.00
+2025.07.08 10:00,TCEX,ZONE,buy,1.17190,1.17246,0.00000,0.78,0.00,0.00,H1 flipped level meets the trendline
+2025.07.08 10:15,TCEX,CANCEL,buy,1.17190,1.17246,0.00000,0.78,0.00,0.00,M15 closed through the confluence zone
+2025.07.16 16:00,TCEX,ZONE,sell,1.17190,1.17246,0.00000,0.78,0.00,0.00,H1 flipped level meets the trendline
+2025.07.16 16:15,TCEX,CANCEL,sell,1.17190,1.17246,0.00000,0.78,0.00,0.00,M15 closed through the confluence zone
+2025.07.17 23:00,TCEX,ZONE,buy,1.17190,1.17246,0.00000,0.78,0.00,0.00,H1 flipped level meets the trendline
+2025.07.18 03:15,TCEX,CANCEL,buy,1.17190,1.17246,0.00000,0.78,0.00,0.00,no confirmation in time
+2025.07.18 09:00,TCEX,ZONE,buy,1.17190,1.17246,0.00000,0.78,0.00,0.00,H1 flipped level meets the trendline
+2025.07.18 09:02,TCEX,GO_MARKET,buy,1.16372,1.16298,0.00000,0.61,0.00,0.00,confluence zone + M1 engulfing
+2025.07.18 09:02,TCEX,FILLED,buy,1.16372,1.16298,0.00000,0.61,0.00,0.00,order filled
+2025.07.18 16:24,TCEX,CLOSED,buy,1.16372,1.16298,0.00000,0.61,-45.14,-0.92,loss mfe=4.65 plan=2.00
+2025.07.29 13:00,TCEX,ZONE,sell,1.16372,1.16298,0.00000,0.61,0.00,0.00,H1 flipped level meets the trendline
+2025.07.29 13:00,TCEX,GO_MARKET,sell,1.15244,1.15338,0.00000,0.49,0.00,0.00,confluence zone + M1 engulfing
+2025.07.29 13:00,TCEX,FILLED,sell,1.15244,1.15338,0.00000,0.49,0.00,0.00,order filled
+2025.07.29 13:41,TCEX,CLOSED,sell,1.15244,1.15338,0.00000,0.49,-46.06,-0.93,loss mfe=0.54 plan=2.00
+2025.08.05 11:00,TCEX,ZONE,sell,1.15244,1.15338,0.00000,0.49,0.00,0.00,H1 flipped level meets the trendline
+2025.08.05 14:45,TCEX,CANCEL,sell,1.15244,1.15338,0.00000,0.49,0.00,0.00,M15 closed through the confluence zone
+2025.08.06 18:00,TCEX,ZONE,buy,1.15244,1.15338,0.00000,0.49,0.00,0.00,H1 flipped level meets the trendline
+2025.08.06 22:15,TCEX,CANCEL,buy,1.15244,1.15338,0.00000,0.49,0.00,0.00,no confirmation in time
+2025.08.07 05:00,TCEX,ZONE,buy,1.15244,1.15338,0.00000,0.49,0.00,0.00,H1 flipped level meets the trendline
+2025.08.07 05:18,TCEX,GO_MARKET,buy,1.16706,1.16602,0.00000,0.44,0.00,0.00,confluence zone + M1 engulfing
+2025.08.07 05:18,TCEX,FILLED,buy,1.16706,1.16602,0.00000,0.44,0.00,0.00,order filled
+2025.08.07 11:08,TCEX,CLOSED,buy,1.16706,1.16602,0.00000,0.44,-45.76,-0.93,loss mfe=2.69 plan=2.00
+2025.08.11 17:00,TCEX,ZONE,buy,1.16706,1.16602,0.00000,0.44,0.00,0.00,H1 flipped level meets the trendline
+2025.08.11 17:15,TCEX,CANCEL,buy,1.16706,1.16602,0.00000,0.44,0.00,0.00,M15 closed through the confluence zone
+2025.08.13 08:00,TCEX,ZONE,buy,1.16706,1.16602,0.00000,0.44,0.00,0.00,H1 flipped level meets the trendline
+2025.08.13 12:15,TCEX,CANCEL,buy,1.16706,1.16602,0.00000,0.44,0.00,0.00,no confirmation in time
+2025.08.18 15:00,TCEX,ZONE,sell,1.16706,1.16602,0.00000,0.44,0.00,0.00,H1 flipped level meets the trendline
+2025.08.18 15:27,TCEX,GO_MARKET,sell,1.16661,1.16756,0.00000,0.48,0.00,0.00,confluence zone + M1 engulfing
+2025.08.18 15:27,TCEX,FILLED,sell,1.16661,1.16756,0.00000,0.48,0.00,0.00,order filled
+2025.08.18 20:55,TCEX,CLOSED,sell,1.16661,1.16756,0.00000,0.48,18.24,0.37,win mfe=1.01 plan=2.00
+2025.08.22 04:00,TCEX,ZONE,sell,1.16661,1.16756,0.00000,0.48,0.00,0.00,H1 flipped level meets the trendline
+2025.08.22 07:20,TCEX,GO_MARKET,sell,1.15972,1.16043,0.00000,0.63,0.00,0.00,confluence zone + M1 engulfing
+2025.08.22 07:20,TCEX,FILLED,sell,1.15972,1.16043,0.00000,0.63,0.00,0.00,order filled
+2025.08.22 11:37,TCEX,CLOSED,sell,1.15972,1.16043,0.00000,0.63,-44.73,-0.91,loss mfe=0.76 plan=2.00
+2025.09.01 03:00,TCEX,ZONE,buy,1.15972,1.16043,0.00000,0.63,0.00,0.00,H1 flipped level meets the trendline
+2025.09.01 03:01,TCEX,GO_MARKET,buy,1.17137,1.17034,0.00000,0.44,0.00,0.00,confluence zone + M1 engulfing
+2025.09.01 03:01,TCEX,FILLED,buy,1.17137,1.17034,0.00000,0.44,0.00,0.00,order filled
+2025.09.01 15:15,TCEX,CLOSED,buy,1.17137,1.17034,0.00000,0.44,-45.32,-0.94,loss mfe=2.16 plan=2.00
+2025.09.02 11:00,TCEX,ZONE,sell,1.17137,1.17034,0.00000,0.44,0.00,0.00,H1 flipped level meets the trendline
+2025.09.02 15:15,TCEX,CANCEL,sell,1.17137,1.17034,0.00000,0.44,0.00,0.00,no confirmation in time
+2025.09.03 17:00,TCEX,ZONE,buy,1.17137,1.17034,0.00000,0.44,0.00,0.00,H1 flipped level meets the trendline
+2025.09.03 17:39,TCEX,GO_MARKET,buy,1.16696,1.16583,0.00000,0.40,0.00,0.00,confluence zone + M1 engulfing
+2025.09.03 17:39,TCEX,FILLED,buy,1.16696,1.16583,0.00000,0.40,0.00,0.00,order filled
+2025.09.03 17:58,TCEX,CLOSED,buy,1.16696,1.16583,0.00000,0.40,-45.20,-0.94,loss mfe=-0.07 plan=2.00
+2025.09.04 09:00,TCEX,ZONE,sell,1.16696,1.16583,0.00000,0.40,0.00,0.00,H1 flipped level meets the trendline
+2025.09.04 09:08,TCEX,GO_MARKET,sell,1.16528,1.16590,0.00000,0.70,0.00,0.00,confluence zone + M1 CHOCH
+2025.09.04 09:08,TCEX,FILLED,sell,1.16528,1.16590,0.00000,0.70,0.00,0.00,order filled
+2025.09.04 10:42,TCEX,CLOSED,sell,1.16528,1.16590,0.00000,0.70,-43.40,-0.90,loss mfe=2.03 plan=2.00
+2025.09.10 01:00,TCEX,ZONE,sell,1.16528,1.16590,0.00000,0.70,0.00,0.00,H1 flipped level meets the trendline
+2025.09.10 05:15,TCEX,CANCEL,sell,1.16528,1.16590,0.00000,0.70,0.00,0.00,no confirmation in time
+2025.09.16 12:00,TCEX,ZONE,buy,1.16528,1.16590,0.00000,0.70,0.00,0.00,H1 flipped level meets the trendline
+2025.09.16 16:15,TCEX,CANCEL,buy,1.16528,1.16590,0.00000,0.70,0.00,0.00,no confirmation in time
+2025.09.17 09:00,TCEX,ZONE,sell,1.16528,1.16590,0.00000,0.70,0.00,0.00,H1 flipped level meets the trendline
+2025.09.17 09:05,TCEX,GO_MARKET,sell,1.18470,1.18549,0.00000,0.56,0.00,0.00,confluence zone + M1 engulfing
+2025.09.17 09:05,TCEX,FILLED,sell,1.18470,1.18549,0.00000,0.56,0.00,0.00,order filled
+2025.09.17 14:18,TCEX,CLOSED,sell,1.18470,1.18549,0.00000,0.56,-44.24,-0.92,loss mfe=1.75 plan=2.00
+2025.09.23 01:00,TCEX,ZONE,buy,1.18470,1.18549,0.00000,0.56,0.00,0.00,H1 flipped level meets the trendline
+2025.09.23 01:06,TCEX,GO_MARKET,buy,1.18069,1.17985,0.00000,0.52,0.00,0.00,confluence zone + M1 engulfing
+2025.09.23 01:06,TCEX,FILLED,buy,1.18069,1.17985,0.00000,0.52,0.00,0.00,order filled
+2025.09.23 03:09,TCEX,CLOSED,buy,1.18069,1.17985,0.00000,0.52,-43.68,-0.92,loss mfe=1.51 plan=2.00
+2025.09.24 15:00,TCEX,ZONE,sell,1.18069,1.17985,0.00000,0.52,0.00,0.00,H1 flipped level meets the trendline
+2025.09.24 19:15,TCEX,CANCEL,sell,1.18069,1.17985,0.00000,0.52,0.00,0.00,no confirmation in time
+2025.09.25 13:00,TCEX,ZONE,sell,1.18069,1.17985,0.00000,0.52,0.00,0.00,H1 flipped level meets the trendline
+2025.09.25 17:15,TCEX,CANCEL,sell,1.18069,1.17985,0.00000,0.52,0.00,0.00,no confirmation in time
+2025.09.29 01:00,TCEX,ZONE,buy,1.18069,1.17985,0.00000,0.52,0.00,0.00,H1 flipped level meets the trendline
+2025.09.29 05:15,TCEX,CANCEL,buy,1.18069,1.17985,0.00000,0.52,0.00,0.00,no confirmation in time
+2025.09.30 03:00,TCEX,ZONE,sell,1.18069,1.17985,0.00000,0.52,0.00,0.00,H1 flipped level meets the trendline
+2025.09.30 03:01,TCEX,GO_MARKET,sell,1.17209,1.17242,0.00000,1.19,0.00,0.00,confluence zone + M1 engulfing
+2025.09.30 03:01,TCEX,FILLED,sell,1.17209,1.17242,0.00000,1.19,0.00,0.00,order filled
+2025.09.30 03:13,TCEX,CLOSED,sell,1.17209,1.17242,0.00000,1.19,-39.27,-0.82,loss mfe=0.03 plan=2.00
+2025.10.01 05:00,TCEX,ZONE,buy,1.17209,1.17242,0.00000,1.19,0.00,0.00,H1 flipped level meets the trendline
+2025.10.01 09:15,TCEX,CANCEL,buy,1.17209,1.17242,0.00000,1.19,0.00,0.00,no confirmation in time
+2025.10.02 11:00,TCEX,ZONE,buy,1.17209,1.17242,0.00000,1.19,0.00,0.00,H1 flipped level meets the trendline
+2025.10.02 13:00,TCEX,CANCEL,buy,1.17209,1.17242,0.00000,1.19,0.00,0.00,M15 closed through the confluence zone
+2025.10.06 01:00,TCEX,ZONE,sell,1.17209,1.17242,0.00000,1.19,0.00,0.00,H1 flipped level meets the trendline
+2025.10.06 05:15,TCEX,CANCEL,sell,1.17209,1.17242,0.00000,1.19,0.00,0.00,no confirmation in time
+2025.10.06 10:00,TCEX,ZONE,sell,1.17209,1.17242,0.00000,1.19,0.00,0.00,H1 flipped level meets the trendline
+2025.10.06 14:15,TCEX,CANCEL,sell,1.17209,1.17242,0.00000,1.19,0.00,0.00,no confirmation in time
+2025.10.07 12:00,TCEX,ZONE,sell,1.17209,1.17242,0.00000,1.19,0.00,0.00,H1 flipped level meets the trendline
+2025.10.07 16:15,TCEX,CANCEL,sell,1.17209,1.17242,0.00000,1.19,0.00,0.00,no confirmation in time
+2025.10.09 15:00,TCEX,ZONE,sell,1.17209,1.17242,0.00000,1.19,0.00,0.00,H1 flipped level meets the trendline
+2025.10.09 19:15,TCEX,CANCEL,sell,1.17209,1.17242,0.00000,1.19,0.00,0.00,no confirmation in time
+2025.10.10 10:00,TCEX,ZONE,buy,1.17209,1.17242,0.00000,1.19,0.00,0.00,H1 flipped level meets the trendline
+2025.10.10 12:00,TCEX,CANCEL,buy,1.17209,1.17242,0.00000,1.19,0.00,0.00,M15 closed through the confluence zone
+2025.10.15 02:00,TCEX,ZONE,buy,1.17209,1.17242,0.00000,1.19,0.00,0.00,H1 flipped level meets the trendline
+2025.10.15 04:28,TCEX,GO_MARKET,buy,1.16192,1.16093,0.00000,0.45,0.00,0.00,confluence zone + M1 engulfing
+2025.10.15 04:28,TCEX,FILLED,buy,1.16192,1.16093,0.00000,0.45,0.00,0.00,order filled
+2025.10.15 20:55,TCEX,CLOSED,buy,1.16192,1.16093,0.00000,0.45,117.45,2.46,win mfe=2.84 plan=2.00
+2025.10.20 18:00,TCEX,ZONE,sell,1.16192,1.16093,0.00000,0.45,0.00,0.00,H1 flipped level meets the trendline
+2025.10.20 18:03,TCEX,GO_MARKET,sell,1.16419,1.16486,0.00000,0.64,0.00,0.00,confluence zone + M1 engulfing
+2025.10.20 18:03,TCEX,FILLED,sell,1.16419,1.16486,0.00000,0.64,0.00,0.00,order filled
+2025.10.20 18:58,TCEX,CLOSED,sell,1.16419,1.16486,0.00000,0.64,-42.88,-0.90,loss mfe=0.46 plan=2.00
+2025.10.21 12:00,TCEX,ZONE,sell,1.16419,1.16486,0.00000,0.64,0.00,0.00,H1 flipped level meets the trendline
+2025.10.21 16:15,TCEX,CANCEL,sell,1.16419,1.16486,0.00000,0.64,0.00,0.00,no confirmation in time
+2025.10.23 02:00,TCEX,ZONE,sell,1.16419,1.16486,0.00000,0.64,0.00,0.00,H1 flipped level meets the trendline
+2025.10.23 06:15,TCEX,CANCEL,sell,1.16419,1.16486,0.00000,0.64,0.00,0.00,no confirmation in time
+2025.11.13 17:00,TCEX,ZONE,buy,1.16419,1.16486,0.00000,0.64,0.00,0.00,H1 flipped level meets the trendline
+2025.11.13 19:04,TCEX,GO_MARKET,buy,1.16381,1.16290,0.00000,0.49,0.00,0.00,confluence zone + M1 engulfing
+2025.11.13 19:04,TCEX,FILLED,buy,1.16381,1.16290,0.00000,0.49,0.00,0.00,order filled
+2025.11.13 21:55,TCEX,CLOSED,buy,1.16381,1.16290,0.00000,0.49,-5.39,-0.11,loss mfe=0.30 plan=2.00
+2025.11.14 13:00,TCEX,ZONE,buy,1.16381,1.16290,0.00000,0.49,0.00,0.00,H1 flipped level meets the trendline
+2025.11.14 13:08,TCEX,GO_MARKET,buy,1.16479,1.16433,0.00000,0.90,0.00,0.00,confluence zone + M1 engulfing
+2025.11.14 13:08,TCEX,FILLED,buy,1.16479,1.16433,0.00000,0.90,0.00,0.00,order filled
+2025.11.14 13:30,TCEX,CLOSED,buy,1.16479,1.16433,0.00000,0.90,-41.40,-0.86,loss mfe=1.04 plan=2.00
+2025.11.17 04:00,TCEX,ZONE,sell,1.16479,1.16433,0.00000,0.90,0.00,0.00,H1 flipped level meets the trendline
+2025.11.17 06:46,TCEX,GO_MARKET,sell,1.16039,1.16100,0.00000,0.70,0.00,0.00,confluence zone + M1 engulfing
+2025.11.17 06:46,TCEX,FILLED,sell,1.16039,1.16100,0.00000,0.70,0.00,0.00,order filled
+2025.11.17 07:02,TCEX,CLOSED,sell,1.16039,1.16100,0.00000,0.70,-42.70,-0.89,loss mfe=-0.11 plan=2.00
+2025.11.20 04:00,TCEX,ZONE,sell,1.16039,1.16100,0.00000,0.70,0.00,0.00,H1 flipped level meets the trendline
+2025.11.20 04:20,TCEX,GO_MARKET,sell,1.15166,1.15222,0.00000,0.75,0.00,0.00,confluence zone + M1 engulfing
+2025.11.20 04:20,TCEX,FILLED,sell,1.15166,1.15222,0.00000,0.75,0.00,0.00,order filled
+2025.11.20 06:08,TCEX,CLOSED,sell,1.15166,1.15222,0.00000,0.75,-42.00,-0.89,loss mfe=0.45 plan=2.00
+2025.11.24 11:00,TCEX,ZONE,buy,1.15166,1.15222,0.00000,0.75,0.00,0.00,H1 flipped level meets the trendline
+2025.11.24 15:15,TCEX,CANCEL,buy,1.15166,1.15222,0.00000,0.75,0.00,0.00,no confirmation in time
+2025.11.28 02:00,TCEX,ZONE,sell,1.15166,1.15222,0.00000,0.75,0.00,0.00,H1 flipped level meets the trendline
+2025.11.28 04:08,TCEX,GO_MARKET,sell,1.15867,1.15945,0.00000,0.55,0.00,0.00,confluence zone + M1 engulfing
+2025.11.28 04:08,TCEX,FILLED,sell,1.15867,1.15945,0.00000,0.55,0.00,0.00,order filled
+2025.11.28 12:00,TCEX,ZONE,sell,1.15867,1.15945,0.00000,0.55,0.00,0.00,H1 flipped level meets the trendline
+2025.11.28 15:00,TCEX,CANCEL,sell,1.15867,1.15945,0.00000,0.55,0.00,0.00,M15 closed through the confluence zone
+2025.11.28 15:49,TCEX,CLOSED,sell,1.15867,1.15945,0.00000,0.55,-42.90,-0.92,loss mfe=3.96 plan=2.00
+2025.12.09 02:00,TCEX,ZONE,buy,1.15867,1.15945,0.00000,0.55,0.00,0.00,H1 flipped level meets the trendline
+2025.12.09 02:38,TCEX,GO_MARKET,buy,1.16458,1.16374,0.00000,0.51,0.00,0.00,confluence zone + M1 engulfing
+2025.12.09 02:38,TCEX,FILLED,buy,1.16458,1.16374,0.00000,0.51,0.00,0.00,order filled
+2025.12.09 08:05,TCEX,CLOSED,buy,1.16458,1.16374,0.00000,0.51,-42.84,-0.92,loss mfe=0.49 plan=2.00
+2025.12.11 14:00,TCEX,ZONE,buy,1.16458,1.16374,0.00000,0.51,0.00,0.00,H1 flipped level meets the trendline
+2025.12.11 18:15,TCEX,CANCEL,buy,1.16458,1.16374,0.00000,0.51,0.00,0.00,no confirmation in time
+2025.12.17 05:00,TCEX,ZONE,sell,1.16458,1.16374,0.00000,0.51,0.00,0.00,H1 flipped level meets the trendline
+2025.12.17 09:15,TCEX,CANCEL,sell,1.16458,1.16374,0.00000,0.51,0.00,0.00,no confirmation in time
+2025.12.18 08:00,TCEX,ZONE,sell,1.16458,1.16374,0.00000,0.51,0.00,0.00,H1 flipped level meets the trendline
+2025.12.18 08:08,TCEX,GO_MARKET,sell,1.17334,1.17381,0.00000,0.86,0.00,0.00,confluence zone + M1 engulfing
+2025.12.18 08:08,TCEX,FILLED,sell,1.17334,1.17381,0.00000,0.86,0.00,0.00,order filled
+2025.12.18 13:17,TCEX,CLOSED,sell,1.17334,1.17381,0.00000,0.86,-40.42,-0.87,loss mfe=4.38 plan=2.00
+2025.12.23 10:00,TCEX,ZONE,buy,1.17334,1.17381,0.00000,0.86,0.00,0.00,H1 flipped level meets the trendline
+2025.12.23 14:00,TCEX,CANCEL,buy,1.17334,1.17381,0.00000,0.86,0.00,0.00,M15 closed through the confluence zone
+2026.01.05 14:00,TCEX,ZONE,sell,1.17334,1.17381,0.00000,0.86,0.00,0.00,H1 flipped level meets the trendline
+2026.01.05 14:15,TCEX,CANCEL,sell,1.17334,1.17381,0.00000,0.86,0.00,0.00,M15 closed through the confluence zone
+2026.01.06 04:00,TCEX,ZONE,buy,1.17334,1.17381,0.00000,0.86,0.00,0.00,H1 flipped level meets the trendline
+2026.01.06 08:03,TCEX,GO_MARKET,buy,1.17300,1.17240,0.00000,0.69,0.00,0.00,confluence zone + M1 engulfing
+2026.01.06 08:03,TCEX,FILLED,buy,1.17300,1.17240,0.00000,0.69,0.00,0.00,order filled
+2026.01.06 09:01,TCEX,CLOSED,buy,1.17300,1.17240,0.00000,0.69,-41.40,-0.89,loss mfe=1.42 plan=2.00
+2026.01.19 17:00,TCEX,ZONE,buy,1.17300,1.17240,0.00000,0.69,0.00,0.00,H1 flipped level meets the trendline
+2026.01.19 17:05,TCEX,GO_MARKET,buy,1.16417,1.16365,0.00000,0.79,0.00,0.00,confluence zone + M1 engulfing
+2026.01.19 17:05,TCEX,FILLED,buy,1.16417,1.16365,0.00000,0.79,0.00,0.00,order filled
+2026.01.19 21:55,TCEX,CLOSED,buy,1.16417,1.16365,0.00000,0.79,26.86,0.58,win mfe=1.27 plan=2.00
+2026.01.20 08:00,TCEX,ZONE,buy,1.16417,1.16365,0.00000,0.79,0.00,0.00,H1 flipped level meets the trendline
+2026.01.20 12:15,TCEX,CANCEL,buy,1.16417,1.16365,0.00000,0.79,0.00,0.00,no confirmation in time
+2026.01.20 21:00,TCEX,ZONE,sell,1.16417,1.16365,0.00000,0.79,0.00,0.00,H1 flipped level meets the trendline
+2026.01.20 21:15,TCEX,CANCEL,sell,1.16417,1.16365,0.00000,0.79,0.00,0.00,M15 closed through the confluence zone
+2026.01.22 13:00,TCEX,ZONE,buy,1.16417,1.16365,0.00000,0.79,0.00,0.00,H1 flipped level meets the trendline
+2026.01.22 17:15,TCEX,CANCEL,buy,1.16417,1.16365,0.00000,0.79,0.00,0.00,no confirmation in time
+2026.01.23 19:00,TCEX,ZONE,buy,1.16417,1.16365,0.00000,0.79,0.00,0.00,H1 flipped level meets the trendline
+2026.01.25 22:00,TCEX,CANCEL,buy,1.16417,1.16365,0.00000,0.79,0.00,0.00,no confirmation in time
+2026.01.26 15:00,TCEX,ZONE,buy,1.16417,1.16365,0.00000,0.79,0.00,0.00,H1 flipped level meets the trendline
+2026.01.26 15:23,TCEX,GO_MARKET,buy,1.18744,1.18604,0.00000,0.31,0.00,0.00,confluence zone + M1 engulfing
+2026.01.26 15:23,TCEX,FILLED,buy,1.18744,1.18604,0.00000,0.31,0.00,0.00,order filled
+2026.01.26 21:55,TCEX,CLOSED,buy,1.18744,1.18604,0.00000,0.31,9.92,0.22,win mfe=2.31 plan=2.00
+2026.02.02 17:00,TCEX,ZONE,sell,1.18744,1.18604,0.00000,0.31,0.00,0.00,H1 flipped level meets the trendline
+2026.02.02 21:15,TCEX,CANCEL,sell,1.18744,1.18604,0.00000,0.31,0.00,0.00,no confirmation in time
+2026.02.05 03:00,TCEX,ZONE,sell,1.18744,1.18604,0.00000,0.31,0.00,0.00,H1 flipped level meets the trendline
+2026.02.05 03:16,TCEX,GO_MARKET,sell,1.17861,1.17952,0.00000,0.47,0.00,0.00,confluence zone + M1 CHOCH
+2026.02.05 03:16,TCEX,FILLED,sell,1.17861,1.17952,0.00000,0.47,0.00,0.00,order filled
+2026.02.05 07:00,TCEX,CLOSED,sell,1.17861,1.17952,0.00000,0.47,-42.77,-0.93,loss mfe=0.16 plan=2.00
+2026.02.09 10:00,TCEX,ZONE,buy,1.17861,1.17952,0.00000,0.47,0.00,0.00,H1 flipped level meets the trendline
+2026.02.09 14:15,TCEX,CANCEL,buy,1.17861,1.17952,0.00000,0.47,0.00,0.00,no confirmation in time
+2026.02.13 07:00,TCEX,ZONE,sell,1.17861,1.17952,0.00000,0.47,0.00,0.00,H1 flipped level meets the trendline
+2026.02.13 08:05,TCEX,GO_MARKET,sell,1.18572,1.18621,0.00000,0.82,0.00,0.00,confluence zone + M1 CHOCH
+2026.02.13 08:05,TCEX,FILLED,sell,1.18572,1.18621,0.00000,0.82,0.00,0.00,order filled
+2026.02.13 08:08,TCEX,CLOSED,sell,1.18572,1.18621,0.00000,0.82,-40.18,-0.87,loss mfe=-0.06 plan=2.00
+2026.02.17 01:00,TCEX,ZONE,sell,1.18572,1.18621,0.00000,0.82,0.00,0.00,H1 flipped level meets the trendline
+2026.02.17 02:02,TCEX,GO_MARKET,sell,1.18422,1.18493,0.00000,0.59,0.00,0.00,confluence zone + M1 engulfing
+2026.02.17 02:02,TCEX,FILLED,sell,1.18422,1.18493,0.00000,0.59,0.00,0.00,order filled
+2026.02.17 09:32,TCEX,CLOSED,sell,1.18422,1.18493,0.00000,0.59,-41.89,-0.92,loss mfe=1.83 plan=2.00
+2026.02.26 02:00,TCEX,ZONE,buy,1.18422,1.18493,0.00000,0.59,0.00,0.00,H1 flipped level meets the trendline
+2026.02.26 02:50,TCEX,GO_MARKET,buy,1.18171,1.18095,0.00000,0.55,0.00,0.00,confluence zone + M1 engulfing
+2026.02.26 02:50,TCEX,FILLED,buy,1.18171,1.18095,0.00000,0.55,0.00,0.00,order filled
+2026.02.26 07:07,TCEX,CLOSED,buy,1.18171,1.18095,0.00000,0.55,-41.80,-0.91,loss mfe=0.68 plan=2.00
+2026.03.02 16:00,TCEX,ZONE,sell,1.18171,1.18095,0.00000,0.55,0.00,0.00,H1 flipped level meets the trendline
+2026.03.02 16:58,TCEX,GO_MARKET,sell,1.16911,1.17061,0.00000,0.29,0.00,0.00,confluence zone + M1 engulfing
+2026.03.02 16:58,TCEX,FILLED,sell,1.16911,1.17061,0.00000,0.29,0.00,0.00,order filled
+2026.03.02 17:58,TCEX,CLOSED,sell,1.16911,1.17061,0.00000,0.29,-43.50,-0.95,loss mfe=0.26 plan=2.00
+2026.03.03 17:00,TCEX,ZONE,sell,1.16911,1.17061,0.00000,0.29,0.00,0.00,H1 flipped level meets the trendline
+2026.03.03 21:15,TCEX,CANCEL,sell,1.16911,1.17061,0.00000,0.29,0.00,0.00,no confirmation in time
+2026.03.04 14:00,TCEX,ZONE,buy,1.16911,1.17061,0.00000,0.29,0.00,0.00,H1 flipped level meets the trendline
+2026.03.04 14:01,TCEX,GO_MARKET,buy,1.16326,1.16172,0.00000,0.28,0.00,0.00,confluence zone + M1 engulfing
+2026.03.04 14:01,TCEX,FILLED,buy,1.16326,1.16172,0.00000,0.28,0.00,0.00,order filled
+2026.03.04 15:05,TCEX,CLOSED,buy,1.16326,1.16172,0.00000,0.28,-43.12,-0.96,loss mfe=0.53 plan=2.00
+2026.03.09 17:00,TCEX,ZONE,buy,1.16326,1.16172,0.00000,0.28,0.00,0.00,H1 flipped level meets the trendline
+2026.03.09 17:52,TCEX,GO_MARKET,buy,1.15804,1.15629,0.00000,0.25,0.00,0.00,confluence zone + M1 CHOCH
+2026.03.09 17:52,TCEX,FILLED,buy,1.15804,1.15629,0.00000,0.25,0.00,0.00,order filled
+2026.03.09 20:55,TCEX,CLOSED,buy,1.15804,1.15629,0.00000,0.25,131.50,2.89,win mfe=3.24 plan=2.00
+2026.03.11 17:00,TCEX,ZONE,sell,1.15804,1.15629,0.00000,0.25,0.00,0.00,H1 flipped level meets the trendline
+2026.03.11 21:15,TCEX,CANCEL,sell,1.15804,1.15629,0.00000,0.25,0.00,0.00,no confirmation in time
+2026.03.11 23:00,TCEX,ZONE,sell,1.15804,1.15629,0.00000,0.25,0.00,0.00,H1 flipped level meets the trendline
+2026.03.12 03:15,TCEX,CANCEL,sell,1.15804,1.15629,0.00000,0.25,0.00,0.00,no confirmation in time
+2026.03.13 07:00,TCEX,ZONE,sell,1.15804,1.15629,0.00000,0.25,0.00,0.00,H1 flipped level meets the trendline
+2026.03.13 11:15,TCEX,CANCEL,sell,1.15804,1.15629,0.00000,0.25,0.00,0.00,no confirmation in time
+2026.03.17 06:00,TCEX,ZONE,sell,1.15804,1.15629,0.00000,0.25,0.00,0.00,H1 flipped level meets the trendline
+2026.03.17 06:16,TCEX,GO_MARKET,sell,1.14861,1.14911,0.00000,0.81,0.00,0.00,confluence zone + M1 engulfing
+2026.03.17 06:16,TCEX,FILLED,sell,1.14861,1.14911,0.00000,0.81,0.00,0.00,order filled
+2026.03.17 06:26,TCEX,CLOSED,sell,1.14861,1.14911,0.00000,0.81,-40.50,-0.88,loss mfe=0.62 plan=2.00
+2026.03.26 09:00,TCEX,ZONE,sell,1.14861,1.14911,0.00000,0.81,0.00,0.00,H1 flipped level meets the trendline
+2026.03.26 09:04,TCEX,GO_MARKET,sell,1.15560,1.15578,0.00000,1.83,0.00,0.00,confluence zone + M1 CHOCH
+2026.03.26 09:04,TCEX,FILLED,sell,1.15560,1.15578,0.00000,1.83,0.00,0.00,order filled
+2026.03.26 09:04,TCEX,CLOSED,sell,1.15560,1.15578,0.00000,1.83,-32.94,-0.72,loss mfe=-0.44 plan=2.00
+2026.03.26 20:00,TCEX,ZONE,sell,1.15560,1.15578,0.00000,1.83,0.00,0.00,H1 flipped level meets the trendline
+2026.03.26 20:15,TCEX,CANCEL,sell,1.15560,1.15578,0.00000,1.83,0.00,0.00,M15 closed through the confluence zone
+2026.03.30 15:00,TCEX,ZONE,sell,1.15560,1.15578,0.00000,1.83,0.00,0.00,H1 flipped level meets the trendline
+2026.03.30 19:15,TCEX,CANCEL,sell,1.15560,1.15578,0.00000,1.83,0.00,0.00,no confirmation in time
+2026.04.06 00:00,TCEX,ZONE,sell,1.15560,1.15578,0.00000,1.83,0.00,0.00,H1 flipped level meets the trendline
+2026.04.06 00:38,TCEX,GO_MARKET,sell,1.15147,1.15226,0.00000,0.53,0.00,0.00,confluence zone + M1 engulfing
+2026.04.06 00:38,TCEX,FILLED,sell,1.15147,1.15226,0.00000,0.53,0.00,0.00,order filled
+2026.04.06 02:11,TCEX,CLOSED,sell,1.15147,1.15226,0.00000,0.53,-41.87,-0.92,loss mfe=1.00 plan=2.00
+2026.04.07 04:00,TCEX,ZONE,sell,1.15147,1.15226,0.00000,0.53,0.00,0.00,H1 flipped level meets the trendline
+2026.04.07 04:06,TCEX,GO_MARKET,sell,1.15333,1.15379,0.00000,0.86,0.00,0.00,confluence zone + M1 CHOCH
+2026.04.07 04:06,TCEX,FILLED,sell,1.15333,1.15379,0.00000,0.86,0.00,0.00,order filled
+2026.04.07 04:48,TCEX,CLOSED,sell,1.15333,1.15379,0.00000,0.86,-39.56,-0.88,loss mfe=-0.02 plan=2.00
+2026.04.08 14:00,TCEX,ZONE,buy,1.15333,1.15379,0.00000,0.86,0.00,0.00,H1 flipped level meets the trendline
+2026.04.08 14:15,TCEX,CANCEL,buy,1.15333,1.15379,0.00000,0.86,0.00,0.00,M15 closed through the confluence zone
+2026.04.09 19:00,TCEX,ZONE,buy,1.15333,1.15379,0.00000,0.86,0.00,0.00,H1 flipped level meets the trendline
+2026.04.09 23:15,TCEX,CANCEL,buy,1.15333,1.15379,0.00000,0.86,0.00,0.00,no confirmation in time
+2026.04.10 07:00,TCEX,ZONE,sell,1.15333,1.15379,0.00000,0.86,0.00,0.00,H1 flipped level meets the trendline
+2026.04.10 07:02,TCEX,GO_MARKET,sell,1.16828,1.16890,0.00000,0.65,0.00,0.00,confluence zone + M1 CHOCH
+2026.04.10 07:02,TCEX,FILLED,sell,1.16828,1.16890,0.00000,0.65,0.00,0.00,order filled
+2026.04.10 07:06,TCEX,CLOSED,sell,1.16828,1.16890,0.00000,0.65,-40.30,-0.90,loss mfe=-0.00 plan=2.00
+2026.04.14 12:00,TCEX,ZONE,buy,1.16828,1.16890,0.00000,0.65,0.00,0.00,H1 flipped level meets the trendline
+2026.04.14 16:15,TCEX,CANCEL,buy,1.16828,1.16890,0.00000,0.65,0.00,0.00,no confirmation in time
+2026.04.16 01:00,TCEX,ZONE,buy,1.16828,1.16890,0.00000,0.65,0.00,0.00,H1 flipped level meets the trendline
+2026.04.16 01:01,TCEX,GO_MARKET,buy,1.18080,1.18003,0.00000,0.53,0.00,0.00,confluence zone + M1 CHOCH
+2026.04.16 01:01,TCEX,FILLED,buy,1.18080,1.18003,0.00000,0.53,0.00,0.00,order filled
+2026.04.16 01:35,TCEX,CLOSED,buy,1.18080,1.18003,0.00000,0.53,-40.81,-0.91,loss mfe=0.12 plan=2.00
+2026.04.20 14:00,TCEX,ZONE,buy,1.18080,1.18003,0.00000,0.53,0.00,0.00,H1 flipped level meets the trendline
+2026.04.20 14:13,TCEX,GO_MARKET,buy,1.17698,1.17667,0.00000,1.17,0.00,0.00,confluence zone + M1 engulfing
+2026.04.20 14:13,TCEX,FILLED,buy,1.17698,1.17667,0.00000,1.17,0.00,0.00,order filled
+2026.04.20 14:51,TCEX,CLOSED,buy,1.17698,1.17667,0.00000,1.17,-36.27,-0.81,loss mfe=2.55 plan=2.00
+2026.04.22 08:00,TCEX,ZONE,buy,1.17698,1.17667,0.00000,1.17,0.00,0.00,H1 flipped level meets the trendline
+2026.04.22 08:06,TCEX,GO_MARKET,buy,1.17532,1.17457,0.00000,0.54,0.00,0.00,confluence zone + M1 engulfing
+2026.04.22 08:06,TCEX,FILLED,buy,1.17532,1.17457,0.00000,0.54,0.00,0.00,order filled
+2026.04.22 10:02,TCEX,CLOSED,buy,1.17532,1.17457,0.00000,0.54,-40.50,-0.92,loss mfe=0.72 plan=2.00
+2026.04.27 10:00,TCEX,ZONE,buy,1.17532,1.17457,0.00000,0.54,0.00,0.00,H1 flipped level meets the trendline
+2026.04.27 14:15,TCEX,CANCEL,buy,1.17532,1.17457,0.00000,0.54,0.00,0.00,no confirmation in time
+2026.04.28 04:00,TCEX,ZONE,sell,1.17532,1.17457,0.00000,0.54,0.00,0.00,H1 flipped level meets the trendline
+2026.04.28 04:54,TCEX,GO_MARKET,sell,1.17139,1.17198,0.00000,0.68,0.00,0.00,confluence zone + M1 CHOCH
+2026.04.28 04:54,TCEX,FILLED,sell,1.17139,1.17198,0.00000,0.68,0.00,0.00,order filled
+2026.04.28 15:00,TCEX,ZONE,sell,1.17139,1.17198,0.00000,0.68,0.00,0.00,H1 flipped level meets the trendline
+2026.04.28 15:15,TCEX,CANCEL,sell,1.17139,1.17198,0.00000,0.68,0.00,0.00,M15 closed through the confluence zone
+2026.04.28 20:55,TCEX,CLOSED,sell,1.17139,1.17198,0.00000,0.68,-2.04,-0.05,loss mfe=6.10 plan=2.00
+2026.04.30 17:00,TCEX,ZONE,buy,1.17139,1.17198,0.00000,0.68,0.00,0.00,H1 flipped level meets the trendline
+2026.04.30 21:15,TCEX,CANCEL,buy,1.17139,1.17198,0.00000,0.68,0.00,0.00,no confirmation in time
+2026.05.04 12:00,TCEX,ZONE,sell,1.17139,1.17198,0.00000,0.68,0.00,0.00,H1 flipped level meets the trendline
+2026.05.04 13:45,TCEX,GO_MARKET,sell,1.17154,1.17245,0.00000,0.45,0.00,0.00,confluence zone + M1 engulfing
+2026.05.04 13:45,TCEX,FILLED,sell,1.17154,1.17245,0.00000,0.45,0.00,0.00,order filled
+2026.05.04 20:55,TCEX,CLOSED,sell,1.17154,1.17245,0.00000,0.45,107.10,2.44,win mfe=3.73 plan=2.00
+2026.05.05 05:00,TCEX,ZONE,sell,1.17154,1.17245,0.00000,0.45,0.00,0.00,H1 flipped level meets the trendline
+2026.05.05 05:04,TCEX,GO_MARKET,sell,1.16776,1.16848,0.00000,0.57,0.00,0.00,confluence zone + M1 engulfing
+2026.05.05 05:04,TCEX,FILLED,sell,1.16776,1.16848,0.00000,0.57,0.00,0.00,order filled
+2026.05.05 05:35,TCEX,CLOSED,sell,1.16776,1.16848,0.00000,0.57,-41.04,-0.91,loss mfe=-0.04 plan=2.00
+2026.05.11 17:00,TCEX,ZONE,buy,1.16776,1.16848,0.00000,0.57,0.00,0.00,H1 flipped level meets the trendline
+2026.05.11 17:15,TCEX,CANCEL,buy,1.16776,1.16848,0.00000,0.57,0.00,0.00,M15 closed through the confluence zone
+2026.05.18 00:00,TCEX,ZONE,sell,1.16776,1.16848,0.00000,0.57,0.00,0.00,H1 flipped level meets the trendline
+2026.05.18 00:12,TCEX,GO_MARKET,sell,1.16175,1.16217,0.00000,0.92,0.00,0.00,confluence zone + M1 engulfing
+2026.05.18 00:12,TCEX,FILLED,sell,1.16175,1.16217,0.00000,0.92,0.00,0.00,order filled
+2026.05.18 03:43,TCEX,CLOSED,sell,1.16175,1.16217,0.00000,0.92,-38.64,-0.86,loss mfe=2.05 plan=2.00
+2026.05.19 13:00,TCEX,ZONE,sell,1.16175,1.16217,0.00000,0.92,0.00,0.00,H1 flipped level meets the trendline
+2026.05.19 17:15,TCEX,CANCEL,sell,1.16175,1.16217,0.00000,0.92,0.00,0.00,no confirmation in time
+2026.05.20 02:00,TCEX,ZONE,sell,1.16175,1.16217,0.00000,0.92,0.00,0.00,H1 flipped level meets the trendline
+2026.05.20 02:09,TCEX,GO_MARKET,sell,1.15989,1.16017,0.00000,1.26,0.00,0.00,confluence zone + M1 engulfing
+2026.05.20 02:09,TCEX,FILLED,sell,1.15989,1.16017,0.00000,1.26,0.00,0.00,order filled
+2026.05.20 02:23,TCEX,CLOSED,sell,1.15989,1.16017,0.00000,1.26,-35.28,-0.79,loss mfe=0.07 plan=2.00
+2026.05.20 11:00,TCEX,ZONE,sell,1.15989,1.16017,0.00000,1.26,0.00,0.00,H1 flipped level meets the trendline
+2026.05.20 11:15,TCEX,CANCEL,sell,1.15989,1.16017,0.00000,1.26,0.00,0.00,M15 closed through the confluence zone
+2026.05.25 13:00,TCEX,ZONE,buy,1.15989,1.16017,0.00000,1.26,0.00,0.00,H1 flipped level meets the trendline
+2026.05.25 13:14,TCEX,GO_MARKET,buy,1.16473,1.16410,0.00000,0.63,0.00,0.00,confluence zone + M1 engulfing
+2026.05.25 13:14,TCEX,FILLED,buy,1.16473,1.16410,0.00000,0.63,0.00,0.00,order filled
+2026.05.25 13:45,TCEX,CLOSED,buy,1.16473,1.16410,0.00000,0.63,-39.69,-0.90,loss mfe=-0.06 plan=2.00
+2026.06.02 07:00,TCEX,ZONE,buy,1.16473,1.16410,0.00000,0.63,0.00,0.00,H1 flipped level meets the trendline
+2026.06.02 11:15,TCEX,CANCEL,buy,1.16473,1.16410,0.00000,0.63,0.00,0.00,no confirmation in time
+2026.06.04 09:00,TCEX,ZONE,buy,1.16473,1.16410,0.00000,0.63,0.00,0.00,H1 flipped level meets the trendline
+2026.06.04 13:15,TCEX,CANCEL,buy,1.16473,1.16410,0.00000,0.63,0.00,0.00,no confirmation in time
+2026.06.11 17:00,TCEX,ZONE,sell,1.16473,1.16410,0.00000,0.63,0.00,0.00,H1 flipped level meets the trendline
+2026.06.11 17:45,TCEX,CANCEL,sell,1.16473,1.16410,0.00000,0.63,0.00,0.00,M15 closed through the confluence zone
+2026.06.15 06:00,TCEX,ZONE,buy,1.16473,1.16410,0.00000,0.63,0.00,0.00,H1 flipped level meets the trendline
+2026.06.15 06:15,TCEX,CANCEL,buy,1.16473,1.16410,0.00000,0.63,0.00,0.00,M15 closed through the confluence zone
+2026.06.16 05:00,TCEX,ZONE,sell,1.16473,1.16410,0.00000,0.63,0.00,0.00,H1 flipped level meets the trendline
+2026.06.16 06:48,TCEX,GO_MARKET,sell,1.15812,1.15868,0.00000,0.70,0.00,0.00,confluence zone + M1 engulfing
+2026.06.16 06:48,TCEX,FILLED,sell,1.15812,1.15868,0.00000,0.70,0.00,0.00,order filled
+2026.06.16 06:55,TCEX,CLOSED,sell,1.15812,1.15868,0.00000,0.70,-39.20,-0.88,loss mfe=-0.11 plan=2.00
+2026.06.23 08:00,TCEX,ZONE,sell,1.15812,1.15868,0.00000,0.70,0.00,0.00,H1 flipped level meets the trendline
+2026.06.23 08:05,TCEX,GO_MARKET,sell,1.14132,1.14221,0.00000,0.46,0.00,0.00,confluence zone + M1 engulfing
+2026.06.23 08:05,TCEX,FILLED,sell,1.14132,1.14221,0.00000,0.46,0.00,0.00,order filled
+2026.06.23 20:55,TCEX,CLOSED,sell,1.14132,1.14221,0.00000,0.46,146.28,3.33,win mfe=4.17 plan=2.00
+2026.06.29 06:00,TCEX,ZONE,buy,1.14132,1.14221,0.00000,0.46,0.00,0.00,H1 flipped level meets the trendline
+2026.06.29 06:02,TCEX,GO_MARKET,buy,1.13956,1.13886,0.00000,0.58,0.00,0.00,confluence zone + M1 CHOCH
+2026.06.29 06:02,TCEX,FILLED,buy,1.13956,1.13886,0.00000,0.58,0.00,0.00,order filled
+2026.06.29 20:55,TCEX,CLOSED,buy,1.13956,1.13886,0.00000,0.58,159.50,3.58,win mfe=4.96 plan=2.00
