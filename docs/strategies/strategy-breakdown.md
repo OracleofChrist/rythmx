@@ -151,3 +151,24 @@ fair value gap the other way -> limit at its edge until 11:00; stop behind the g
 
 - Forex does not fix it: his own nearest-swing target is under 1.5R almost every time, and the scalper loses on both pairs.
 - EURUSD intraday 2R is positive but only 9 trades in 18 months: far too few to judge (60 needed). Holdout not used.
+
+## 8. TCEX: TCE combo (Madam TCE H1 zone + TCE scalper M1 trigger), training Jan 2025-Jun 2026
+**Rules**: H1 swing level closed through (flip) + trendline through the last two same-side H1 swings meeting it
+(within 2 x 0.25 x ATR(H1)); zone armed for 4 h on M15; inside the zone an M1 engulfing or M1 CHOCH, H1/M15 not
+against; market entry; stop beyond the zone + buffer; 2R (3R version). "No trendline" version uses the flip only.
+
+| Pair | Version | Trades | Win % | Avg R | PF | Drawdown |
+|---|---|---|---|---|---|---|
+| Gold | 2R | 75 | 33% | +0.09 | 1.13 | 5.7% |
+| Gold | 3R | 75 | 24% | +0.04 | 1.04 | 6.5% |
+| Gold | no trendline | 371 | 29% | -0.08 | 0.85 | 21.2% |
+| EURUSD | 2R | 75 | 16% | -0.33 | 0.56 | 15.8% |
+| EURUSD | 3R | 75 | 13% | -0.27 | 0.64 | 16.7% |
+| EURUSD | no trendline | 414 | 18% | -0.26 | 0.63 | 47.5% |
+| GBPUSD | 2R | 73 | 19% | -0.23 | 0.70 | 14.6% |
+| GBPUSD | 3R | 73 | 11% | -0.38 | 0.54 | 17.7% |
+| GBPUSD | no trendline | 415 | 24% | -0.07 | 0.89 | 28.0% |
+
+- On gold the combo beats both parents in training (Madam TCE alone +0.05R, V6.1 alone +0.07R) and the trendline
+  clearly matters (without it: -0.08R). Still below the bar (needs +0.15R, PF 1.3).
+- On EURUSD/GBPUSD it loses in every version. Holdout not used.
