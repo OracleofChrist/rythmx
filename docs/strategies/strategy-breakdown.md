@@ -252,3 +252,31 @@ max(2 x spread, 0.25 x ATR14 of M5). Every GO line in the log says which area wa
 
 - None beats the original fixed ~$10 stop in either period. In 2023-24 every stop choice is about break-even:
   the V6.1 entry itself carries little or no edge there.
+
+## Continuation, exhaustion and reconfirmation add-ons (owner 7 Dec 2026), gold, 0.25% risk
+- **CONT** (continuation): H1 and M15 trend agree; M5 EMA20 beyond EMA50; the prior M5 bar pulled back to EMA20,
+  closes held EMA50; this M5 bar closes past the prior bar's high (buy) -> market; stop below the 6-bar low + buffer.
+- **EXH** (exhaustion): within 4 h, 3+ pushes (rising swing highs for an up-move), extreme at least 2 x ATR(M5) from
+  EMA50(M5), extreme within the last 12 bars, then an M5 close back through the last swing -> trade the other way;
+  stop beyond the extreme + buffer.
+- **Exhaustion exit** (option): close an open trade when its own move shows exhaustion.
+- **Add-on** (option, test only): a new market signal in the same direction opens another trade only if every open
+  trade is at least 0.5R in profit (never adds to losers); total open risk stays under the 1% hard cap.
+- Runs below: trades left open (stop or 16:55 NY), no daily trade cap, no two-loss lock (test only).
+
+| Run | Train Jan 2025-Jun 2026: trades/day, avg R, PF, DD | 2023-24: trades/day, avg R, PF, DD |
+|---|---|---|
+| CONT, 2R | 1.8, -0.07, 0.92, 9.5% | 1.8, -0.12, 0.82, 26.7% |
+| EXH, 2R | 1.8, -0.06, 0.90, 11.6% | 1.7, -0.07, 0.90, 19.5% |
+| CONT left open | 1.5, +0.11, 1.14, 12.0% | 1.6, +0.05, 1.05, 23.8% |
+| EXH left open | 1.6, +0.15, 1.20, 9.2% | 1.7, +0.04, 1.04, 22.0% |
+| V6.1 focus + exhaustion exit | 0.9, +0.06, 1.15, 5.6% | 1.1, +0.02, 1.06, 3.3% |
+| V6.1 + CONT + EXH, one trade at a time | 2.7, +0.14, 1.20, 11.3% | 2.7, -0.00, 0.99, 24.8% |
+| same, up to 2 trades (add-ons) | 3.8, +0.15, 1.20, 10.9% | 3.7, -0.04, 0.94, 38.9% |
+| same, up to 4 trades (add-ons) | 4.4, +0.16, 1.22, 12.1% | 4.1, -0.03, 0.93, 39.1% |
+
+- 3-4+ trades a day is reached with add-ons, but the combined scalper only makes money in 2025-26; in 2023-24 it is
+  break-even with a large drawdown. Add-ons themselves averaged better than first entries in most cases
+  (e.g. V6.1 add-ons +0.29R / +0.20R in 2023-24), but CONT add-ons lost in 2023-24.
+- Exhaustion exit cuts V6.1's results (+0.24R -> +0.06R): it closes winners early.
+- Known small bug: 1 trade per run is credited to "BG" (strategy id missing at close); does not change totals.

@@ -31,6 +31,9 @@ input bool InpV61  = false;  // TCE Scalper V6.1
 input bool InpORB  = false;  // Opening range breakout + retest
 input bool InpASW  = false;  // Asian Sweep
 input bool InpSB   = false;  // Silver Bullet (Intraday stand-in)
+input bool InpCONT = false;  // Continuation: H1+M15 trend, M5 pullback to EMA20 (holds EMA50), M5 close past the prior high/low
+input bool InpEXH  = false;  // Exhaustion: 3+ pushes, stretched from M5 EMA50, then M5 break of the last swing the other way
+input bool InpExhExit = false; // close an open trade when its own move shows exhaustion (any strategy)
 input bool InpTCEX = false;  // TCE combo: Madam TCE H1 flip+trendline zone (WHERE) + TCE scalper M1 confirmation (WHEN)
 
 input group "Rulebook (rulebook.json) - never loosened by a strategy"
@@ -45,7 +48,9 @@ input int          InpCooldownMin      = 10;    // Brad Goh Ep22: no new trade f
 input bool         InpLeaveOpen        = false; // TEST ONLY (owner 7 Dec 2026): no take-profit, skip the net-R gate; exit at stop or InpOpenFlatNy
 input int          InpOpenFlatNy       = 1655;
 input int          InpMaxTradesDay     = 0;     // TEST ONLY (owner 7 Dec 2026): 0 = rulebook (3), else this cap
-input bool         InpNoLossLock       = false; // TEST ONLY: no "two losses = done for the day"  // HHMM New York: leave-open trades closed here
+input bool         InpNoLossLock       = false;
+input int          InpMaxPositions     = 1;     // TEST ONLY: >1 lets a same-direction MARKET signal (reconfirmation) add a trade
+input double       InpAddMinR          = 0.5;   // ...only if every open trade is at least this many R in profit (never add to losers) // TEST ONLY: no "two losses = done for the day"  // HHMM New York: leave-open trades closed here
 input bool         InpKillzonesOnly    = false; // all strategies: entries only in London 02-05 NY and New York 07-10 NY (Ep12)
 
 input group "Shared test parameters (TEST PARAM - freeze on training data)"
@@ -53,6 +58,14 @@ input int    InpSwingBars    = 3;     // pivot bars each side (higher TFs)
 input int    InpLtfSwingBars = 2;     // pivot bars each side (M5/M1)
 input double InpDisplMult    = 1.5;   // displacement body vs 10-bar average body
 input double InpStopAtrMult  = 0.25;  // stop buffer = max(2 x spread, this x ATR14 of the trigger TF)
+
+input group "Continuation / Exhaustion (TEST PARAM)"
+input double InpExStretch   = 2.0;   // exhaustion: extreme at least this x ATR14(M5) from EMA50(M5)
+input int    InpExPushes    = 3;     // exhaustion: pushes (rising swing highs / falling swing lows) in the move
+input int    InpExLookback  = 48;    // M5 bars to look back for the pushes (4 h)
+input int    InpExFresh     = 12;    // reversal must come within this many M5 bars of the extreme
+input double InpExTargetR   = 2.0;
+input double InpContTargetR = 2.0;
 
 input group "Brad Goh (BG) - Market Mechanics Ep 17 mechanical plan"
 input int    InpBgMode       = 0;     // 0 intraday: H4 range+zone, M15 trigger | 1 scalper: H1 range, M15 zone, M1 trigger
@@ -122,9 +135,9 @@ input string InpLogFile = "RYTHMX_Core_log.csv";
 input long   InpMagic   = 2612070;
 
 //====================================================================
-#define NSTRAT 8
-string SID[NSTRAT] = {"BG", "CAL", "MTCE", "V61", "ORB", "ASW", "SB", "TCEX"};
-enum { S_BG=0, S_CAL=1, S_MTCE=2, S_V61=3, S_ORB=4, S_ASW=5, S_SB=6, S_TCEX=7 };
+#define NSTRAT 10
+string SID[NSTRAT] = {"BG", "CAL", "MTCE", "V61", "ORB", "ASW", "SB", "TCEX", "CONT", "EXH"};
+enum { S_BG=0, S_CAL=1, S_MTCE=2, S_V61=3, S_ORB=4, S_ASW=5, S_SB=6, S_TCEX=7, S_CONT=8, S_EXH=9 };
 
 CTrade trade;
 int    g_fh = INVALID_HANDLE;
@@ -140,6 +153,13 @@ bool     g_pending = false, g_open = false;
 datetime g_pendExpiry = 0, g_flatUtc = 0, g_openStart = 0;
 double g_best = 0, g_planR = 0;                       // best price since fill (how far it went), planned target R
 double   g_invalid = 0, g_riskMoney = 0, g_entry = 0, g_sl = 0, g_tp = 0, g_lots = 0;
+// add-on trades (reconfirmation), only when InpMaxPositions > 1
+#define MAXADD 8
+ulong ad_pid[MAXADD]; int ad_sid[MAXADD], ad_dir[MAXADD]; double ad_risk[MAXADD], ad_entry[MAXADD], ad_sl[MAXADD], ad_best[MAXADD];
+datetime ad_flat[MAXADD]; int ad_n = 0; bool g_addMode = false;
+int AdFind(ulong pid) { for(int i = 0; i < ad_n; i++) if(ad_pid[i] == pid) return i; return -1; }
+void AdRemove(int i) { for(int j = i; j < ad_n - 1; j++) { ad_pid[j] = ad_pid[j+1]; ad_sid[j] = ad_sid[j+1]; ad_dir[j] = ad_dir[j+1]; ad_risk[j] = ad_risk[j+1];
+                       ad_entry[j] = ad_entry[j+1]; ad_sl[j] = ad_sl[j+1]; ad_best[j] = ad_best[j+1]; ad_flat[j] = ad_flat[j+1]; } ad_n--; }
 
 // per-strategy stats
 int    st_trades[NSTRAT], st_wins[NSTRAT], st_signals[NSTRAT], st_blocked[NSTRAT];
@@ -244,7 +264,7 @@ bool RulebookOK(string &why)
    if(g_tradesToday >= MaxTrades())  { why = "rulebook: max trades per day"; return false; }
    if(g_lockDay == g_dayKey)         { why = "rulebook: two losses in a row, locked for the day"; return false; }
    if(InpCooldownMin > 0 && g_lastLossUtc > 0 && u - g_lastLossUtc < InpCooldownMin * 60) { why = "rulebook: cooldown after a loss"; return false; }
-   if(g_open || g_pending)           { why = "rulebook: one position at a time"; return false; }
+   if(!g_addMode && (g_open || g_pending)) { why = "rulebook: one position at a time"; return false; }
    if(InpMaxSpreadPoints > 0 && SymbolInfoInteger(_Symbol, SYMBOL_SPREAD) > InpMaxSpreadPoints) { why = "rulebook: spread above maximum"; return false; }
    return true;
   }
@@ -274,6 +294,12 @@ bool Place(int sid, int d, bool market, double entry, double sl, double tpR, dou
   {
    st_signals[sid]++;
    string gate;
+   g_addMode = false;
+   if(InpMaxPositions > 1 && market && g_open && !g_pending && d == g_dir && 1 + ad_n < MathMin(InpMaxPositions, MAXADD + 1))
+     { double px = (d > 0 ? SymbolInfoDouble(_Symbol, SYMBOL_BID) : SymbolInfoDouble(_Symbol, SYMBOL_ASK));
+       bool ok = (d * (g_entry - g_sl) > 0 && d * (px - g_entry) >= InpAddMinR * d * (g_entry - g_sl));
+       for(int i = 0; i < ad_n && ok; i++) ok = (d * (ad_entry[i] - ad_sl[i]) > 0 && d * (px - ad_entry[i]) >= InpAddMinR * d * (ad_entry[i] - ad_sl[i]));
+       g_addMode = ok; }
    if(InpKillzonesOnly) { int nm = MinOfDay(NyTime(UtcNow()));
       if(!InWin(nm, 120, 300) && !InWin(nm, 420, 600)) { st_blocked[sid]++; Log(sid, "BLOCK", d, "outside the killzones"); return false; } }
    if(!RulebookOK(gate)) { st_blocked[sid]++; Log(sid, "BLOCK", d, gate); return false; }
@@ -299,6 +325,17 @@ bool Place(int sid, int d, bool market, double entry, double sl, double tpR, dou
    double lots = MathMin(maxL, MathFloor(riskMon / lossLot / step) * step);
    if(lots < minL) { st_blocked[sid]++; Log(sid, "BLOCK", d, "stop too wide for the minimum lot"); return false; }
    if(lots * lossLot > eq * RiskCapPct() / 100.0) { st_blocked[sid]++; Log(sid, "BLOCK", d, "risk above hard cap"); return false; }
+   if(g_addMode)
+     { double tot = g_riskMoney + lots * lossLot; for(int i = 0; i < ad_n; i++) tot += ad_risk[i];
+       if(tot > eq * RiskCapPct() / 100.0 + 1e-6) { st_blocked[sid]++; Log(sid, "BLOCK", d, "add-on: total open risk above the hard cap"); g_addMode = false; return false; }
+       entry = NormalizeDouble(entry, _Digits); sl = NormalizeDouble(sl, _Digits); tp = NormalizeDouble(tp, _Digits);
+       bool ok2 = (d > 0 ? trade.Buy(lots, _Symbol, 0, sl, tp, "RX+" + SID[sid]) : trade.Sell(lots, _Symbol, 0, sl, tp, "RX+" + SID[sid]));
+       g_addMode = false;
+       if(!ok2) { Log(sid, "ERROR", d, "add-on rejected: " + trade.ResultRetcodeDescription()); return false; }
+       ad_pid[ad_n] = trade.ResultOrder(); ad_sid[ad_n] = sid; ad_dir[ad_n] = d; ad_risk[ad_n] = lots * lossLot;
+       ad_entry[ad_n] = entry; ad_sl[ad_n] = sl; ad_best[ad_n] = 0; ad_flat[ad_n] = flat; ad_n++;
+       Log(sid, "GO_ADD", d, StringFormat("reconfirmation add-on #%d (open trades in profit >= %.1fR): %s", ad_n, InpAddMinR, why));
+       return true; }
    entry = NormalizeDouble(entry, _Digits); sl = NormalizeDouble(sl, _Digits); tp = NormalizeDouble(tp, _Digits);
    string cmt = "RX " + SID[sid];
    bool ok = market ? (d > 0 ? trade.Buy(lots, _Symbol, 0, sl, tp, cmt) : trade.Sell(lots, _Symbol, 0, sl, tp, cmt))
@@ -332,6 +369,10 @@ void ManageLive()
    if(g_open && g_sl != 0)
      { double px = (g_dir > 0 ? SymbolInfoDouble(_Symbol, SYMBOL_BID) : SymbolInfoDouble(_Symbol, SYMBOL_ASK));
        if(g_best == 0 || g_dir * (px - g_best) > 0) g_best = px; }
+   for(int i = 0; i < ad_n; i++)
+     { double px = (ad_dir[i] > 0 ? SymbolInfoDouble(_Symbol, SYMBOL_BID) : SymbolInfoDouble(_Symbol, SYMBOL_ASK));
+       if(ad_best[i] == 0 || ad_dir[i] * (px - ad_best[i]) > 0) ad_best[i] = px;
+       if(ad_flat[i] > 0 && u >= ad_flat[i] && PositionSelectByTicket(ad_pid[i])) trade.PositionClose(ad_pid[i]); }
    if(g_open && g_flatUtc > 0 && u >= g_flatUtc)
       for(int i = PositionsTotal() - 1; i >= 0; i--) { ulong t = PositionGetTicket(i);
          if(t > 0 && PositionGetString(POSITION_SYMBOL) == _Symbol && PositionGetInteger(POSITION_MAGIC) == InpMagic) trade.PositionClose(t); }
@@ -796,6 +837,68 @@ void StepSB()
   }
 
 //====================================================================
+//  CONT / EXH: continuation and exhaustion (M5)
+//====================================================================
+double EmaAt(const MqlRates &r[], int n, int p, int at)
+  { int st = MathMax(0, at - 4 * p); double k = 2.0 / (p + 1), e = r[st].close;
+    for(int i = st + 1; i <= at && i < n; i++) e = r[i].close * k + e * (1 - k); return e; }
+
+// is the move in direction dm exhausted and just reversed on the last closed M5 bar? ext = the extreme
+bool ExhSignal(const MqlRates &e[], int n, int dm, double &ext, string &why)
+  {
+   if(n < InpExLookback + 10) return false;
+   int s = InpLtfSwingBars, from = n - InpExLookback;
+   int xi = n - 1; for(int k = n - 1; k >= from; k--) if(Beyond(Fav(e[k], dm), Fav(e[xi], dm), dm)) xi = k;
+   if(n - 1 - xi > InpExFresh || xi == n - 1) return false;               // extreme must be recent, not this bar
+   ext = Fav(e[xi], dm);
+   double atr = Atr(e, n, 14); if(atr <= 0) return false;
+   double st = dm * (ext - EmaAt(e, n, 50, xi)) / atr; if(st < InpExStretch) return false;
+   int pushes = 0; double last = 0;                                          // count swing extremes rising (dm>0) up to the extreme
+   for(int k = from; k <= xi; k++)
+     { bool pv = (k == xi) || (dm > 0 ? PivHi(e, n, k, s) : PivLo(e, n, k, s)); if(!pv) continue;
+       double v = Fav(e[k], dm); if(last == 0 || Beyond(v, last, dm)) { pushes++; last = v; } }
+   if(pushes < InpExPushes) return false;
+   int ip = LastPiv(e, n, s, dm < 0, n - 1); if(ip < 0 || ip < from) return false;   // last swing against the move
+   double lvl = Fav(e[ip], -dm);
+   if(!Beyond(lvl, e[n-1].close, dm) || Beyond(lvl, e[n-2].close, dm)) return false;  // fresh close back through it
+   why = StringFormat("%d pushes, stretched %.1f x ATR from EMA50, M5 broke the last swing back", pushes, st);
+   return true;
+  }
+
+datetime cx_lastM5 = 0, cx_lastSig = 0;
+void StepCONTEXH()
+  {
+   datetime m5 = iTime(_Symbol, PERIOD_M5, 0); if(m5 == cx_lastM5) return; cx_lastM5 = m5;
+   MqlRates e[]; int n = Bars_(PERIOD_M5, 160, e); if(n < 80) return;
+   double atr = Atr(e, n, 14); if(atr <= 0) return;
+   double spr = SymbolInfoDouble(_Symbol, SYMBOL_ASK) - SymbolInfoDouble(_Symbol, SYMBOL_BID);
+   double buf = MathMax(2 * spr, InpStopAtrMult * atr);
+   if(InpExhExit && g_open)
+     { double x; string w; if(ExhSignal(e, n, g_dir, x, w))
+         { for(int i = PositionsTotal() - 1; i >= 0; i--) { ulong t = PositionGetTicket(i);
+             if(t > 0 && PositionGetString(POSITION_SYMBOL) == _Symbol && PositionGetInteger(POSITION_MAGIC) == InpMagic) trade.PositionClose(t); }
+           Log(g_sid, "EXIT", g_dir, "exhaustion of our move: " + w); } }
+   if(InpEXH)
+      for(int dm = 1; dm >= -1; dm -= 2)
+        { double ext; string w; if(!ExhSignal(e, n, dm, ext, w)) continue;
+          Place(S_EXH, -dm, true, 0, ext + dm * buf, InpExTargetR, 0, 0, 0, "exhaustion: " + w); break; }
+   if(InpCONT)
+     {
+      int b1 = Bias(PERIOD_H1), b15 = Bias(PERIOD_M15); if(b1 == 0 || b1 != b15) return;
+      int d = b1; MqlRates b = e[n-1], p = e[n-2];
+      double e20 = EmaAt(e, n, 20, n - 2), e50 = EmaAt(e, n, 50, n - 2);
+      if(!Beyond(e20, e50, d)) return;                                       // EMAs stacked with the trend
+      if(Beyond(Adv(p, d), e20, d)) return;                                  // prior bar reached EMA20 (pullback)
+      for(int k = n - 4; k <= n - 1; k++) if(Beyond(e50, e[k].close, d)) return;   // closes held EMA50
+      if(!Beyond(b.close, Fav(p, d), d)) return;                             // resumption: close past the prior bar's high/low
+      if(d * (b.close - e50) / atr >= InpExStretch) return;                  // not already stretched
+      if(p.time <= cx_lastSig) return; cx_lastSig = b.time;
+      double lo = Adv(b, d); for(int k = n - 6; k < n; k++) if(Beyond(lo, Adv(e[k], d), d)) lo = Adv(e[k], d);
+      Place(S_CONT, d, true, 0, lo - d * buf, InpContTargetR, 0, 0, 0, "continuation: pullback to M5 EMA20 held EMA50, M5 close past the prior bar");
+     }
+  }
+
+//====================================================================
 //  Events
 //====================================================================
 int OnInit()
@@ -837,6 +940,7 @@ void OnTick()
    if(InpASW)  StepASW();
    if(InpSB)   StepSB();
    if(InpTCEX) StepTCEX();
+   if(InpCONT || InpEXH || InpExhExit) StepCONTEXH();
   }
 
 void OnTradeTransaction(const MqlTradeTransaction &tr, const MqlTradeRequest &rq, const MqlTradeResult &rs)
@@ -844,6 +948,22 @@ void OnTradeTransaction(const MqlTradeTransaction &tr, const MqlTradeRequest &rq
    if(tr.type != TRADE_TRANSACTION_DEAL_ADD || !HistoryDealSelect(tr.deal)) return;
    if(HistoryDealGetInteger(tr.deal, DEAL_MAGIC) != InpMagic) return;
    long et = HistoryDealGetInteger(tr.deal, DEAL_ENTRY);
+   long pid0 = HistoryDealGetInteger(tr.deal, DEAL_POSITION_ID);
+   int ai = AdFind((ulong)pid0);
+   if(et == DEAL_ENTRY_IN && ai >= 0)
+     { g_tradesToday++; double fp = HistoryDealGetDouble(tr.deal, DEAL_PRICE); if(fp > 0) ad_entry[ai] = fp; Log(ad_sid[ai], "FILLED", ad_dir[ai], "add-on filled"); return; }
+   if((et == DEAL_ENTRY_OUT || et == DEAL_ENTRY_OUT_BY) && ai >= 0)
+     {
+      double pa = 0;
+      if(HistorySelectByPosition(pid0))
+         for(int i = 0; i < HistoryDealsTotal(); i++) { ulong dl = HistoryDealGetTicket(i);
+            pa += HistoryDealGetDouble(dl, DEAL_PROFIT) + HistoryDealGetDouble(dl, DEAL_COMMISSION) + HistoryDealGetDouble(dl, DEAL_SWAP); }
+      double ra = (ad_risk[ai] > 0 ? pa / ad_risk[ai] : 0); int sa = ad_sid[ai];
+      double rda = ad_dir[ai] * (ad_entry[ai] - ad_sl[ai]), mfa = (rda > 0 && ad_best[ai] != 0 ? ad_dir[ai] * (ad_best[ai] - ad_entry[ai]) / rda : 0);
+      g_closed++; g_sumR += ra; st_trades[sa]++; st_sumR[sa] += ra; if(pa > 0) { g_wins++; st_wins[sa]++; }
+      Log(sa, "CLOSED", ad_dir[ai], StringFormat("add-on %s mfe=%.2f", (pa > 0 ? "win" : "loss"), mfa), pa, ra);
+      AdRemove(ai); return;
+     }
    if(et == DEAL_ENTRY_IN)
      { g_tradesToday++; g_pending = false; g_open = true; g_openStart = UtcNow(); g_best = 0;
        double fp = HistoryDealGetDouble(tr.deal, DEAL_PRICE); if(fp > 0) g_entry = fp;
@@ -864,6 +984,9 @@ void OnTradeTransaction(const MqlTradeTransaction &tr, const MqlTradeRequest &rq
    Log(s, "CLOSED", g_dir, StringFormat("%s mfe=%.2f plan=%.2f", (p > 0 ? "win" : "loss"), mfe, g_planR), p, r);
    g_best = 0;
    g_open = false; g_sid = -1; g_flatUtc = 0;
+   if(ad_n > 0)                                                              // promote the oldest add-on to the main trade
+     { g_open = true; g_sid = ad_sid[0]; g_dir = ad_dir[0]; g_entry = ad_entry[0]; g_sl = ad_sl[0]; g_riskMoney = ad_risk[0];
+       g_best = ad_best[0]; g_flatUtc = ad_flat[0]; AdRemove(0); }
   }
 
 double OnTester()

@@ -13,7 +13,7 @@ $out = Join-Path $root "mt5\results"; New-Item -ItemType Directory -Force $out |
 $csv = Join-Path $out "core-results.csv"
 if (-not (Test-Path $csv)) { "symbol,run,period,model,signals,blocked,trades,wins,win_rate_pct,avg_net_R,profit_factor,max_dd_pct,check_5_8" | Set-Content $csv }
 
-$off = @{ InpTCEX = "false"; InpBG = "false"; InpCAL = "false"; InpMTCE = "false"; InpV61 = "false"; InpORB = "false"; InpASW = "false"; InpSB = "false" }
+$off = @{ InpCONT = "false"; InpEXH = "false"; InpExhExit = "false"; InpTCEX = "false"; InpBG = "false"; InpCAL = "false"; InpMTCE = "false"; InpV61 = "false"; InpORB = "false"; InpASW = "false"; InpSB = "false" }
 $runs = [ordered]@{
   BG       = @{ InpBG = "true" }
   BG_BOTH  = @{ InpBG = "true"; InpBgWindow = 2 }
@@ -49,6 +49,15 @@ $runs = [ordered]@{
   V61_VOL075   = @{ InpV61 = "true"; InpLeaveOpen = "true"; InpRiskPctLower = 0.25; InpV61StopMode = 6; InpV61AtrK = 0.75 }
   V61_SWMIN10 = @{ InpV61 = "true"; InpLeaveOpen = "true"; InpRiskPctLower = 0.25; InpV61StopMode = 5; InpV61AtrK = 1.0 }
   V61_VOL10   = @{ InpV61 = "true"; InpLeaveOpen = "true"; InpRiskPctLower = 0.25; InpV61StopMode = 6; InpV61AtrK = 1.0 }
+  CONT        = @{ InpCONT = "true"; InpRiskPctLower = 0.25 }
+  EXH         = @{ InpEXH = "true"; InpRiskPctLower = 0.25 }
+  CONT_OPEN   = @{ InpCONT = "true"; InpLeaveOpen = "true"; InpRiskPctLower = 0.25 }
+  EXH_OPEN    = @{ InpEXH = "true"; InpLeaveOpen = "true"; InpRiskPctLower = 0.25 }
+  V61F_EXIT   = @{ InpV61 = "true"; InpExhExit = "true"; InpLeaveOpen = "true"; InpRiskPctLower = 0.25 }
+  V61F_CONT_EXH = @{ InpV61 = "true"; InpCONT = "true"; InpEXH = "true"; InpLeaveOpen = "true"; InpRiskPctLower = 0.25 }
+  ALL3_NOCAP  = @{ InpV61 = "true"; InpCONT = "true"; InpEXH = "true"; InpLeaveOpen = "true"; InpRiskPctLower = 0.25; InpMaxTradesDay = 99; InpNoLossLock = "true" }
+  ALL3_ADD2   = @{ InpV61 = "true"; InpCONT = "true"; InpEXH = "true"; InpLeaveOpen = "true"; InpRiskPctLower = 0.25; InpMaxTradesDay = 99; InpNoLossLock = "true"; InpMaxPositions = 2 }
+  ALL3_ADD4   = @{ InpV61 = "true"; InpCONT = "true"; InpEXH = "true"; InpLeaveOpen = "true"; InpRiskPctLower = 0.25; InpMaxTradesDay = 99; InpNoLossLock = "true"; InpMaxPositions = 4 }
   # round 2 (train first): handover queued tests + Brad Goh killzones on the best candidates
   V61_KZ   = @{ InpV61 = "true"; InpKillzonesOnly = "true" }
   V61_ST   = @{ InpV61 = "true"; InpV61Strict = "true" }
