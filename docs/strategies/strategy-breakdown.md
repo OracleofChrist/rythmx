@@ -136,3 +136,18 @@ fair value gap the other way -> limit at its edge until 11:00; stop behind the g
 - But 64% of armed zones are broken (an M1 candle closes through the M15 zone) and the trades that do fill lose about -0.12R each.
 - On M1 the nearest opposing swing is almost always under 1.5R, so his own target rule cannot be used at this size.
 - Not run on the holdout: it failed on training, and the holdout stays untouched for a candidate that passes.
+
+## Brad Goh on forex (EURUSD.m, GBPUSD.m), training Jan 2025-Jun 2026
+| Pair | Version | Setups | Trades | Win % | Avg R | PF | Drawdown |
+|---|---|---|---|---|---|---|---|
+| EURUSD | Intraday, his target | 11 | 0 (all blocked: target < 1.5R) | - | - | - | 0% |
+| EURUSD | Intraday, fixed 2R | 18 | 9 | 33% | +0.13 | 1.20 | 2.6% |
+| EURUSD | Scalper, fixed 2R | 211 | 112 | 21% | -0.11 | 0.85 | 9.8% |
+| EURUSD | Scalper, all days | 360 | 181 | 18% | -0.24 | 0.68 | 23.0% |
+| GBPUSD | Intraday, his target | 13 | 0 (all blocked) | - | - | - | 0% |
+| GBPUSD | Intraday, fixed 2R | 25 | 16 | 13% | -0.58 | 0.32 | 4.8% |
+| GBPUSD | Scalper, fixed 2R | 180 | 98 | 17% | -0.34 | 0.55 | 17.9% |
+| GBPUSD | Scalper, all days | 308 | 152 | 20% | -0.25 | 0.67 | 20.1% |
+
+- Forex does not fix it: his own nearest-swing target is under 1.5R almost every time, and the scalper loses on both pairs.
+- EURUSD intraday 2R is positive but only 9 trades in 18 months: far too few to judge (60 needed). Holdout not used.
