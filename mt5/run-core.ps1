@@ -37,6 +37,8 @@ $runs = [ordered]@{
   TCEX_OPEN= @{ InpTCEX = "true"; InpLeaveOpen = "true" }
   V61_OPEN_NOCAP = @{ InpV61 = "true"; InpLeaveOpen = "true"; InpMaxTradesDay = 99; InpNoLossLock = "true" }
   V61_NOCAP      = @{ InpV61 = "true"; InpMaxTradesDay = 99; InpNoLossLock = "true" }
+  V61_OPEN_R30 = @{ InpV61 = "true"; InpLeaveOpen = "true"; InpRiskPctLower = 0.30 }
+  V61_OPEN_R25 = @{ InpV61 = "true"; InpLeaveOpen = "true"; InpRiskPctLower = 0.25 }
   # round 2 (train first): handover queued tests + Brad Goh killzones on the best candidates
   V61_KZ   = @{ InpV61 = "true"; InpKillzonesOnly = "true" }
   V61_ST   = @{ InpV61 = "true"; InpV61Strict = "true" }

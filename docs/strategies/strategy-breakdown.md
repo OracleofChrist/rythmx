@@ -205,3 +205,19 @@ Test only: the net-R gate is skipped and no take-profit is set; every trade logs
   TCE combo ~0.9, BG intraday ~0.1-0.2.
 - Gold V6.1 with no daily cap and no "two losses = done" (test only): left open 301 trades, +0.26R, PF 1.35,
   DD 10.3%; fixed 3R 295 trades, +0.06R, PF 1.06, DD 17.4%.
+
+## Focus strategy (owner 7 Dec 2026): V6.1 on gold, trades left open, 0.25% risk
+Same rules as V6.1; no take-profit (exit at the stop or 16:55 New York); risk 0.25% per trade (lower than the
+rulebook 0.5%; everything else as the rulebook).
+
+| Period | Data | Trades | Win % | Avg R | PF | Drawdown | 5.8 check |
+|---|---|---|---|---|---|---|---|
+| Training Jan 2025-Jun 2026 | 1-min OHLC | 298 | 29% | +0.24 | 1.36 | 4.7% | PASS |
+| Holdout Jul-Nov 2026 (used once) | real ticks | 92 | 20% | +0.17 | 1.26 | 4.0% | FAIL (PF < 1.3) |
+| Earlier, Jan 2023-Dec 2024 (never used) | 1-min OHLC | 472 | 43% | +0.05 | 1.13 | 3.2% | FAIL |
+
+- Positive in all three periods, but the holdout misses the PF bar (1.26 vs 1.3) and 2023-24 is weak.
+- The holdout is now used; any change made from here must be judged on new data (forward test), not on it again.
+- 0.5% risk gave the same R but a 10.3% drawdown in training; 0.30% gave 6.3%.
+- Known defect still in: the stop falls back to a fixed $10 on most trades; in 2023-24 gold was ~$2,000, so $10
+  was a much wider stop in % terms. A stop sized to volatility (ATR) would treat all periods alike.

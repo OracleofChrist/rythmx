@@ -35,6 +35,7 @@ input bool InpTCEX = false;  // TCE combo: Madam TCE H1 flip+trendline zone (WHE
 
 input group "Rulebook (rulebook.json) - never loosened by a strategy"
 input ENUM_RX_MODE InpRiskMode         = MODE_DEFAULT;
+input double       InpRiskPctLower     = 0;     // optional LOWER risk % per trade (can never raise the rulebook risk)
 input double       InpMinRR            = 1.5;   // minimum net reward-to-risk
 input double       InpTargetR          = 2.0;   // fixed target, net R (Brad Goh beginner 2R; TEST PARAM)
 input double       InpCommissionPerLot = 7.0;   // round-turn commission per lot
@@ -212,7 +213,7 @@ bool InWin(int m, int a, int b) { if(a <= b) return (m >= a && m < b); return (m
 //====================================================================
 //  Rulebook
 //====================================================================
-double RiskPct()      { return (InpRiskMode == MODE_COMPETITION ? 1.0 : 0.5); }
+double RiskPct()      { double r = (InpRiskMode == MODE_COMPETITION ? 1.0 : 0.5); return (InpRiskPctLower > 0 ? MathMin(r, InpRiskPctLower) : r); }
 double RiskCapPct()   { return (InpRiskMode == MODE_COMPETITION ? 2.0 : 1.0); }
 double DailyStopPct() { return (InpRiskMode == MODE_COMPETITION ? 4.0 : 2.0); }
 int    MaxTrades()    { if(InpMaxTradesDay > 0) return InpMaxTradesDay; return (InpRiskMode == MODE_COMPETITION ? 5 : 3); }
