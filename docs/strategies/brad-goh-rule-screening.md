@@ -140,6 +140,26 @@ His claimed results are marketing, not evidence. Two outside backtests of his si
 | K15 | Fix-it rules: high win rate but low R -> stop exiting early; low win rate but high R -> A+ only | Ep27 T | P | | |
 | K16 | Keep the same risk through losing streaks; 10 losses in a row does not prove the plan is broken | Ep32 T | Y | Yes | |
 
+## L. The 7 missing episodes (6, 11, 12, 14, 16, 17, 19), real transcripts read 7 Dec 2026
+| # | Rule | Src | Robot | Now | Your call |
+|---|---|---|---|---|---|
+| L1 | **Ep17 plan**: 4H trend -> 4H swing range from the last break -> Fibonacci 0/0.5/1, sell only premium, buy only discount | Ep17 T | Y | Yes (RYTHMX_Core BG) | |
+| L2 | Point of interest = 4H zone in the range (whole consolidation or the pivot candle); prefer the most extreme; drop zones near 50% or already broken | Ep17 T | Y | Yes | |
+| L3 | Don't look at lower timeframes until a 4H zone is touched; entry on 15M (1H as middle step) | Ep17 T, Ep11 T | Y | Yes | |
+| L4 | Trigger = liquidity sweep (ideally two highs/lows) + market shift (break of the last lower high / higher low) | Ep17 T | Y | Yes | |
+| L5 | Aggressive: enter on the candle after the sweep. Conservative: limit in the 15M zone that caused the shift | Ep17 T | Y | Yes (conservative) | |
+| L6 | Stop a few pips beyond the entry zone or swing; target the nearest opposing 15M zone/low; set and forget (no partials, no moving the stop) | Ep17 T | Y | Yes | |
+| L7 | Killzones in New York time: Asia 20:00-00:00, **London 02:00-05:00 (his main one)**, New York 07:00-10:00, London close 10:00-12:00 | Ep12 T | Y | Yes | |
+| L8 | If the daily trend is up, London often sweeps the Asia high... (sweeps the Asia side against the trend first) | Ep12 T | P | ASW | |
+| L9 | One session only; no trigger in the window = no trade | Ep12 T | Y | Yes | |
+| L10 | Flip zone valid only if: the opposing zone failed + a candle closes beyond the reaction point + structure breaks | Ep14 T | Y | | |
+| L11 | Timeframe sets: day trader 4H/15M/5M; scalper 1H/5M/1M; when unsure follow the higher timeframe | Ep11 T | Y | Yes | |
+| L12 | Candles: body > previous = momentum; doji = indecision only, judge by the next candle; engulfing/morning star only with trend + location | Ep6 T | Y | | |
+| L13 | Don't trade: middle of nowhere, slow choppy range, **Mondays and Fridays**, **all of December**, last trading day of the month, around news (15-30 min after) | Ep19 T | Y | Yes (Mon/Fri, Dec) | |
+| L14 | After 5-10 losses in a row: stop about a week and review | Ep19 T | Y | | |
+| L15 | Plan = conditions, valid/invalid setup, stop, target, when to stay out; every checklist box ticked or no trade | Ep16 T | P | Yes | |
+| L16 | Never stated anywhere: risk %, stop buffer in pips, exact swing definition, breakeven (he uses none) | - | - | our choice | |
+
 ## J. Older / different methods (not his main ICT-style teaching)
 | # | Rule | Src | Robot | Your call |
 |---|---|---|---|---|
@@ -153,10 +173,8 @@ His claimed results are marketing, not evidence. Two outside backtests of his si
 4. London window (H1)
 5. At least 2R (G5)
 
-## Gaps: episodes we could not read
-Ep 6 candles, 11 top-down, 12 killzones, 14 flip zones ("3 rules of a valid flip zone"), 16 trading plan,
-17 full trading plan + daily routine (most important), 19 when not to trade. Their content needs the
-YouTube transcript panel (it works with "Reject all" on the cookie wall; Ep 26-33 were read that way).
+## Coverage
+All 34 episodes (0-33) are now covered. Real transcripts: 6, 11, 12, 14-22, 25-33. AI summaries only: 0-5, 7-10, 13, 23, 24.
 Ep 33 has no trading rules. Breakeven/partials appear only as options (K3, K12), never as a fixed rule.
 
 ## Evidence warning

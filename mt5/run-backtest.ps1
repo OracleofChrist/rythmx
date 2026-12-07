@@ -48,5 +48,5 @@ Visual=0
 "@ | Set-Content -Path $ini -Encoding Unicode
 
 $start = Get-Date
-Start-Process -FilePath $Terminal -ArgumentList "/config:`"$ini`"" -Wait
+Start-Process -FilePath $Terminal -ArgumentList "/config:`"$ini`"" -WindowStyle Minimized -Wait
 "Finished in {0:n0} s. Report: {1}" -f ((Get-Date) - $start).TotalSeconds, (Join-Path $DataDir "$reportRel.htm")

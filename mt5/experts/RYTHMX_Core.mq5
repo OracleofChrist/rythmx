@@ -40,6 +40,7 @@ input double       InpCommissionPerLot = 7.0;   // round-turn commission per lot
 input int          InpSlippagePoints   = 10;
 input int          InpMaxSpreadPoints  = 0;     // 0 = off
 input int          InpCooldownMin      = 10;    // Brad Goh Ep22: no new trade for N minutes after a loss
+input bool         InpKillzonesOnly    = false; // all strategies: entries only in London 02-05 NY and New York 07-10 NY (Ep12)
 
 input group "Shared test parameters (TEST PARAM - freeze on training data)"
 input int    InpSwingBars    = 3;     // pivot bars each side (higher TFs)
@@ -74,6 +75,7 @@ input double InpV61MinStop    = 5.0;  // 50 pips
 input double InpV61MaxStop    = 15.0; // 150 pips
 input double InpV61FallStop   = 10.0; // 100-pip fallback
 input double InpV61TargetR    = 3.0;  // single final target (partials stay research-only)
+input bool   InpV61Strict     = false; // handover queued test: H1 and M15 must AGREE (not just not conflict)
 
 input group "Opening range (ORB)"
 input int    InpOrbAnchor     = 2;    // 0 London 08:00 local, 1 New York 09:30 local, 2 both
@@ -256,6 +258,8 @@ bool Place(int sid, int d, bool market, double entry, double sl, double tpR, dou
   {
    st_signals[sid]++;
    string gate;
+   if(InpKillzonesOnly) { int nm = MinOfDay(NyTime(UtcNow()));
+      if(!InWin(nm, 120, 300) && !InWin(nm, 420, 600)) { st_blocked[sid]++; Log(sid, "BLOCK", d, "outside the killzones"); return false; } }
    if(!RulebookOK(gate)) { st_blocked[sid]++; Log(sid, "BLOCK", d, gate); return false; }
    double ask = SymbolInfoDouble(_Symbol, SYMBOL_ASK), bid = SymbolInfoDouble(_Symbol, SYMBOL_BID);
    if(market) entry = (d > 0 ? ask : bid);
@@ -499,6 +503,7 @@ void StepV61()
       int b1 = Bias(PERIOD_H1), b15 = Bias(PERIOD_M15);
       int d = (b1 != 0 ? b1 : b15);
       if(b1 != 0 && b15 != 0 && b1 != b15) d = 0;                          // H1 and M15 conflict
+      if(InpV61Strict && b1 != b15) d = 0;
       if(v6.st != 0)
         {
          // a close through the zone kills it; expiry after 120 min

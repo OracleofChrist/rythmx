@@ -24,6 +24,15 @@ $runs = [ordered]@{
   ORB      = @{ InpORB = "true" }
   ASW      = @{ InpASW = "true" }
   SB       = @{ InpSB = "true" }
+  # round 2 (train first): handover queued tests + Brad Goh killzones on the best candidates
+  V61_KZ   = @{ InpV61 = "true"; InpKillzonesOnly = "true" }
+  V61_ST   = @{ InpV61 = "true"; InpV61Strict = "true" }
+  V61_ST_KZ= @{ InpV61 = "true"; InpV61Strict = "true"; InpKillzonesOnly = "true" }
+  V61_2R   = @{ InpV61 = "true"; InpV61TargetR = 2.0 }
+  CAL_KZ   = @{ InpCAL = "true"; InpKillzonesOnly = "true" }
+  ORB_KZ   = @{ InpORB = "true"; InpKillzonesOnly = "true" }
+  SB_ALL   = @{ InpSB = "true"; InpSbBias = "false" }
+  ALL_KZ   = @{ InpCAL = "true"; InpV61 = "true"; InpORB = "true"; InpSB = "true"; InpKillzonesOnly = "true" }
 }
 if ($Only.Count -gt 0) { foreach ($k in @($runs.Keys)) { if ($Only -notcontains $k) { $runs.Remove($k) } } }
 $per = @(
