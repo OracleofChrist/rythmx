@@ -38,6 +38,8 @@ input bool InpTCEX = false;  // TCE combo: Madam TCE H1 flip+trendline zone (WHE
 
 input group "Rulebook (rulebook.json) - never loosened by a strategy"
 input ENUM_RX_MODE InpRiskMode         = MODE_DEFAULT;
+input double       InpRiskMoney        = 0;     // OWNER: money you accept to lose on ONE setup (account currency; 0 = use the risk %).
+                                                    // With layering this is the WHOLE basket (first + every layer, stop hit). Never above the 1% hard cap.
 input double       InpRiskPctLower     = 0;     // optional LOWER risk % per trade (can never raise the rulebook risk)
 input double       InpMinRR            = 1.5;   // minimum net reward-to-risk
 input double       InpTargetR          = 2.0;   // fixed target, net R (Brad Goh beginner 2R; TEST PARAM)
@@ -61,7 +63,10 @@ input double       InpLyPips           = 0;     // add a layer every N pips AGAI
 input int          InpLyMax            = 5;     // most positions in the basket (first + layers)
 input double       InpLyBEPips         = 0;     // price N pips past the FIRST entry -> every stop to the first entry (0 = off)
 input bool         InpLyBEOnlyLayered  = false; // breakeven only if at least one layer filled
-input bool         InpLyCut            = true;  // after layers, price back to the first entry, then back to layer 1 -> close all  // gold: 1 pip = 0.10   // ...only if every open trade is at least this many R in profit (never add to losers) // TEST ONLY: no "two losses = done for the day"  // HHMM New York: leave-open trades closed here
+input bool         InpLyCut            = true;
+input bool         InpLyFirstFull      = false; // owner option 3: first entry at FULL risk, layers ON TOP (worst case above the risk %)
+input double       InpLyLayerFrac      = 0.5;   // ...each layer = this x the first entry's lots
+input double       InpLyMaxTotalPct    = 0.5;   // ...worst case of the whole basket (all layers + stop) never above this % (rulebook 0.5%)  // after layers, price back to the first entry, then back to layer 1 -> close all  // gold: 1 pip = 0.10   // ...only if every open trade is at least this many R in profit (never add to losers) // TEST ONLY: no "two losses = done for the day"  // HHMM New York: leave-open trades closed here
 input bool         InpKillzonesOnly    = false; // all strategies: entries only in London 02-05 NY and New York 07-10 NY (Ep12)
 
 input group "Shared test parameters (TEST PARAM - freeze on training data)"
@@ -168,7 +173,7 @@ double   g_invalid = 0, g_riskMoney = 0, g_entry = 0, g_sl = 0, g_tp = 0, g_lots
 // add-on trades (reconfirmation), only when InpMaxPositions > 1
 #define MAXADD 8
 ulong ad_pid[MAXADD]; int ad_sid[MAXADD], ad_dir[MAXADD]; double ad_risk[MAXADD], ad_entry[MAXADD], ad_sl[MAXADD], ad_best[MAXADD];
-int g_lyPlan = 1, g_lyN = 0; bool g_lyRec = false, g_lyBE = false; double g_lyLots = 0; datetime g_lyStart = 0;
+double g_lyWorst = 0; int g_lyPlan = 1, g_lyN = 0; bool g_lyRec = false, g_lyBE = false; double g_lyLots = 0; datetime g_lyStart = 0;
 datetime ad_flat[MAXADD]; int ad_n = 0; bool g_addMode = false; bool ad_tp1[MAXADD]; bool g_tp1 = false;
 int AdFind(ulong pid) { for(int i = 0; i < ad_n; i++) if(ad_pid[i] == pid) return i; return -1; }
 void AdRemove(int i) { for(int j = i; j < ad_n - 1; j++) { ad_pid[j] = ad_pid[j+1]; ad_sid[j] = ad_sid[j+1]; ad_dir[j] = ad_dir[j+1]; ad_risk[j] = ad_risk[j+1];
@@ -331,7 +336,7 @@ bool Place(int sid, int d, bool market, double entry, double sl, double tpR, dou
    if(InpLeaveOpen)
      { int fm = (InpOpenFlatNy / 100) * 60 + InpOpenFlatNy % 100, mins = fm - MinOfDay(NyTime(UtcNow())); if(mins <= 0) mins += 1440;
        datetime fl = UtcNow() + mins * 60; if(flat == 0 || fl < flat) flat = fl; tp = 0; }
-   double eq = AccountInfoDouble(ACCOUNT_EQUITY), riskMon = eq * RiskPct() / 100.0;
+   double eq = AccountInfoDouble(ACCOUNT_EQUITY), riskMon = (InpRiskMoney > 0 ? InpRiskMoney : eq * RiskPct() / 100.0);
    double lossLot = risk * vpp + InpCommissionPerLot;
    double step = SymbolInfoDouble(_Symbol, SYMBOL_VOLUME_STEP), minL = SymbolInfoDouble(_Symbol, SYMBOL_VOLUME_MIN), maxL = SymbolInfoDouble(_Symbol, SYMBOL_VOLUME_MAX);
    if(lossLot <= 0 || step <= 0) return false;
@@ -339,9 +344,27 @@ bool Place(int sid, int d, bool market, double entry, double sl, double tpR, dou
    int lyPlan = 1; double ld = InpLyPips * InpPipSize;
    if(InpLyPips > 0 && !g_addMode)                                           // split the SAME risk across first + layers
      { lyPlan = MathMax(1, MathMin(InpLyMax, 1 + (int)MathFloor((risk - 1e-9) / ld)));
-       double sumLoss = 0; for(int k = 0; k < lyPlan; k++) sumLoss += (risk - k * ld) * vpp + InpCommissionPerLot;
-       lots = MathMin(maxL, MathFloor(riskMon / sumLoss / step) * step); lossLot = sumLoss; }
-   if(lots < minL) { st_blocked[sid]++; Log(sid, "BLOCK", d, "stop too wide for the minimum lot"); return false; }
+       if(InpLyFirstFull && InpRiskMoney > 0)                                // size first + layers so the WHOLE basket loses at most InpRiskMoney
+         { int got = 0; double gl = 0, gll = 0, gw = 0;
+           for(int plan = lyPlan; plan >= 1 && got == 0; plan--)
+             { double layLoss = 0; for(int k = 1; k < plan; k++) layLoss += (risk - k * ld) * vpp + InpCommissionPerLot;
+               double l1 = MathMin(maxL, MathFloor(riskMon / (lossLot + InpLyLayerFrac * layLoss) / step) * step);
+               double l2 = MathFloor(l1 * InpLyLayerFrac / step) * step;
+               if(l1 >= minL && (plan == 1 || l2 >= minL)) { got = plan; gl = l1; gll = l2; gw = l1 * lossLot + l2 * layLoss; } }
+           if(got == 0) { st_blocked[sid]++; Log(sid, "BLOCK", d, StringFormat("amount %.2f too small for the minimum lot with this stop: setup left", riskMon)); return false; }
+           lots = gl; lyPlan = got; g_lyLots = gll; g_lyWorst = gw;
+           if(gw > eq * RiskCapPct() / 100.0 + 1e-6) { st_blocked[sid]++; Log(sid, "BLOCK", d, StringFormat("amount %.2f is above the %.1f%% hard cap: setup left", gw, RiskCapPct())); return false; }
+           Log(sid, "SIZE", d, StringFormat("amount %.2f: first %.2f lots + %d layers of %.2f lots, worst case %.2f", riskMon, gl, got - 1, gll, gw)); }
+       else if(InpLyFirstFull)
+         { double ll = MathFloor(lots * InpLyLayerFrac / step) * step; double worst = lots * lossLot;
+           int plan = 1; for(int k = 1; k < lyPlan && ll >= minL; k++)
+             { double add = ll * ((risk - k * ld) * vpp + InpCommissionPerLot);
+               if(worst + add > eq * InpLyMaxTotalPct / 100.0 + 1e-6) break; worst += add; plan++; }
+           lyPlan = plan; g_lyLots = ll; g_lyWorst = worst; }
+       else
+         { double sumLoss = 0; for(int k = 0; k < lyPlan; k++) sumLoss += (risk - k * ld) * vpp + InpCommissionPerLot;
+           lots = MathMin(maxL, MathFloor(riskMon / sumLoss / step) * step); lossLot = sumLoss; } }
+   if(lots < minL) { st_blocked[sid]++; Log(sid, "BLOCK", d, StringFormat("amount %.2f too small for the minimum lot with this stop: setup left", riskMon)); return false; }
    if(lots * lossLot > eq * RiskCapPct() / 100.0) { st_blocked[sid]++; Log(sid, "BLOCK", d, "risk above hard cap"); return false; }
    if(g_addMode)
      { double tot = g_riskMoney + lots * lossLot; for(int i = 0; i < ad_n; i++) tot += ad_risk[i];
@@ -362,7 +385,7 @@ bool Place(int sid, int d, bool market, double entry, double sl, double tpR, dou
    g_entry = entry; g_sl = sl; g_tp = tp; g_lots = lots;
    if(!ok) { Log(sid, "ERROR", d, "order rejected: " + trade.ResultRetcodeDescription()); return false; }
    g_sid = sid; g_dir = d; g_riskMoney = lots * lossLot; g_flatUtc = flat;
-   g_lyPlan = lyPlan; g_lyN = 0; g_lyRec = false; g_lyBE = false; g_lyLots = lots;
+   g_lyPlan = lyPlan; g_lyN = 0; g_lyRec = false; g_lyBE = false; if(!(InpLyPips > 0 && InpLyFirstFull)) g_lyLots = lots;   // R = first entry's risk when first is full
    if(market) { g_open = true; g_pending = false; }
    else { g_pending = true; g_ticket = trade.ResultOrder(); g_pendExpiry = expiry; g_invalid = invalid; }
    Log(sid, (market ? "GO_MARKET" : "GO_LIMIT"), d, why);

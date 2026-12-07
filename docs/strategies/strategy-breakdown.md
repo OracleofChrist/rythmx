@@ -331,3 +331,31 @@ to layer 1 -> close all ("cut"). Price N pips past E -> every stop to E (locks t
 - Layering lowers drawdown and wins more often, but each basket earns less: the winners that run far rarely fill a
   layer, so they carry only about a third of the size. Best layered version on both periods: BE at 50 pips only
   when a layer filled (+0.07R / +0.06R); still below the base in 2025-26 and above it in 2023-24.
+
+### Option 3 (owner): first entry at FULL risk, smaller layers on top
+First entry = 0.25%; each layer = 0.5x (or 1x) the first entry's lots; the whole basket's worst case stays <= 0.5%.
+R here = the FIRST entry's risk (comparable with the no-layering base).
+
+| Version | Train: trades, avg R, PF, DD | 2023-24: trades, avg R, PF, DD |
+|---|---|---|
+| No layering (base) | 301, +0.26, 1.39, 4.7% | 478, +0.05, 1.12, 3.2% |
+| Half layers, BE 50 only if layered, cut | 314, +0.15, 1.28, 6.5% | 504, +0.08, 1.18, 3.7% |
+| Full-size layers, same | 318, +0.11, 1.18, 7.5% | 504, +0.11, 1.20, 4.3% |
+| Half layers, cut, no BE | 310, +0.12, 1.19, 6.5% | 497, +0.06, 1.12, 4.1% |
+| Half layers, BE 50, no cut | 323, +0.15, 1.31, 6.9% | 525, +0.05, 1.13, 3.2% |
+
+- Option 3 keeps more of the big winners than the split-risk version and is the most even across both periods,
+  but 2025-26 is still below the no-layering base and drawdown goes over 6%.
+
+## Money-at-risk input (owner 7 Dec 2026): `InpRiskMoney`
+The owner types the money they accept to lose on one setup. The EA sizes the first entry and the layers so the
+whole basket (every layer filled, stop hit) loses at most that amount; it drops layers if they do not fit, and
+leaves the setup (logs "too small for the minimum lot") if even one minimum lot does not fit. Capped by the 1% hard cap.
+Gold, $10 stop, $10,000 test account, half-size layers every 40 pips (train):
+
+| Amount | How the EA sized most setups | Trades | PF | DD |
+|---|---|---|---|---|
+| $50 | first 0.03 lots + 2 layers of 0.01 (worst case avg $39.6, max $49.8) | 318 | 1.23 | 9.5% |
+| $25 | first 0.02 lots, no layer fits (max $24.9) | 301 | 1.40 | 4.5% |
+| $12 | first 0.01 lots, no layer; 8 setups left | 298 | 1.31 | 2.5% |
+| $5 | every setup left: below one minimum lot with a $10 stop | 0 | - | - |

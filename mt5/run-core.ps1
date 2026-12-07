@@ -74,6 +74,10 @@ $runs = [ordered]@{
   LY_BE50     = @{ InpV61 = "true"; InpLeaveOpen = "true"; InpRiskPctLower = 0.25; InpMaxTradesDay = 99; InpNoLossLock = "true"; InpLyPips = 40; InpLyBEPips = 50 }
   LY_BE50_LO  = @{ InpV61 = "true"; InpLeaveOpen = "true"; InpRiskPctLower = 0.25; InpMaxTradesDay = 99; InpNoLossLock = "true"; InpLyPips = 40; InpLyBEPips = 50; InpLyBEOnlyLayered = "true" }
   LY_BE50_NOCUT = @{ InpV61 = "true"; InpLeaveOpen = "true"; InpRiskPctLower = 0.25; InpMaxTradesDay = 99; InpNoLossLock = "true"; InpLyPips = 40; InpLyBEPips = 50; InpLyCut = "false" }
+  LYF_H_BE50LO = @{ InpV61 = "true"; InpLeaveOpen = "true"; InpRiskPctLower = 0.25; InpMaxTradesDay = 99; InpNoLossLock = "true"; InpLyPips = 40; InpLyFirstFull = "true"; InpLyLayerFrac = 0.5; InpLyBEPips = 50; InpLyBEOnlyLayered = "true" }
+  LYF_F_BE50LO = @{ InpV61 = "true"; InpLeaveOpen = "true"; InpRiskPctLower = 0.25; InpMaxTradesDay = 99; InpNoLossLock = "true"; InpLyPips = 40; InpLyFirstFull = "true"; InpLyLayerFrac = 1.0; InpLyBEPips = 50; InpLyBEOnlyLayered = "true" }
+  LYF_H_NOBE   = @{ InpV61 = "true"; InpLeaveOpen = "true"; InpRiskPctLower = 0.25; InpMaxTradesDay = 99; InpNoLossLock = "true"; InpLyPips = 40; InpLyFirstFull = "true"; InpLyLayerFrac = 0.5 }
+  LYF_H_BE50NC = @{ InpV61 = "true"; InpLeaveOpen = "true"; InpRiskPctLower = 0.25; InpMaxTradesDay = 99; InpNoLossLock = "true"; InpLyPips = 40; InpLyFirstFull = "true"; InpLyLayerFrac = 0.5; InpLyBEPips = 50; InpLyCut = "false" }
   # round 2 (train first): handover queued tests + Brad Goh killzones on the best candidates
   V61_KZ   = @{ InpV61 = "true"; InpKillzonesOnly = "true" }
   V61_ST   = @{ InpV61 = "true"; InpV61Strict = "true" }
