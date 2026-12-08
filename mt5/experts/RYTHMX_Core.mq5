@@ -126,6 +126,10 @@ input int    InpV61StopMode   = 0;     // stop: 0 original (M1 swing, $5-15 else
 input double InpV61AtrK      = 1.0;   // volatility multiple for stop modes 5 and 6
 input double InpV61VolMin      = 0;     // EDGE FILTER (8 Dec 2026): only enter when ATR(14) H1 / ATR(100) H1 >= this (gold moving faster than usual); 0 = off
 input int    InpV61LastHourUtc = 24;   // EDGE FILTER (8 Dec 2026): only enter before this UTC hour (13 = Asia + London); 24 = off
+input int    InpV61Levels     = 1;     // MORE ENTRY LEVELS (owner 8 Dec 2026): watch up to N M5 swing levels at once (1 = original: only the last swing, one zone at a time)
+input int    InpV61Htf        = 0;     // HIGHER-TF LEVELS (owner 8 Dec 2026): also watch the last swing of 1 = M15, 2 = M15 + H1 when an M5 close breaks it
+input bool   InpV61HtfConfirm = false; // only take an M5 swing break when the same M5 close also breaks the last M15 or H1 swing
+input bool   InpEdgeAll       = false; // apply the two edge filters above to EVERY strategy (CONT, EXH, ...), not only V61
 input bool   InpV61FeatLog    = false; // RESEARCH: log a FEAT line (market context) at every V61 entry signal
 input bool   InpV61Strict     = false; // handover queued test: H1 and M15 must AGREE (not just not conflict)
 
@@ -323,6 +327,11 @@ bool Place(int sid, int d, bool market, double entry, double sl, double tpR, dou
   {
    st_signals[sid]++;
    string gate;
+   if(InpEdgeAll && sid != S_V61)
+     { MqlDateTime tu; TimeToStruct(UtcNow(), tu);
+       if(tu.hour >= InpV61LastHourUtc) { st_blocked[sid]++; Log(sid, "BLOCK", d, "edge filter: too late in the day"); return false; }
+       if(InpV61VolMin > 0) { MqlRates hv[]; int nv = Bars_(PERIOD_H1, 120, hv); double a14 = Atr(hv, nv, 14), a100 = Atr(hv, nv, 100);
+          if(a100 <= 0 || a14 / a100 < InpV61VolMin) { st_blocked[sid]++; Log(sid, "BLOCK", d, "edge filter: market too quiet"); return false; } } }
    g_addMode = false;
    if(InpMaxPositions > 1 && market && g_open && !g_pending && d == g_dir && 1 + ad_n < MathMin(InpMaxPositions, MAXADD + 1))
      { double px = (d > 0 ? SymbolInfoDouble(_Symbol, SYMBOL_BID) : SymbolInfoDouble(_Symbol, SYMBOL_ASK));
@@ -744,6 +753,11 @@ void StepTCEX()
 //====================================================================
 struct V61State { int st; int d; double lvl, org, retExt; datetime made, left, retestUntil; bool hasLeft; };
 V61State v6; datetime v6_lastM5 = 0, v6_usedPiv = 0;
+#define V6MAX 8
+V61State v6z[V6MAX]; int v6n = 0; datetime v6_used[64]; int v6_usedN = 0;
+bool V6Used(datetime t) { for(int i = 0; i < MathMin(v6_usedN, 64); i++) if(v6_used[i] == t) return true; return false; }
+void V6Use(datetime t)  { v6_used[v6_usedN % 64] = t; v6_usedN++; }
+void V6Compact()        { int k = 0; for(int i = 0; i < v6n; i++) if(v6z[i].st != 0) { if(k != i) v6z[k] = v6z[i]; k++; } v6n = k; }
 
 // RESEARCH: market context at a V61 entry, direction-signed (+ = in favour of the trade). ';'-separated k=v.
 string V61Feat(int d, double ent, double sl, bool engulf)
@@ -777,38 +791,69 @@ void StepV61()
       int d = (b1 != 0 ? b1 : b15);
       if(b1 != 0 && b15 != 0 && b1 != b15) d = 0;                          // H1 and M15 conflict
       if(InpV61Strict && b1 != b15) d = 0;
-      if(v6.st != 0)
+      // a close through a zone kills it; expiry after InpV61ExpiryMin
+      for(int i = 0; i < v6n; i++)
+         if(Beyond(v6z[i].lvl - v6z[i].d * InpV61ZoneHalf, b.close, v6z[i].d) || UtcNow() - v6z[i].made > InpV61ExpiryMin * 60) v6z[i].st = 0;
+      V6Compact();
+      int maxZ = MathMax(1, MathMin(InpV61Levels, V6MAX));
+      // higher-timeframe swings: is the last M15 / H1 swing freshly broken by this M5 close?
+      bool htfBroke = false; double htfLvl[2]; datetime htfT[2]; bool htfNew[2] = {false, false};
+      if(d != 0 && (InpV61Htf > 0 || InpV61HtfConfirm))
+        for(int t = 0; t < 2; t++)
+          { MqlRates hr[]; int nh = Bars_(t == 0 ? PERIOD_M15 : PERIOD_H1, 150, hr); if(nh < 20) continue;
+            int hp = LastPiv(hr, nh, InpSwingBars, d > 0, nh); if(hp < 0) continue;
+            htfLvl[t] = (d > 0 ? hr[hp].high : hr[hp].low); htfT[t] = hr[hp].time + 1 + t;   // +1/+2: own key, never an M5 bar time
+            if(Beyond(b.close, htfLvl[t], d) && !Beyond(e[n-2].close, htfLvl[t], d)) { htfBroke = true; htfNew[t] = true; } }
+      if(InpV61HtfConfirm && !htfBroke) maxZ = 0;                            // M5 break without a higher-TF break: no new M5 zone
+      if(d != 0 && v6n < maxZ)
         {
-         // a close through the zone kills it; expiry after 120 min
-         if(Beyond(v6.lvl - v6.d * InpV61ZoneHalf, b.close, v6.d) || UtcNow() - v6.made > InpV61ExpiryMin * 60) { v6.st = 0; }
+         int before = n - 1;
+         for(int lv = 0; lv < maxZ && v6n < maxZ; lv++)                     // lv 0 = the last swing (original); then older swings
+           {
+            int ip = LastPiv(e, n, InpSwingBars, d > 0, before); if(ip < 0) break; before = ip;
+            bool used = (maxZ == 1 ? e[ip].time == v6_usedPiv : V6Used(e[ip].time));
+            if(used) continue;
+            double lvl = (d > 0 ? e[ip].high : e[ip].low);
+            if(Beyond(b.close, lvl, d) && !Beyond(e[n-2].close, lvl, d))
+              { V61State z; z.st = 1; z.d = d; z.lvl = lvl; z.made = UtcNow(); z.hasLeft = false; z.retExt = 0; z.left = 0; z.retestUntil = 0;
+                int io = LastPiv(e, n, InpSwingBars, d < 0, n - 1); z.org = (io >= 0 ? Adv(e[io], d) : 0);   // M5 swing the break started from
+                v6z[v6n++] = z; v6_usedPiv = e[ip].time; V6Use(e[ip].time);
+                Log(S_V61, "POI", d, (lv == 0 ? "M5 close beyond the last M5 swing" : StringFormat("M5 close beyond an older M5 swing (level %d)", lv + 1))); }
+           }
         }
-      if(v6.st == 0 && d != 0)
-        {
-         int ip = LastPiv(e, n, InpSwingBars, d > 0, n - 1);
-         if(ip >= 0 && e[ip].time != v6_usedPiv)
-           { double lvl = (d > 0 ? e[ip].high : e[ip].low);
-             if(Beyond(b.close, lvl, d) && !Beyond(e[n-2].close, lvl, d))
-               { v6.st = 1; v6.d = d; v6.lvl = lvl; v6.made = UtcNow(); v6.hasLeft = false; v6_usedPiv = e[ip].time; v6.retExt = 0;
-                 int io = LastPiv(e, n, InpSwingBars, d < 0, n - 1); v6.org = (io >= 0 ? Adv(e[io], d) : 0);   // M5 swing the break started from
-                 Log(S_V61, "POI", d, "M5 close beyond the last M5 swing"); } }
-        }
+      if(d != 0 && InpV61Htf > 0)
+        for(int t = 0; t < MathMin(InpV61Htf, 2) && v6n < V6MAX; t++)
+          { if(!htfNew[t] || V6Used(htfT[t])) continue;
+            bool dup = false; for(int i = 0; i < v6n; i++) if(MathAbs(v6z[i].lvl - htfLvl[t]) <= InpV61ZoneHalf) dup = true;
+            V6Use(htfT[t]); if(dup) continue;
+            V61State z; z.st = 1; z.d = d; z.lvl = htfLvl[t]; z.made = UtcNow(); z.hasLeft = false; z.retExt = 0; z.left = 0; z.retestUntil = 0;
+            int io = LastPiv(e, n, InpSwingBars, d < 0, n - 1); z.org = (io >= 0 ? Adv(e[io], d) : 0);
+            v6z[v6n++] = z;
+            Log(S_V61, "POI", d, (t == 0 ? "M5 close beyond the last M15 swing" : "M5 close beyond the last H1 swing")); }
       return;
      }
-   if(v6.st == 0) return;
-   MqlRates m[]; int n = Bars_(PERIOD_M1, 40, m); if(n < 20) return;
+   for(int i = 0; i < v6n; i++) { v6 = v6z[i]; bool fired = V61Zone(); v6z[i] = v6; if(fired) break; }
+   V6Compact();
+  }
+
+// one V61 zone on the new M1 bar (works on the global v6); true = an entry was attempted
+bool V61Zone()
+  {
+   if(v6.st == 0) return false;
+   MqlRates m[]; int n = Bars_(PERIOD_M1, 40, m); if(n < 20) return false;
    MqlRates b = m[n-1]; int d = v6.d; double zt = v6.lvl + InpV61ZoneHalf, zb = v6.lvl - InpV61ZoneHalf;
    bool inZone = (b.low <= zt && b.high >= zb);
-   if(!v6.hasLeft) { if(!inZone) { v6.hasLeft = true; v6.retestUntil = UtcNow() + InpV61RetestMin * 60; } return; }
-   if(UtcNow() > v6.retestUntil) { v6.st = 0; return; }
+   if(!v6.hasLeft) { if(!inZone) { v6.hasLeft = true; v6.retestUntil = UtcNow() + InpV61RetestMin * 60; } return false; }
+   if(UtcNow() > v6.retestUntil) { v6.st = 0; return false; }
    if(v6.retExt == 0 || Beyond(v6.retExt, Adv(b, d), d)) v6.retExt = Adv(b, d);   // most adverse price of the retest
-   if(!inZone) return;
+   if(!inZone) return false;
    // M1 confirmation: engulfing in direction, or close beyond the last M1 opposing swing
    MqlRates p = m[n-2];
    bool engulf = (d > 0 ? b.close > b.open && p.close < p.open && b.close >= p.open && b.open <= p.close
                         : b.close < b.open && p.close > p.open && b.close <= p.open && b.open >= p.close);
    int ip = LastPiv(m, n, InpLtfSwingBars, d > 0, n - 1);
    bool choch = (ip >= 0 && Beyond(b.close, (d > 0 ? m[ip].high : m[ip].low), d) && !Beyond(p.close, (d > 0 ? m[ip].high : m[ip].low), d));
-   if(!engulf && !choch) return;
+   if(!engulf && !choch) return false;
    int il = LastPiv(m, n, InpLtfSwingBars, d < 0, n);
    double ask = SymbolInfoDouble(_Symbol, SYMBOL_ASK), bid = SymbolInfoDouble(_Symbol, SYMBOL_BID), ent = (d > 0 ? ask : bid);
    double sl = (il >= 0 ? (d > 0 ? m[il].low : m[il].high) - d * InpV61StopBuf : ent - d * InpV61FallStop);
@@ -825,23 +870,24 @@ void StepV61()
       if(InpV61StopMode == 3) { inv = v6.org; sw = "M5 swing before the break"; }
       if(InpV61StopMode == 5 || InpV61StopMode == 6)
         { MqlRates h1[]; int nh = Bars_(PERIOD_H1, 30, h1); double va = (nh > 15 ? InpV61AtrK * Atr(h1, nh, 14) : 0);
-          if(va <= 0) { v6.st = 0; return; }
+          if(va <= 0) { v6.st = 0; return false; }
           if(InpV61StopMode == 6) { inv = ent - d * va; buf = 0; sw = StringFormat("%.2f x ATR(H1)", InpV61AtrK); }
           else { inv = v6.org; sw = "M5 swing before the break";
                  if(inv == 0 || d * (ent - (inv - d * buf)) < va) { inv = ent - d * va; buf = 0; sw = StringFormat("minimum %.2f x ATR(H1) (M5 swing too close)", InpV61AtrK); } } }
       if(InpV61StopMode == 4) { bool r = (retest != 0 && Beyond(edge, retest, d)); inv = (r ? retest : edge); sw = (r ? "widest: retest extreme" : "widest: zone far edge"); }
-      if(inv == 0 || !Beyond(ent, inv, d)) { v6.st = 0; Log(S_V61, "CANCEL", d, "invalidation area already crossed: " + sw); return; }
+      if(inv == 0 || !Beyond(ent, inv, d)) { v6.st = 0; Log(S_V61, "CANCEL", d, "invalidation area already crossed: " + sw); return false; }
       sl = inv - d * buf;
       sw = StringFormat("%s, %.2f away", sw, d * (ent - sl));
      }
    v6.st = 0;
    { MqlDateTime tu; TimeToStruct(UtcNow(), tu);
-     if(tu.hour >= InpV61LastHourUtc) { st_signals[S_V61]++; st_blocked[S_V61]++; Log(S_V61, "BLOCK", d, StringFormat("edge filter: after %02d:00 UTC", InpV61LastHourUtc)); return; }
+     if(tu.hour >= InpV61LastHourUtc) { st_signals[S_V61]++; st_blocked[S_V61]++; Log(S_V61, "BLOCK", d, StringFormat("edge filter: after %02d:00 UTC", InpV61LastHourUtc)); return false; }
      if(InpV61VolMin > 0)
        { MqlRates hv[]; int nv = Bars_(PERIOD_H1, 120, hv); double a14 = Atr(hv, nv, 14), a100 = Atr(hv, nv, 100);
-         if(a100 <= 0 || a14 / a100 < InpV61VolMin) { st_signals[S_V61]++; st_blocked[S_V61]++; Log(S_V61, "BLOCK", d, StringFormat("edge filter: gold too quiet (ATR ratio %.2f < %.2f)", (a100 > 0 ? a14 / a100 : 0), InpV61VolMin)); return; } } }
+         if(a100 <= 0 || a14 / a100 < InpV61VolMin) { st_signals[S_V61]++; st_blocked[S_V61]++; Log(S_V61, "BLOCK", d, StringFormat("edge filter: gold too quiet (ATR ratio %.2f < %.2f)", (a100 > 0 ? a14 / a100 : 0), InpV61VolMin)); return false; } } }
    if(InpV61FeatLog) Log(S_V61, "FEAT", d, V61Feat(d, ent, sl, engulf));
    Place(S_V61, d, true, 0, sl, InpV61TargetR, 0, 0, 0, (engulf ? "M1 engulfing in the M5 retest" : "M1 CHOCH in the M5 retest") + " | stop: " + sw);
+   return true;
   }
 
 //====================================================================

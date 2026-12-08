@@ -417,3 +417,30 @@ Holdout "FAIL" is only the 60-trade minimum (23 trades). First version positive 
 Cost: ~0.2 trades a day (about 1 a week), down from ~0.8. Small samples (23-120 trades per period); the
 2021-22 period was used for discovery too, so only the holdout is truly unseen. No profitability claim.
 Next: more trades with the same filter (add CONT add-ons / other symbols), forward-check new months.
+
+## More trades without losing the edge (8 Dec 2026)
+
+Owner: "not even 1 trade per day". All runs below use the edge filter (E = ATR ratio >= 1 + before 13:00 UTC) unless marked.
+Cells: trades, avg net R, PF. 2021-22 | 2023-24 | 2025-26 (train).
+
+| Idea | Run | 2021-22 | 2023-24 | 2025-26 |
+|---|---|---|---|---|
+| filter now | V61E | 117, +0.20, 1.44 | 108, +0.10, 1.20 | 80, +0.97, 2.44 |
+| 1 volatility only | V61E_V | 263, +0.10, 1.33 | 241, +0.02, 1.07 | 134, +0.57, 1.95 |
+| 2 several trades at once | E_MP3 | 156, +0.17, 1.36 | 147, +0.06, 1.11 | 93, +0.93, 2.38 |
+| 3 CONT add-ons (filtered) | E_CONTA | 129, +0.19, 1.38 | 127, +0.06, 1.11 | 100, +0.97, 2.37 |
+| 3b CONT standalone | E_CONTS | 248, +0.08, 1.08 | 246, -0.15, 0.72 | 216, +0.37, 1.44 |
+| longer retest wait | E_LONG | 124, +0.24, 1.53 | 103, +0.15, 1.29 | 82, +0.92, 2.35 |
+| 5 silver (scaled $ params) | XAG_E | 86, -0.38, 0.61 | 96, -0.41, 0.52 | 77, -0.29, 0.65 |
+| **4 three M5 levels** (`InpV61Levels=3`) | E_L3 | 159, +0.23, 1.52 | 152, +0.18, 1.35 | 119, +0.87, 2.15 |
+| 4 five M5 levels | E_L5 | 173, +0.22, 1.50 | 173, +0.18, 1.36 | 133, +0.71, 1.97 |
+| 4 no filter, three levels | L3 | 590, +0.02, 1.04 | 583, +0.10, 1.23 | 414, +0.35, 1.48 |
+| **M15 + H1 swing levels** (`InpV61Htf=2`) | E_HTF2 | 148, +0.18, 1.39 | 141, +0.16, 1.32 | 107, +0.94, 2.20 |
+| M15 only | E_HTF1 | 135, +0.18, 1.38 | 129, +0.16, 1.31 | 96, +1.05, 2.38 |
+| M5 break must also break M15/H1 (`InpV61HtfConfirm`) | E_HCONF | 51, +0.23, 1.51 | 42, +0.09, 1.18 | 30, +0.23, 1.32 |
+| **3 M5 levels + M15 + H1 levels** | E_L3HTF2 | 170, +0.22, 1.48 | 166, +0.17, 1.34 | 131, +0.78, 2.02 |
+
+`L1_REG` (Levels=1) reproduces V61T_BASE exactly (regression check).
+Winner: **E_L3HTF2** — the most trades that still passes 5.8 in all three periods. Holdout (Jul-Nov 2026, used once):
+30 trades, +0.59R, PF 1.63, DD 2.1% (FAIL only on the 60-trade minimum). ~1.7 trades a week on gold.
+Dropped: standalone CONT, silver, the "must also break M15/H1" rule. No profitability claim.

@@ -1,0 +1,1676 @@
+time_utc,strategy,event,dir,entry,sl,tp,lots,result_money,result_R,reason
+2021.01.03 23:05,V61,POI,buy,0.00,0.00,0.00,0.00,0.00,0.00,M5 close beyond the last M5 swing
+2021.01.04 01:10,V61,POI,buy,0.00,0.00,0.00,0.00,0.00,0.00,M5 close beyond the last M5 swing
+2021.01.04 08:05,V61,POI,buy,0.00,0.00,0.00,0.00,0.00,0.00,M5 close beyond the last M5 swing
+2021.01.04 13:20,V61,POI,buy,0.00,0.00,0.00,0.00,0.00,0.00,M5 close beyond the last M5 swing
+2021.01.04 13:27,V61,GO_MARKET,buy,1936.81,1929.50,0.00,0.03,0.00,0.00,M1 engulfing in the M5 retest | stop: original
+2021.01.04 13:27,V61,FILLED,buy,1936.81,1929.50,0.00,0.03,0.00,0.00,order filled
+2021.01.04 15:05,V61,POI,buy,1936.81,1929.50,0.00,0.03,0.00,0.00,M5 close beyond the last M5 swing
+2021.01.04 15:18,V61,CLOSED,buy,1936.81,1929.50,0.00,0.03,-21.93,-0.99,loss mfe=1.03 plan=3.00
+2021.01.05 11:25,V61,POI,buy,1936.81,1929.50,0.00,0.03,0.00,0.00,M5 close beyond the last M5 swing
+2021.01.05 11:42,V61,BLOCK,buy,1936.81,1929.50,0.00,0.03,0.00,0.00,edge filter: gold too quiet (ATR ratio 0.90 < 1.00)
+2021.01.05 11:55,V61,POI,buy,1936.81,1929.50,0.00,0.03,0.00,0.00,M5 close beyond the last M5 swing
+2021.01.05 13:55,V61,POI,buy,1936.81,1929.50,0.00,0.03,0.00,0.00,M5 close beyond the last M5 swing
+2021.01.05 19:30,V61,POI,buy,1936.81,1929.50,0.00,0.03,0.00,0.00,M5 close beyond the last M5 swing
+2021.01.05 19:49,V61,GO_MARKET,buy,1952.18,1942.18,0.00,0.02,0.00,0.00,M1 engulfing in the M5 retest | stop: original
+2021.01.05 19:49,V61,FILLED,buy,1952.18,1942.18,0.00,0.02,0.00,0.00,order filled
+2021.01.05 21:55,V61,CLOSED,buy,1952.18,1942.18,0.00,0.02,-4.34,-0.22,loss mfe=-0.01 plan=3.00
+2021.01.05 23:35,V61,POI,buy,1952.18,1942.18,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.01.06 15:30,V61,POI,sell,1952.18,1942.18,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.01.07 05:35,V61,POI,sell,1952.18,1942.18,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.01.07 13:50,V61,POI,sell,1952.18,1942.18,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.01.07 14:45,V61,POI,sell,1952.18,1942.18,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.01.07 21:50,V61,POI,sell,1952.18,1942.18,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.01.08 04:35,V61,POI,sell,1952.18,1942.18,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.01.08 06:15,V61,POI,sell,1952.18,1942.18,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.01.08 06:21,V61,BLOCK,sell,1952.18,1942.18,0.00,0.02,0.00,0.00,edge filter: gold too quiet (ATR ratio 0.69 < 1.00)
+2021.01.08 08:00,V61,POI,sell,1952.18,1942.18,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.01.08 14:45,V61,POI,sell,1952.18,1942.18,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.01.08 17:30,V61,POI,sell,1952.18,1942.18,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.01.11 01:00,V61,POI,sell,1952.18,1942.18,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.01.11 04:15,V61,POI,sell,1952.18,1942.18,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.01.12 01:05,V61,POI,sell,1952.18,1942.18,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.01.12 09:55,V61,POI,buy,1952.18,1942.18,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.01.12 10:03,V61,BLOCK,buy,1952.18,1942.18,0.00,0.02,0.00,0.00,edge filter: gold too quiet (ATR ratio 0.61 < 1.00)
+2021.01.13 13:10,V61,POI,sell,1952.18,1942.18,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.01.13 21:50,V61,POI,sell,1952.18,1942.18,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.01.13 21:54,V61,BLOCK,sell,1952.18,1942.18,0.00,0.02,0.00,0.00,edge filter: gold too quiet (ATR ratio 0.75 < 1.00)
+2021.01.15 04:40,V61,POI,buy,1952.18,1942.18,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.01.15 15:10,V61,POI,sell,1952.18,1942.18,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.01.17 23:35,V61,POI,sell,1952.18,1942.18,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.01.19 07:00,V61,POI,buy,1952.18,1942.18,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.01.19 08:05,V61,POI,buy,1952.18,1942.18,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.01.19 10:45,V61,POI,buy,1952.18,1942.18,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.01.19 10:59,V61,BLOCK,buy,1952.18,1942.18,0.00,0.02,0.00,0.00,edge filter: gold too quiet (ATR ratio 0.62 < 1.00)
+2021.01.19 19:30,V61,POI,sell,1952.18,1942.18,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.01.19 20:08,V61,BLOCK,sell,1952.18,1942.18,0.00,0.02,0.00,0.00,edge filter: gold too quiet (ATR ratio 0.86 < 1.00)
+2021.01.20 04:40,V61,POI,buy,1952.18,1942.18,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.01.20 14:15,V61,POI,buy,1952.18,1942.18,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.01.20 20:35,V61,POI,buy,1952.18,1942.18,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.01.20 20:52,V61,BLOCK,buy,1952.18,1942.18,0.00,0.02,0.00,0.00,timing: daily rollover window
+2021.01.21 02:55,V61,POI,buy,1952.18,1942.18,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.01.21 03:33,V61,GO_MARKET,buy,1871.41,1861.41,0.00,0.02,0.00,0.00,M1 engulfing in the M5 retest | stop: original
+2021.01.21 03:33,V61,FILLED,buy,1871.41,1861.41,0.00,0.02,0.00,0.00,order filled
+2021.01.21 05:35,V61,POI,buy,1871.41,1861.41,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.01.21 13:53,V61,CLOSED,buy,1871.41,1861.41,0.00,0.02,-20.00,-0.99,loss mfe=0.36 plan=3.00
+2021.01.22 12:35,V61,POI,sell,1871.41,1861.41,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.01.25 04:05,V61,POI,sell,1871.41,1861.41,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.01.26 04:10,V61,POI,buy,1871.41,1861.41,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.01.26 09:35,V61,POI,sell,1871.41,1861.41,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.01.26 09:57,V61,BLOCK,sell,1871.41,1861.41,0.00,0.02,0.00,0.00,edge filter: gold too quiet (ATR ratio 0.71 < 1.00)
+2021.01.26 10:40,V61,POI,sell,1871.41,1861.41,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.01.26 10:57,V61,BLOCK,sell,1871.41,1861.41,0.00,0.02,0.00,0.00,edge filter: gold too quiet (ATR ratio 0.70 < 1.00)
+2021.01.27 11:05,V61,POI,sell,1871.41,1861.41,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.01.27 14:40,V61,POI,sell,1871.41,1861.41,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.01.28 07:10,V61,POI,sell,1871.41,1861.41,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.02.01 02:35,V61,POI,buy,1871.41,1861.41,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.02.01 08:15,V61,POI,buy,1871.41,1861.41,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.02.02 07:15,V61,POI,sell,1871.41,1861.41,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.02.02 11:40,V61,POI,sell,1871.41,1861.41,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.02.02 12:07,V61,BLOCK,sell,1871.41,1861.41,0.00,0.02,0.00,0.00,edge filter: gold too quiet (ATR ratio 0.84 < 1.00)
+2021.02.02 13:20,V61,POI,sell,1871.41,1861.41,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.02.03 07:50,V61,POI,sell,1871.41,1861.41,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.02.03 08:03,V61,BLOCK,sell,1871.41,1861.41,0.00,0.02,0.00,0.00,edge filter: gold too quiet (ATR ratio 0.57 < 1.00)
+2021.02.03 18:35,V61,POI,sell,1871.41,1861.41,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.02.04 00:40,V61,POI,sell,1871.41,1861.41,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.02.04 05:05,V61,POI,sell,1871.41,1861.41,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.02.05 12:00,V61,POI,sell,1871.41,1861.41,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.02.05 12:39,V61,BLOCK,sell,1871.41,1861.41,0.00,0.02,0.00,0.00,edge filter: gold too quiet (ATR ratio 0.76 < 1.00)
+2021.02.05 13:05,V61,POI,sell,1871.41,1861.41,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.02.05 21:55,V61,POI,buy,1871.41,1861.41,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.02.08 12:55,V61,POI,buy,1871.41,1861.41,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.02.08 13:14,V61,BLOCK,buy,1871.41,1861.41,0.00,0.02,0.00,0.00,edge filter: gold too quiet (ATR ratio 0.92 < 1.00)
+2021.02.09 09:00,V61,POI,buy,1871.41,1861.41,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.02.09 09:18,V61,BLOCK,buy,1871.41,1861.41,0.00,0.02,0.00,0.00,edge filter: gold too quiet (ATR ratio 0.77 < 1.00)
+2021.02.10 13:35,V61,POI,buy,1871.41,1861.41,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.02.11 08:10,V61,POI,buy,1871.41,1861.41,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.02.11 08:31,V61,BLOCK,buy,1871.41,1861.41,0.00,0.02,0.00,0.00,edge filter: gold too quiet (ATR ratio 0.70 < 1.00)
+2021.02.12 02:35,V61,POI,sell,1871.41,1861.41,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.02.12 02:48,V61,BLOCK,sell,1871.41,1861.41,0.00,0.02,0.00,0.00,edge filter: gold too quiet (ATR ratio 0.90 < 1.00)
+2021.02.12 07:55,V61,POI,sell,1871.41,1861.41,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.02.12 13:15,V61,POI,sell,1871.41,1861.41,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.02.12 13:57,V61,BLOCK,sell,1871.41,1861.41,0.00,0.02,0.00,0.00,edge filter: gold too quiet (ATR ratio 0.82 < 1.00)
+2021.02.15 08:00,V61,POI,sell,1871.41,1861.41,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.02.15 10:10,V61,POI,sell,1871.41,1861.41,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.02.16 23:05,V61,POI,sell,1871.41,1861.41,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.02.17 04:40,V61,POI,sell,1871.41,1861.41,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.02.17 05:40,V61,POI,sell,1871.41,1861.41,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.02.17 06:03,V61,GO_MARKET,sell,1791.17,1801.17,0.00,0.02,0.00,0.00,M1 CHOCH in the M5 retest | stop: original
+2021.02.17 06:03,V61,FILLED,sell,1791.17,1801.17,0.00,0.02,0.00,0.00,order filled
+2021.02.17 07:35,V61,POI,sell,1791.17,1801.17,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.02.17 08:05,V61,POI,sell,1791.17,1801.17,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.02.17 08:36,V61,BLOCK,sell,1791.17,1801.17,0.00,0.02,0.00,0.00,edge filter: gold too quiet (ATR ratio 0.81 < 1.00)
+2021.02.17 09:20,V61,POI,sell,1791.17,1801.17,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.02.17 09:29,V61,BLOCK,sell,1791.17,1801.17,0.00,0.02,0.00,0.00,edge filter: gold too quiet (ATR ratio 0.85 < 1.00)
+2021.02.17 16:00,V61,POI,sell,1791.17,1801.17,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.02.17 19:45,V61,POI,sell,1791.17,1801.17,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.02.17 21:55,V61,CLOSED,sell,1791.17,1801.17,0.00,0.02,28.48,1.41,win mfe=2.15 plan=3.00
+2021.02.18 18:15,V61,POI,sell,1791.17,1801.17,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.02.19 01:10,V61,POI,sell,1791.17,1801.17,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.02.19 14:00,V61,POI,buy,1791.17,1801.17,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.02.19 20:20,V61,POI,buy,1791.17,1801.17,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.02.22 09:20,V61,POI,buy,1791.17,1801.17,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.02.22 14:40,V61,POI,buy,1791.17,1801.17,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.02.24 09:50,V61,POI,sell,1791.17,1801.17,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.02.24 09:59,V61,BLOCK,sell,1791.17,1801.17,0.00,0.02,0.00,0.00,edge filter: gold too quiet (ATR ratio 0.67 < 1.00)
+2021.02.25 05:45,V61,POI,buy,1791.17,1801.17,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.02.25 15:05,V61,POI,sell,1791.17,1801.17,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.02.26 11:15,V61,POI,sell,1791.17,1801.17,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.02.26 14:50,V61,POI,sell,1791.17,1801.17,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.03.01 11:25,V61,POI,sell,1791.17,1801.17,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.03.01 11:42,V61,BLOCK,sell,1791.17,1801.17,0.00,0.02,0.00,0.00,edge filter: gold too quiet (ATR ratio 0.84 < 1.00)
+2021.03.01 12:35,V61,POI,sell,1791.17,1801.17,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.03.01 16:55,V61,POI,sell,1791.17,1801.17,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.03.01 20:10,V61,POI,sell,1791.17,1801.17,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.03.02 03:20,V61,POI,sell,1791.17,1801.17,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.03.03 10:25,V61,POI,sell,1791.17,1801.17,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.03.03 11:09,V61,BLOCK,sell,1791.17,1801.17,0.00,0.02,0.00,0.00,edge filter: gold too quiet (ATR ratio 0.62 < 1.00)
+2021.03.03 13:05,V61,POI,sell,1791.17,1801.17,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.03.03 15:45,V61,POI,sell,1791.17,1801.17,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.03.04 07:15,V61,POI,buy,1791.17,1801.17,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.03.05 01:10,V61,POI,sell,1791.17,1801.17,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.03.09 11:25,V61,POI,buy,1791.17,1801.17,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.03.10 18:10,V61,POI,buy,1791.17,1801.17,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.03.10 19:15,V61,POI,buy,1791.17,1801.17,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.03.10 19:37,V61,BLOCK,buy,1791.17,1801.17,0.00,0.02,0.00,0.00,edge filter: gold too quiet (ATR ratio 0.86 < 1.00)
+2021.03.10 21:50,V61,POI,buy,1791.17,1801.17,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.03.10 23:32,V61,BLOCK,buy,1791.17,1801.17,0.00,0.02,0.00,0.00,edge filter: gold too quiet (ATR ratio 0.85 < 1.00)
+2021.03.11 00:05,V61,POI,buy,1791.17,1801.17,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.03.11 02:10,V61,POI,buy,1791.17,1801.17,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.03.11 17:55,V61,POI,sell,1791.17,1801.17,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.03.11 21:50,V61,POI,sell,1791.17,1801.17,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.03.12 02:40,V61,POI,sell,1791.17,1801.17,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.03.12 06:05,V61,POI,sell,1791.17,1801.17,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.03.15 19:55,V61,POI,buy,1791.17,1801.17,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.03.16 00:10,V61,POI,buy,1791.17,1801.17,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.03.16 03:35,V61,POI,buy,1791.17,1801.17,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.03.16 09:40,V61,POI,buy,1791.17,1801.17,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.03.16 13:25,V61,POI,buy,1791.17,1801.17,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.03.17 00:45,V61,POI,buy,1791.17,1801.17,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.03.17 01:11,V61,BLOCK,buy,1791.17,1801.17,0.00,0.02,0.00,0.00,edge filter: gold too quiet (ATR ratio 0.90 < 1.00)
+2021.03.17 08:30,V61,POI,buy,1791.17,1801.17,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.03.17 12:15,V61,POI,sell,1791.17,1801.17,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.03.17 13:05,V61,POI,sell,1791.17,1801.17,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.03.18 00:20,V61,POI,buy,1791.17,1801.17,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.03.18 00:41,V61,GO_MARKET,buy,1752.40,1742.40,0.00,0.02,0.00,0.00,M1 CHOCH in the M5 retest | stop: original
+2021.03.18 00:41,V61,FILLED,buy,1752.40,1742.40,0.00,0.02,0.00,0.00,order filled
+2021.03.18 01:40,V61,POI,buy,1752.40,1742.40,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.03.18 02:08,V61,BLOCK,buy,1752.40,1742.40,0.00,0.02,0.00,0.00,rulebook: one position at a time
+2021.03.18 06:27,V61,CLOSED,buy,1752.40,1742.40,0.00,0.02,-20.00,-0.99,loss mfe=0.30 plan=3.00
+2021.03.18 23:25,V61,POI,sell,1752.40,1742.40,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.03.19 06:35,V61,POI,buy,1752.40,1742.40,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.03.19 14:45,V61,POI,buy,1752.40,1742.40,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.03.19 15:55,V61,POI,buy,1752.40,1742.40,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.03.23 09:10,V61,POI,buy,1752.40,1742.40,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.03.23 16:40,V61,POI,sell,1752.40,1742.40,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.03.24 00:05,V61,POI,sell,1752.40,1742.40,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.03.24 05:00,V61,POI,sell,1752.40,1742.40,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.03.24 05:58,V61,BLOCK,sell,1752.40,1742.40,0.00,0.02,0.00,0.00,edge filter: gold too quiet (ATR ratio 0.67 < 1.00)
+2021.03.25 00:30,V61,POI,buy,1752.40,1742.40,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.03.26 14:05,V61,POI,buy,1752.40,1742.40,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.03.26 14:46,V61,GO_MARKET,buy,1732.80,1722.80,0.00,0.02,0.00,0.00,M1 engulfing in the M5 retest | stop: original
+2021.03.26 14:46,V61,FILLED,buy,1732.80,1722.80,0.00,0.02,0.00,0.00,order filled
+2021.03.28 22:01,V61,CLOSED,buy,1732.80,1722.80,0.00,0.02,-2.32,-0.12,loss mfe=0.17 plan=3.00
+2021.03.29 07:50,V61,POI,sell,1732.80,1722.80,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.03.29 12:55,V61,POI,sell,1732.80,1722.80,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.03.30 05:40,V61,POI,sell,1732.80,1722.80,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.03.30 05:53,V61,BLOCK,sell,1732.80,1722.80,0.00,0.02,0.00,0.00,edge filter: gold too quiet (ATR ratio 0.88 < 1.00)
+2021.03.31 01:35,V61,POI,sell,1732.80,1722.80,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.03.31 03:00,V61,POI,sell,1732.80,1722.80,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.03.31 13:35,V61,POI,buy,1732.80,1722.80,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.03.31 15:50,V61,POI,buy,1732.80,1722.80,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.04.01 06:45,V61,POI,buy,1732.80,1722.80,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.04.01 06:59,V61,GO_MARKET,buy,1715.54,1705.54,0.00,0.02,0.00,0.00,M1 engulfing in the M5 retest | stop: original
+2021.04.01 06:59,V61,FILLED,buy,1715.54,1705.54,0.00,0.02,0.00,0.00,order filled
+2021.04.01 20:55,V61,CLOSED,buy,1715.54,1705.54,0.00,0.02,27.52,1.37,win mfe=1.48 plan=3.00
+2021.04.05 04:15,V61,POI,sell,1715.54,1705.54,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.04.05 05:55,V61,POI,sell,1715.54,1705.54,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.04.05 06:23,V61,BLOCK,sell,1715.54,1705.54,0.00,0.02,0.00,0.00,edge filter: gold too quiet (ATR ratio 0.65 < 1.00)
+2021.04.06 01:05,V61,POI,buy,1715.54,1705.54,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.04.06 11:40,V61,POI,buy,1715.54,1705.54,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.04.06 13:55,V61,POI,buy,1715.54,1705.54,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.04.08 01:05,V61,POI,sell,1715.54,1705.54,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.04.08 01:39,V61,BLOCK,sell,1715.54,1705.54,0.00,0.02,0.00,0.00,edge filter: gold too quiet (ATR ratio 0.95 < 1.00)
+2021.04.08 07:40,V61,POI,buy,1715.54,1705.54,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.04.08 11:05,V61,POI,buy,1715.54,1705.54,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.04.08 13:05,V61,POI,buy,1715.54,1705.54,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.04.08 13:24,V61,BLOCK,buy,1715.54,1705.54,0.00,0.02,0.00,0.00,edge filter: gold too quiet (ATR ratio 0.94 < 1.00)
+2021.04.09 11:15,V61,POI,buy,1715.54,1705.54,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.04.13 06:55,V61,POI,sell,1715.54,1705.54,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.04.13 07:04,V61,BLOCK,sell,1715.54,1705.54,0.00,0.02,0.00,0.00,edge filter: gold too quiet (ATR ratio 0.93 < 1.00)
+2021.04.13 09:35,V61,POI,sell,1715.54,1705.54,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.04.13 10:27,V61,BLOCK,sell,1715.54,1705.54,0.00,0.02,0.00,0.00,edge filter: gold too quiet (ATR ratio 0.96 < 1.00)
+2021.04.14 00:00,V61,POI,buy,1715.54,1705.54,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.04.14 01:00,V61,POI,buy,1715.54,1705.54,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.04.14 01:16,V61,GO_MARKET,buy,1747.47,1737.47,0.00,0.02,0.00,0.00,M1 engulfing in the M5 retest | stop: original
+2021.04.14 01:16,V61,FILLED,buy,1747.47,1737.47,0.00,0.02,0.00,0.00,order filled
+2021.04.14 13:17,V61,CLOSED,buy,1747.47,1737.47,0.00,0.02,-20.00,-0.99,loss mfe=0.12 plan=3.00
+2021.04.14 23:50,V61,POI,sell,1747.47,1737.47,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.04.15 09:05,V61,POI,buy,1747.47,1737.47,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.04.15 09:25,V61,POI,buy,1747.47,1737.47,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.04.15 13:35,V61,POI,buy,1747.47,1737.47,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.04.19 06:30,V61,POI,buy,1747.47,1737.47,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.04.19 06:43,V61,BLOCK,buy,1747.47,1737.47,0.00,0.02,0.00,0.00,edge filter: gold too quiet (ATR ratio 0.91 < 1.00)
+2021.04.20 02:35,V61,POI,sell,1747.47,1737.47,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.04.20 08:30,V61,POI,sell,1747.47,1737.47,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.04.20 08:38,V61,BLOCK,sell,1747.47,1737.47,0.00,0.02,0.00,0.00,edge filter: gold too quiet (ATR ratio 0.87 < 1.00)
+2021.04.20 09:35,V61,POI,sell,1747.47,1737.47,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.04.20 15:45,V61,POI,buy,1747.47,1737.47,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.04.20 19:15,V61,POI,buy,1747.47,1737.47,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.04.21 01:35,V61,POI,buy,1747.47,1737.47,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.04.21 01:59,V61,BLOCK,buy,1747.47,1737.47,0.00,0.02,0.00,0.00,edge filter: gold too quiet (ATR ratio 0.96 < 1.00)
+2021.04.21 13:45,V61,POI,buy,1747.47,1737.47,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.04.21 19:05,V61,POI,buy,1747.47,1737.47,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.04.21 19:21,V61,GO_MARKET,buy,1793.78,1783.78,0.00,0.02,0.00,0.00,M1 engulfing in the M5 retest | stop: original
+2021.04.21 19:21,V61,FILLED,buy,1793.78,1783.78,0.00,0.02,0.00,0.00,order filled
+2021.04.21 20:55,V61,CLOSED,buy,1793.78,1783.78,0.00,0.02,0.06,0.00,win mfe=0.14 plan=3.00
+2021.04.22 11:00,V61,POI,sell,1793.78,1783.78,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.04.22 16:05,V61,POI,sell,1793.78,1783.78,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.04.23 07:25,V61,POI,sell,1793.78,1783.78,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.04.26 12:15,V61,POI,sell,1793.78,1783.78,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.04.27 01:15,V61,POI,sell,1793.78,1783.78,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.04.27 07:50,V61,POI,sell,1793.78,1783.78,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.04.27 13:45,V61,POI,sell,1793.78,1783.78,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.04.27 17:45,V61,POI,sell,1793.78,1783.78,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.04.27 18:02,V61,BLOCK,sell,1793.78,1783.78,0.00,0.02,0.00,0.00,edge filter: gold too quiet (ATR ratio 0.97 < 1.00)
+2021.04.27 19:50,V61,POI,sell,1793.78,1783.78,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.04.27 19:59,V61,BLOCK,sell,1793.78,1783.78,0.00,0.02,0.00,0.00,edge filter: gold too quiet (ATR ratio 0.97 < 1.00)
+2021.04.28 05:25,V61,POI,sell,1793.78,1783.78,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.04.28 05:32,V61,BLOCK,sell,1793.78,1783.78,0.00,0.02,0.00,0.00,edge filter: gold too quiet (ATR ratio 0.79 < 1.00)
+2021.04.28 10:50,V61,POI,sell,1793.78,1783.78,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.04.28 12:05,V61,POI,sell,1793.78,1783.78,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.04.28 12:13,V61,BLOCK,sell,1793.78,1783.78,0.00,0.02,0.00,0.00,edge filter: gold too quiet (ATR ratio 0.85 < 1.00)
+2021.04.28 12:30,V61,POI,sell,1793.78,1783.78,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.04.30 03:15,V61,POI,sell,1793.78,1783.78,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.04.30 03:58,V61,GO_MARKET,sell,1766.38,1776.38,0.00,0.02,0.00,0.00,M1 engulfing in the M5 retest | stop: original
+2021.04.30 03:58,V61,FILLED,sell,1766.38,1776.38,0.00,0.02,0.00,0.00,order filled
+2021.04.30 20:55,V61,CLOSED,sell,1766.38,1776.38,0.00,0.02,-5.96,-0.30,loss mfe=0.20 plan=3.00
+2021.05.03 10:20,V61,POI,buy,1766.38,1776.38,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.05.03 12:25,V61,POI,buy,1766.38,1776.38,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.05.05 00:15,V61,POI,sell,1766.38,1776.38,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.05.05 08:10,V61,POI,sell,1766.38,1776.38,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.05.05 12:30,V61,POI,sell,1766.38,1776.38,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.05.05 19:50,V61,POI,buy,1766.38,1776.38,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.05.06 02:35,V61,POI,buy,1766.38,1776.38,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.05.06 02:53,V61,GO_MARKET,buy,1787.29,1777.29,0.00,0.02,0.00,0.00,M1 engulfing in the M5 retest | stop: original
+2021.05.06 02:53,V61,FILLED,buy,1787.29,1777.29,0.00,0.02,0.00,0.00,order filled
+2021.05.06 20:55,V61,CLOSED,buy,1787.29,1777.29,0.00,0.02,55.66,2.76,win mfe=3.07 plan=3.00
+2021.05.07 20:00,V61,POI,buy,1787.29,1777.29,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.05.09 22:05,V61,POI,buy,1787.29,1777.29,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.05.09 22:33,V61,GO_MARKET,buy,1832.86,1822.86,0.00,0.02,0.00,0.00,M1 engulfing in the M5 retest | stop: original
+2021.05.09 22:33,V61,FILLED,buy,1832.86,1822.86,0.00,0.02,0.00,0.00,order filled
+2021.05.10 05:20,V61,POI,buy,1832.86,1822.86,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.05.10 05:31,V61,BLOCK,buy,1832.86,1822.86,0.00,0.02,0.00,0.00,rulebook: one position at a time
+2021.05.10 10:55,V61,POI,buy,1832.86,1822.86,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.05.10 20:00,V61,POI,buy,1832.86,1822.86,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.05.10 20:55,V61,CLOSED,buy,1832.86,1822.86,0.00,0.02,5.26,0.26,win mfe=1.26 plan=3.00
+2021.05.11 06:50,V61,POI,sell,1832.86,1822.86,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.05.11 07:08,V61,BLOCK,sell,1832.86,1822.86,0.00,0.02,0.00,0.00,edge filter: gold too quiet (ATR ratio 0.82 < 1.00)
+2021.05.12 16:15,V61,POI,sell,1832.86,1822.86,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.05.12 20:10,V61,POI,sell,1832.86,1822.86,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.05.13 09:55,V61,POI,sell,1832.86,1822.86,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.05.13 10:41,V61,BLOCK,sell,1832.86,1822.86,0.00,0.02,0.00,0.00,edge filter: gold too quiet (ATR ratio 0.95 < 1.00)
+2021.05.13 16:50,V61,POI,buy,1832.86,1822.86,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.05.14 09:05,V61,POI,buy,1832.86,1822.86,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.05.14 12:15,V61,POI,buy,1832.86,1822.86,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.05.14 12:22,V61,BLOCK,buy,1832.86,1822.86,0.00,0.02,0.00,0.00,edge filter: gold too quiet (ATR ratio 0.81 < 1.00)
+2021.05.14 13:40,V61,POI,buy,1832.86,1822.86,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.05.14 18:05,V61,POI,buy,1832.86,1822.86,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.05.17 04:50,V61,POI,buy,1832.86,1822.86,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.05.17 14:15,V61,POI,buy,1832.86,1822.86,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.05.17 23:40,V61,POI,buy,1832.86,1822.86,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.05.18 14:00,V61,POI,sell,1832.86,1822.86,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.05.18 14:14,V61,BLOCK,sell,1832.86,1822.86,0.00,0.02,0.00,0.00,edge filter: gold too quiet (ATR ratio 0.90 < 1.00)
+2021.05.19 01:20,V61,POI,sell,1832.86,1822.86,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.05.19 01:57,V61,BLOCK,sell,1832.86,1822.86,0.00,0.02,0.00,0.00,edge filter: gold too quiet (ATR ratio 0.88 < 1.00)
+2021.05.20 00:55,V61,POI,buy,1832.86,1822.86,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.05.20 15:15,V61,POI,buy,1832.86,1822.86,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.05.20 16:05,V61,POI,buy,1832.86,1822.86,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.05.23 23:40,V61,POI,buy,1832.86,1822.86,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.05.24 13:15,V61,POI,sell,1832.86,1822.86,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.05.24 20:50,V61,POI,sell,1832.86,1822.86,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.05.24 23:05,V61,POI,sell,1832.86,1822.86,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.05.25 00:05,V61,POI,sell,1832.86,1822.86,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.05.25 00:39,V61,BLOCK,sell,1832.86,1822.86,0.00,0.02,0.00,0.00,edge filter: gold too quiet (ATR ratio 0.72 < 1.00)
+2021.05.25 16:55,V61,POI,buy,1832.86,1822.86,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.05.25 20:00,V61,POI,buy,1832.86,1822.86,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.05.26 00:15,V61,POI,buy,1832.86,1822.86,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.05.26 00:37,V61,BLOCK,buy,1832.86,1822.86,0.00,0.02,0.00,0.00,edge filter: gold too quiet (ATR ratio 0.83 < 1.00)
+2021.05.26 01:05,V61,POI,buy,1832.86,1822.86,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.05.26 07:45,V61,POI,buy,1832.86,1822.86,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.05.26 12:25,V61,POI,buy,1832.86,1822.86,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.05.26 14:00,V61,POI,sell,1832.86,1822.86,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.05.28 11:20,V61,POI,sell,1832.86,1822.86,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.05.28 19:50,V61,POI,buy,1832.86,1822.86,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.05.28 20:08,V61,GO_MARKET,buy,1903.89,1893.89,0.00,0.02,0.00,0.00,M1 engulfing in the M5 retest | stop: original
+2021.05.28 20:08,V61,FILLED,buy,1903.89,1893.89,0.00,0.02,0.00,0.00,order filled
+2021.05.28 20:55,V61,CLOSED,buy,1903.89,1893.89,0.00,0.02,-1.50,-0.07,loss mfe=0.14 plan=3.00
+2021.05.31 01:05,V61,POI,buy,1903.89,1893.89,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.05.31 16:45,V61,POI,buy,1903.89,1893.89,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.05.31 23:45,V61,POI,buy,1903.89,1893.89,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.06.01 01:20,V61,POI,buy,1903.89,1893.89,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.06.01 10:45,V61,POI,sell,1903.89,1893.89,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.06.01 13:50,V61,POI,sell,1903.89,1893.89,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.06.01 22:15,V61,POI,sell,1903.89,1893.89,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.06.01 23:45,V61,POI,sell,1903.89,1893.89,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.06.02 03:15,V61,POI,sell,1903.89,1893.89,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.06.02 03:19,V61,GO_MARKET,sell,1897.30,1907.30,0.00,0.02,0.00,0.00,M1 engulfing in the M5 retest | stop: original
+2021.06.02 03:19,V61,FILLED,sell,1897.30,1907.30,0.00,0.02,0.00,0.00,order filled
+2021.06.02 11:15,V61,POI,sell,1897.30,1907.30,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.06.02 13:40,V61,CLOSED,sell,1897.30,1907.30,0.00,0.02,-20.00,-0.99,loss mfe=0.29 plan=3.00
+2021.06.02 23:00,V61,POI,buy,1897.30,1907.30,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.06.04 01:55,V61,POI,sell,1897.30,1907.30,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.06.07 05:55,V61,POI,sell,1897.30,1907.30,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.06.08 00:55,V61,POI,buy,1897.30,1907.30,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.06.09 06:35,V61,POI,sell,1897.30,1907.30,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.06.09 08:35,V61,POI,sell,1897.30,1907.30,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.06.09 09:07,V61,BLOCK,sell,1897.30,1907.30,0.00,0.02,0.00,0.00,edge filter: gold too quiet (ATR ratio 0.67 < 1.00)
+2021.06.10 00:10,V61,POI,sell,1897.30,1907.30,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.06.10 05:45,V61,POI,sell,1897.30,1907.30,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.06.10 07:25,V61,POI,sell,1897.30,1907.30,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.06.10 11:05,V61,POI,sell,1897.30,1907.30,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.06.10 11:14,V61,BLOCK,sell,1897.30,1907.30,0.00,0.02,0.00,0.00,edge filter: gold too quiet (ATR ratio 0.94 < 1.00)
+2021.06.10 18:20,V61,POI,buy,1897.30,1907.30,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.06.10 20:45,V61,POI,buy,1897.30,1907.30,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.06.11 02:20,V61,POI,buy,1897.30,1907.30,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.06.11 05:00,V61,POI,buy,1897.30,1907.30,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.06.11 05:34,V61,BLOCK,buy,1897.30,1907.30,0.00,0.02,0.00,0.00,edge filter: gold too quiet (ATR ratio 0.73 < 1.00)
+2021.06.11 06:10,V61,POI,buy,1897.30,1907.30,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.06.11 06:21,V61,BLOCK,buy,1897.30,1907.30,0.00,0.02,0.00,0.00,edge filter: gold too quiet (ATR ratio 0.67 < 1.00)
+2021.06.11 07:15,V61,POI,buy,1897.30,1907.30,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.06.13 22:15,V61,POI,buy,1897.30,1907.30,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.06.13 22:22,V61,GO_MARKET,buy,1877.23,1867.23,0.00,0.02,0.00,0.00,M1 engulfing in the M5 retest | stop: original
+2021.06.13 22:22,V61,FILLED,buy,1877.23,1867.23,0.00,0.02,0.00,0.00,order filled
+2021.06.14 01:13,V61,CLOSED,buy,1877.23,1867.23,0.00,0.02,-20.00,-0.99,loss mfe=0.02 plan=3.00
+2021.06.14 04:05,V61,POI,sell,1877.23,1867.23,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.06.14 04:13,V61,GO_MARKET,sell,1862.25,1872.25,0.00,0.02,0.00,0.00,M1 engulfing in the M5 retest | stop: original
+2021.06.14 04:13,V61,FILLED,sell,1862.25,1872.25,0.00,0.02,0.00,0.00,order filled
+2021.06.14 08:30,V61,POI,sell,1862.25,1872.25,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.06.14 20:55,V61,CLOSED,sell,1862.25,1872.25,0.00,0.02,-8.50,-0.42,loss mfe=1.75 plan=3.00
+2021.06.15 16:00,V61,POI,sell,1862.25,1872.25,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.06.16 18:00,V61,POI,buy,1862.25,1872.25,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.06.16 19:55,V61,POI,sell,1862.25,1872.25,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.06.16 20:09,V61,GO_MARKET,sell,1829.61,1839.61,0.00,0.02,0.00,0.00,M1 engulfing in the M5 retest | stop: original
+2021.06.16 20:09,V61,FILLED,sell,1829.61,1839.61,0.00,0.02,0.00,0.00,order filled
+2021.06.16 20:55,V61,CLOSED,sell,1829.61,1839.61,0.00,0.02,38.54,1.91,win mfe=2.59 plan=3.00
+2021.06.17 08:50,V61,POI,sell,1829.61,1839.61,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.06.17 09:12,V61,GO_MARKET,sell,1804.95,1814.95,0.00,0.02,0.00,0.00,M1 engulfing in the M5 retest | stop: original
+2021.06.17 09:12,V61,FILLED,sell,1804.95,1814.95,0.00,0.02,0.00,0.00,order filled
+2021.06.17 15:15,V61,POI,sell,1804.95,1814.95,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.06.17 20:55,V61,CLOSED,sell,1804.95,1814.95,0.00,0.02,64.12,3.18,win mfe=3.77 plan=3.00
+2021.06.18 04:20,V61,POI,buy,1804.95,1814.95,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.06.18 07:30,V61,POI,buy,1804.95,1814.95,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.06.18 20:00,V61,POI,sell,1804.95,1814.95,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.06.22 07:05,V61,POI,sell,1804.95,1814.95,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.06.23 11:30,V61,POI,sell,1804.95,1814.95,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.06.24 04:35,V61,POI,sell,1804.95,1814.95,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.06.24 17:35,V61,POI,sell,1804.95,1814.95,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.06.30 01:15,V61,POI,sell,1804.95,1814.95,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.06.30 08:00,V61,POI,sell,1804.95,1814.95,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.06.30 08:34,V61,BLOCK,sell,1804.95,1814.95,0.00,0.02,0.00,0.00,edge filter: gold too quiet (ATR ratio 0.80 < 1.00)
+2021.07.01 05:35,V61,POI,buy,1804.95,1814.95,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.07.01 13:05,V61,POI,buy,1804.95,1814.95,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.07.01 13:17,V61,BLOCK,buy,1804.95,1814.95,0.00,0.02,0.00,0.00,edge filter: gold too quiet (ATR ratio 0.92 < 1.00)
+2021.07.02 10:35,V61,POI,buy,1804.95,1814.95,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.07.05 06:45,V61,POI,buy,1804.95,1814.95,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.07.05 22:15,V61,POI,buy,1804.95,1814.95,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.07.05 22:38,V61,BLOCK,buy,1804.95,1814.95,0.00,0.02,0.00,0.00,edge filter: gold too quiet (ATR ratio 0.71 < 1.00)
+2021.07.06 01:25,V61,POI,buy,1804.95,1814.95,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.07.06 07:45,V61,POI,buy,1804.95,1814.95,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.07.07 06:35,V61,POI,buy,1804.95,1814.95,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.07.07 06:58,V61,GO_MARKET,buy,1803.39,1793.39,0.00,0.02,0.00,0.00,M1 engulfing in the M5 retest | stop: original
+2021.07.07 06:58,V61,FILLED,buy,1803.39,1793.39,0.00,0.02,0.00,0.00,order filled
+2021.07.07 07:40,V61,POI,buy,1803.39,1793.39,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.07.07 20:55,V61,CLOSED,buy,1803.39,1793.39,0.00,0.02,0.28,0.01,win mfe=0.63 plan=3.00
+2021.07.08 10:55,V61,POI,buy,1803.39,1793.39,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.07.08 11:34,V61,GO_MARKET,buy,1814.18,1804.18,0.00,0.02,0.00,0.00,M1 engulfing in the M5 retest | stop: original
+2021.07.08 11:34,V61,FILLED,buy,1814.18,1804.18,0.00,0.02,0.00,0.00,order filled
+2021.07.08 14:38,V61,CLOSED,buy,1814.18,1804.18,0.00,0.02,-20.00,-0.99,loss mfe=0.41 plan=3.00
+2021.07.09 01:25,V61,POI,buy,1814.18,1804.18,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.07.09 15:20,V61,POI,buy,1814.18,1804.18,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.07.09 15:41,V61,GO_MARKET,buy,1808.86,1798.86,0.00,0.02,0.00,0.00,M1 engulfing in the M5 retest | stop: original
+2021.07.09 15:41,V61,FILLED,buy,1808.86,1798.86,0.00,0.02,0.00,0.00,order filled
+2021.07.09 20:55,V61,CLOSED,buy,1808.86,1798.86,0.00,0.02,-1.98,-0.10,loss mfe=0.34 plan=3.00
+2021.07.12 00:30,V61,POI,buy,1808.86,1798.86,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.07.12 12:45,V61,POI,buy,1808.86,1798.86,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.07.13 12:05,V61,POI,buy,1808.86,1798.86,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.07.13 12:34,V61,BLOCK,buy,1808.86,1798.86,0.00,0.02,0.00,0.00,edge filter: gold too quiet (ATR ratio 0.68 < 1.00)
+2021.07.13 13:00,V61,POI,sell,1808.86,1798.86,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.07.14 04:20,V61,POI,buy,1808.86,1798.86,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.07.14 12:05,V61,POI,buy,1808.86,1798.86,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.07.15 14:15,V61,POI,sell,1808.86,1798.86,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.07.16 10:50,V61,POI,sell,1808.86,1798.86,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.07.16 19:15,V61,POI,sell,1808.86,1798.86,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.07.16 19:39,V61,GO_MARKET,sell,1810.57,1820.57,0.00,0.02,0.00,0.00,M1 engulfing in the M5 retest | stop: original
+2021.07.16 19:39,V61,FILLED,sell,1810.57,1820.57,0.00,0.02,0.00,0.00,order filled
+2021.07.16 20:55,V61,CLOSED,sell,1810.57,1820.57,0.00,0.02,-2.46,-0.12,loss mfe=0.03 plan=3.00
+2021.07.19 05:45,V61,POI,sell,1810.57,1820.57,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.07.19 06:02,V61,BLOCK,sell,1810.57,1820.57,0.00,0.02,0.00,0.00,edge filter: gold too quiet (ATR ratio 0.86 < 1.00)
+2021.07.19 09:15,V61,POI,sell,1810.57,1820.57,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.07.21 01:05,V61,POI,sell,1810.57,1820.57,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.07.21 10:45,V61,POI,sell,1810.57,1820.57,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.07.22 03:00,V61,POI,sell,1810.57,1820.57,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.07.22 12:05,V61,POI,sell,1810.57,1820.57,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.07.22 12:11,V61,BLOCK,sell,1810.57,1820.57,0.00,0.02,0.00,0.00,edge filter: gold too quiet (ATR ratio 0.72 < 1.00)
+2021.07.22 15:30,V61,POI,buy,1810.57,1820.57,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.07.26 05:35,V61,POI,buy,1810.57,1820.57,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.07.26 07:25,V61,POI,buy,1810.57,1820.57,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.07.26 18:05,V61,POI,sell,1810.57,1820.57,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.07.26 23:35,V61,POI,sell,1810.57,1820.57,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.07.27 06:30,V61,POI,sell,1810.57,1820.57,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.07.27 06:58,V61,BLOCK,sell,1810.57,1820.57,0.00,0.02,0.00,0.00,edge filter: gold too quiet (ATR ratio 0.69 < 1.00)
+2021.07.27 23:45,V61,POI,buy,1810.57,1820.57,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.07.28 01:15,V61,POI,buy,1810.57,1820.57,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.07.28 02:40,V61,POI,buy,1810.57,1820.57,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.07.28 02:57,V61,GO_MARKET,buy,1804.86,1794.86,0.00,0.02,0.00,0.00,M1 CHOCH in the M5 retest | stop: original
+2021.07.28 02:57,V61,FILLED,buy,1804.86,1794.86,0.00,0.02,0.00,0.00,order filled
+2021.07.28 13:25,V61,POI,sell,1804.86,1794.86,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.07.28 13:37,V61,BLOCK,sell,1804.86,1794.86,0.00,0.02,0.00,0.00,edge filter: gold too quiet (ATR ratio 0.87 < 1.00)
+2021.07.28 13:45,V61,CLOSED,buy,1804.86,1794.86,0.00,0.02,-20.00,-0.99,loss mfe=0.25 plan=3.00
+2021.07.29 01:05,V61,POI,buy,1804.86,1794.86,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.07.29 06:55,V61,POI,buy,1804.86,1794.86,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.07.29 07:06,V61,GO_MARKET,buy,1819.06,1809.06,0.00,0.02,0.00,0.00,M1 engulfing in the M5 retest | stop: original
+2021.07.29 07:06,V61,FILLED,buy,1819.06,1809.06,0.00,0.02,0.00,0.00,order filled
+2021.07.29 08:45,V61,POI,buy,1819.06,1809.06,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.07.29 10:05,V61,POI,buy,1819.06,1809.06,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.07.29 10:47,V61,BLOCK,buy,1819.06,1809.06,0.00,0.02,0.00,0.00,edge filter: gold too quiet (ATR ratio 0.97 < 1.00)
+2021.07.29 11:15,V61,POI,buy,1819.06,1809.06,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.07.29 14:25,V61,POI,buy,1819.06,1809.06,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.07.29 15:10,V61,POI,buy,1819.06,1809.06,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.07.29 15:31,V61,BLOCK,buy,1819.06,1809.06,0.00,0.02,0.00,0.00,rulebook: one position at a time
+2021.07.29 20:55,V61,CLOSED,buy,1819.06,1809.06,0.00,0.02,17.40,0.86,win mfe=1.35 plan=3.00
+2021.07.30 16:15,V61,POI,sell,1819.06,1809.06,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.08.01 23:20,V61,POI,sell,1819.06,1809.06,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.08.02 01:30,V61,POI,sell,1819.06,1809.06,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.08.03 12:15,V61,POI,sell,1819.06,1809.06,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.08.03 13:50,V61,POI,buy,1819.06,1809.06,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.08.04 07:20,V61,POI,buy,1819.06,1809.06,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.08.05 07:30,V61,POI,buy,1819.06,1809.06,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.08.06 02:20,V61,POI,sell,1819.06,1809.06,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.08.06 05:30,V61,POI,sell,1819.06,1809.06,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.08.06 12:25,V61,POI,sell,1819.06,1809.06,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.08.08 22:20,V61,POI,sell,1819.06,1809.06,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.08.09 14:05,V61,POI,sell,1819.06,1809.06,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.08.09 14:14,V61,GO_MARKET,sell,1737.29,1747.29,0.00,0.02,0.00,0.00,M1 engulfing in the M5 retest | stop: original
+2021.08.09 14:14,V61,FILLED,sell,1737.29,1747.29,0.00,0.02,0.00,0.00,order filled
+2021.08.09 16:25,V61,POI,sell,1737.29,1747.29,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.08.09 20:55,V61,CLOSED,sell,1737.29,1747.29,0.00,0.02,14.94,0.74,win mfe=1.34 plan=3.00
+2021.08.10 12:45,V61,POI,sell,1737.29,1747.29,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.08.10 13:40,V61,POI,sell,1737.29,1747.29,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.08.10 23:45,V61,POI,sell,1737.29,1747.29,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.08.11 01:05,V61,POI,sell,1737.29,1747.29,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.08.11 10:20,V61,POI,buy,1737.29,1747.29,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.08.11 12:05,V61,POI,buy,1737.29,1747.29,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.08.11 17:05,V61,POI,buy,1737.29,1747.29,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.08.12 04:15,V61,POI,buy,1737.29,1747.29,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.08.12 04:26,V61,BLOCK,buy,1737.29,1747.29,0.00,0.02,0.00,0.00,edge filter: gold too quiet (ATR ratio 0.59 < 1.00)
+2021.08.12 06:25,V61,POI,buy,1737.29,1747.29,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.08.12 07:07,V61,BLOCK,buy,1737.29,1747.29,0.00,0.02,0.00,0.00,edge filter: gold too quiet (ATR ratio 0.46 < 1.00)
+2021.08.12 07:35,V61,POI,buy,1737.29,1747.29,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.08.12 08:11,V61,BLOCK,buy,1737.29,1747.29,0.00,0.02,0.00,0.00,edge filter: gold too quiet (ATR ratio 0.48 < 1.00)
+2021.08.13 02:45,V61,POI,buy,1737.29,1747.29,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.08.13 05:45,V61,POI,buy,1737.29,1747.29,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.08.13 05:59,V61,BLOCK,buy,1737.29,1747.29,0.00,0.02,0.00,0.00,edge filter: gold too quiet (ATR ratio 0.45 < 1.00)
+2021.08.13 06:05,V61,POI,buy,1737.29,1747.29,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.08.13 06:23,V61,BLOCK,buy,1737.29,1747.29,0.00,0.02,0.00,0.00,edge filter: gold too quiet (ATR ratio 0.42 < 1.00)
+2021.08.13 12:35,V61,POI,buy,1737.29,1747.29,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.08.13 15:25,V61,POI,buy,1737.29,1747.29,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.08.13 20:45,V61,POI,buy,1737.29,1747.29,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.08.16 00:55,V61,POI,buy,1737.29,1747.29,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.08.16 01:51,V61,BLOCK,buy,1737.29,1747.29,0.00,0.02,0.00,0.00,edge filter: gold too quiet (ATR ratio 0.95 < 1.00)
+2021.08.16 13:40,V61,POI,buy,1737.29,1747.29,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.08.16 14:17,V61,GO_MARKET,buy,1784.57,1774.57,0.00,0.02,0.00,0.00,M1 CHOCH in the M5 retest | stop: original
+2021.08.16 14:17,V61,FILLED,buy,1784.57,1774.57,0.00,0.02,0.00,0.00,order filled
+2021.08.16 20:55,V61,CLOSED,buy,1784.57,1774.57,0.00,0.02,5.12,0.25,win mfe=0.46 plan=3.00
+2021.08.19 06:10,V61,POI,sell,1784.57,1774.57,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.08.19 12:35,V61,POI,buy,1784.57,1774.57,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.08.19 12:39,V61,GO_MARKET,buy,1789.39,1779.39,0.00,0.02,0.00,0.00,M1 engulfing in the M5 retest | stop: original
+2021.08.19 12:39,V61,FILLED,buy,1789.39,1779.39,0.00,0.02,0.00,0.00,order filled
+2021.08.19 13:10,V61,POI,buy,1789.39,1779.39,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.08.19 13:17,V61,BLOCK,buy,1789.39,1779.39,0.00,0.02,0.00,0.00,rulebook: one position at a time
+2021.08.19 14:07,V61,CLOSED,buy,1789.39,1779.39,0.00,0.02,-20.00,-0.99,loss mfe=0.29 plan=3.00
+2021.08.23 09:00,V61,POI,buy,1789.39,1779.39,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.08.23 09:44,V61,BLOCK,buy,1789.39,1779.39,0.00,0.02,0.00,0.00,edge filter: gold too quiet (ATR ratio 0.80 < 1.00)
+2021.08.23 10:30,V61,POI,buy,1789.39,1779.39,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.08.24 12:15,V61,POI,buy,1789.39,1779.39,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.08.25 02:10,V61,POI,sell,1789.39,1779.39,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.08.25 04:35,V61,POI,sell,1789.39,1779.39,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.08.25 13:50,V61,POI,sell,1789.39,1779.39,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.08.26 04:10,V61,POI,sell,1789.39,1779.39,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.08.26 22:15,V61,POI,buy,1789.39,1779.39,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.08.27 00:02,V61,GO_MARKET,buy,1793.66,1783.66,0.00,0.02,0.00,0.00,M1 engulfing in the M5 retest | stop: original
+2021.08.27 00:02,V61,FILLED,buy,1793.66,1783.66,0.00,0.02,0.00,0.00,order filled
+2021.08.27 04:35,V61,POI,buy,1793.66,1783.66,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.08.27 05:11,V61,BLOCK,buy,1793.66,1783.66,0.00,0.02,0.00,0.00,edge filter: gold too quiet (ATR ratio 0.88 < 1.00)
+2021.08.27 14:15,V61,POI,buy,1793.66,1783.66,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.08.27 14:24,V61,BLOCK,buy,1793.66,1783.66,0.00,0.02,0.00,0.00,rulebook: one position at a time
+2021.08.27 14:45,V61,POI,buy,1793.66,1783.66,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.08.27 20:00,V61,POI,buy,1793.66,1783.66,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.08.27 20:55,V61,CLOSED,buy,1793.66,1783.66,0.00,0.02,48.28,2.40,win mfe=2.56 plan=3.00
+2021.08.30 11:30,V61,POI,buy,1793.66,1783.66,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.08.30 11:59,V61,BLOCK,buy,1793.66,1783.66,0.00,0.02,0.00,0.00,edge filter: gold too quiet (ATR ratio 0.75 < 1.00)
+2021.08.30 15:45,V61,POI,sell,1793.66,1783.66,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.08.30 18:10,V61,POI,sell,1793.66,1783.66,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.08.31 03:25,V61,POI,buy,1793.66,1783.66,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.08.31 15:00,V61,POI,sell,1793.66,1783.66,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.08.31 22:00,V61,POI,sell,1793.66,1783.66,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.09.01 00:25,V61,POI,sell,1793.66,1783.66,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.09.01 08:00,V61,POI,sell,1793.66,1783.66,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.09.01 08:36,V61,BLOCK,sell,1793.66,1783.66,0.00,0.02,0.00,0.00,edge filter: gold too quiet (ATR ratio 0.71 < 1.00)
+2021.09.02 01:35,V61,POI,buy,1793.66,1783.66,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.09.02 12:05,V61,POI,buy,1793.66,1783.66,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.09.03 12:35,V61,POI,buy,1793.66,1783.66,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.09.07 08:10,V61,POI,sell,1793.66,1783.66,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.09.07 14:05,V61,POI,sell,1793.66,1783.66,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.09.07 19:55,V61,POI,sell,1793.66,1783.66,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.09.07 20:53,V61,BLOCK,sell,1793.66,1783.66,0.00,0.02,0.00,0.00,timing: daily rollover window
+2021.09.08 05:45,V61,POI,sell,1793.66,1783.66,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.09.08 06:16,V61,BLOCK,sell,1793.66,1783.66,0.00,0.02,0.00,0.00,edge filter: gold too quiet (ATR ratio 0.92 < 1.00)
+2021.09.08 06:25,V61,POI,sell,1793.66,1783.66,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.09.08 13:45,V61,POI,sell,1793.66,1783.66,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.09.09 01:25,V61,POI,sell,1793.66,1783.66,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.09.09 14:00,V61,POI,sell,1793.66,1783.66,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.09.10 01:15,V61,POI,sell,1793.66,1783.66,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.09.10 19:55,V61,POI,sell,1793.66,1783.66,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.09.13 00:10,V61,POI,sell,1793.66,1783.66,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.09.13 00:21,V61,GO_MARKET,sell,1786.53,1796.53,0.00,0.02,0.00,0.00,M1 engulfing in the M5 retest | stop: original
+2021.09.13 00:21,V61,FILLED,sell,1786.53,1796.53,0.00,0.02,0.00,0.00,order filled
+2021.09.13 14:00,V61,POI,buy,1786.53,1796.53,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.09.13 14:06,V61,CLOSED,sell,1786.53,1796.53,0.00,0.02,-20.00,-0.99,loss mfe=0.27 plan=3.00
+2021.09.14 07:45,V61,POI,sell,1786.53,1796.53,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.09.14 09:25,V61,POI,sell,1786.53,1796.53,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.09.14 14:40,V61,POI,buy,1786.53,1796.53,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.09.15 05:35,V61,POI,sell,1786.53,1796.53,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.09.15 06:25,V61,POI,sell,1786.53,1796.53,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.09.15 08:35,V61,POI,sell,1786.53,1796.53,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.09.16 05:40,V61,POI,sell,1786.53,1796.53,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.09.16 07:15,V61,POI,sell,1786.53,1796.53,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.09.16 20:30,V61,POI,sell,1786.53,1796.53,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.09.17 13:25,V61,POI,sell,1786.53,1796.53,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.09.17 17:30,V61,POI,sell,1786.53,1796.53,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.09.17 17:51,V61,GO_MARKET,sell,1750.67,1760.67,0.00,0.02,0.00,0.00,M1 engulfing in the M5 retest | stop: original
+2021.09.17 17:51,V61,FILLED,sell,1750.67,1760.67,0.00,0.02,0.00,0.00,order filled
+2021.09.17 20:55,V61,CLOSED,sell,1750.67,1760.67,0.00,0.02,-6.90,-0.34,loss mfe=0.04 plan=3.00
+2021.09.21 02:00,V61,POI,buy,1750.67,1760.67,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.09.21 12:25,V61,POI,buy,1750.67,1760.67,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.09.21 14:35,V61,POI,buy,1750.67,1760.67,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.09.22 02:10,V61,POI,buy,1750.67,1760.67,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.09.22 06:25,V61,POI,buy,1750.67,1760.67,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.09.22 06:36,V61,BLOCK,buy,1750.67,1760.67,0.00,0.02,0.00,0.00,edge filter: gold too quiet (ATR ratio 0.64 < 1.00)
+2021.09.22 15:25,V61,POI,buy,1750.67,1760.67,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.09.22 15:44,V61,BLOCK,buy,1750.67,1760.67,0.00,0.02,0.00,0.00,edge filter: gold too quiet (ATR ratio 0.84 < 1.00)
+2021.09.22 18:05,V61,POI,buy,1750.67,1760.67,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.09.23 00:25,V61,POI,sell,1750.67,1760.67,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.09.23 07:15,V61,POI,sell,1750.67,1760.67,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.09.28 09:35,V61,POI,sell,1750.67,1760.67,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.09.28 19:05,V61,POI,sell,1750.67,1760.67,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.09.28 19:37,V61,GO_MARKET,sell,1733.62,1743.62,0.00,0.02,0.00,0.00,M1 engulfing in the M5 retest | stop: original
+2021.09.28 19:37,V61,FILLED,sell,1733.62,1743.62,0.00,0.02,0.00,0.00,order filled
+2021.09.28 20:55,V61,CLOSED,sell,1733.62,1743.62,0.00,0.02,-0.20,-0.01,loss mfe=0.07 plan=3.00
+2021.09.29 10:20,V61,POI,buy,1733.62,1743.62,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.09.29 17:00,V61,POI,sell,1733.62,1743.62,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.09.29 17:21,V61,GO_MARKET,sell,1724.80,1734.80,0.00,0.02,0.00,0.00,M1 engulfing in the M5 retest | stop: original
+2021.09.29 17:21,V61,FILLED,sell,1724.80,1734.80,0.00,0.02,0.00,0.00,order filled
+2021.09.29 20:55,V61,CLOSED,sell,1724.80,1734.80,0.00,0.02,-3.78,-0.19,loss mfe=0.31 plan=3.00
+2021.10.01 12:45,V61,POI,buy,1724.80,1734.80,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.10.01 12:59,V61,BLOCK,buy,1724.80,1734.80,0.00,0.02,0.00,0.00,edge filter: gold too quiet (ATR ratio 0.82 < 1.00)
+2021.10.01 14:30,V61,POI,buy,1724.80,1734.80,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.10.01 20:00,V61,POI,buy,1724.80,1734.80,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.10.01 20:26,V61,GO_MARKET,buy,1759.92,1749.92,0.00,0.02,0.00,0.00,M1 engulfing in the M5 retest | stop: original
+2021.10.01 20:26,V61,FILLED,buy,1759.92,1749.92,0.00,0.02,0.00,0.00,order filled
+2021.10.01 20:55,V61,CLOSED,buy,1759.92,1749.92,0.00,0.02,0.40,0.02,win mfe=0.04 plan=3.00
+2021.10.04 11:05,V61,POI,sell,1759.92,1749.92,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.10.04 19:50,V61,POI,buy,1759.92,1749.92,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.10.04 19:57,V61,GO_MARKET,buy,1767.87,1757.87,0.00,0.02,0.00,0.00,M1 engulfing in the M5 retest | stop: original
+2021.10.04 19:57,V61,FILLED,buy,1767.87,1757.87,0.00,0.02,0.00,0.00,order filled
+2021.10.04 20:55,V61,CLOSED,buy,1767.87,1757.87,0.00,0.02,2.84,0.14,win mfe=0.14 plan=3.00
+2021.10.05 05:45,V61,POI,sell,1767.87,1757.87,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.10.05 06:02,V61,BLOCK,sell,1767.87,1757.87,0.00,0.02,0.00,0.00,edge filter: gold too quiet (ATR ratio 0.80 < 1.00)
+2021.10.05 06:50,V61,POI,sell,1767.87,1757.87,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.10.05 10:55,V61,POI,sell,1767.87,1757.87,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.10.05 13:55,V61,POI,sell,1767.87,1757.87,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.10.07 20:50,V61,POI,sell,1767.87,1757.87,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.10.08 00:05,V61,POI,sell,1767.87,1757.87,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.10.08 00:28,V61,BLOCK,sell,1767.87,1757.87,0.00,0.02,0.00,0.00,edge filter: gold too quiet (ATR ratio 0.95 < 1.00)
+2021.10.08 18:05,V61,POI,buy,1767.87,1757.87,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.10.11 05:40,V61,POI,sell,1767.87,1757.87,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.10.11 06:40,V61,POI,sell,1767.87,1757.87,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.10.11 07:12,V61,BLOCK,sell,1767.87,1757.87,0.00,0.02,0.00,0.00,edge filter: gold too quiet (ATR ratio 0.85 < 1.00)
+2021.10.11 23:05,V61,POI,sell,1767.87,1757.87,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.10.12 00:05,V61,POI,sell,1767.87,1757.87,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.10.12 00:21,V61,BLOCK,sell,1767.87,1757.87,0.00,0.02,0.00,0.00,edge filter: gold too quiet (ATR ratio 0.83 < 1.00)
+2021.10.13 01:50,V61,POI,buy,1767.87,1757.87,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.10.13 02:11,V61,GO_MARKET,buy,1762.03,1752.03,0.00,0.02,0.00,0.00,M1 engulfing in the M5 retest | stop: original
+2021.10.13 02:11,V61,FILLED,buy,1762.03,1752.03,0.00,0.02,0.00,0.00,order filled
+2021.10.13 07:35,V61,POI,buy,1762.03,1752.03,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.10.13 10:10,V61,POI,buy,1762.03,1752.03,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.10.13 20:55,V61,CLOSED,buy,1762.03,1752.03,0.00,0.02,61.32,3.04,win mfe=3.41 plan=3.00
+2021.10.14 07:05,V61,POI,buy,1762.03,1752.03,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.10.14 08:05,V61,POI,buy,1762.03,1752.03,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.10.14 08:44,V61,BLOCK,buy,1762.03,1752.03,0.00,0.02,0.00,0.00,edge filter: gold too quiet (ATR ratio 0.69 < 1.00)
+2021.10.15 09:10,V61,POI,sell,1762.03,1752.03,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.10.15 11:10,V61,POI,sell,1762.03,1752.03,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.10.15 20:35,V61,POI,sell,1762.03,1752.03,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.10.18 04:40,V61,POI,sell,1762.03,1752.03,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.10.18 06:05,V61,POI,sell,1762.03,1752.03,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.10.18 08:25,V61,POI,sell,1762.03,1752.03,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.10.18 22:45,V61,POI,sell,1762.03,1752.03,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.10.18 23:42,V61,BLOCK,sell,1762.03,1752.03,0.00,0.02,0.00,0.00,edge filter: gold too quiet (ATR ratio 0.93 < 1.00)
+2021.10.19 02:55,V61,POI,buy,1762.03,1752.03,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.10.20 03:00,V61,POI,buy,1762.03,1752.03,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.10.20 03:58,V61,GO_MARKET,buy,1774.40,1764.40,0.00,0.02,0.00,0.00,M1 engulfing in the M5 retest | stop: original
+2021.10.20 03:58,V61,FILLED,buy,1774.40,1764.40,0.00,0.02,0.00,0.00,order filled
+2021.10.20 08:40,V61,POI,buy,1774.40,1764.40,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.10.20 09:03,V61,BLOCK,buy,1774.40,1764.40,0.00,0.02,0.00,0.00,edge filter: gold too quiet (ATR ratio 0.71 < 1.00)
+2021.10.20 11:00,V61,POI,buy,1774.40,1764.40,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.10.20 12:05,V61,POI,buy,1774.40,1764.40,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.10.20 12:31,V61,BLOCK,buy,1774.40,1764.40,0.00,0.02,0.00,0.00,edge filter: gold too quiet (ATR ratio 0.76 < 1.00)
+2021.10.20 12:40,V61,POI,buy,1774.40,1764.40,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.10.20 13:07,V61,BLOCK,buy,1774.40,1764.40,0.00,0.02,0.00,0.00,edge filter: gold too quiet (ATR ratio 0.90 < 1.00)
+2021.10.20 20:55,V61,CLOSED,buy,1774.40,1764.40,0.00,0.02,15.24,0.76,win mfe=1.40 plan=3.00
+2021.10.21 14:00,V61,POI,sell,1774.40,1764.40,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.10.22 12:25,V61,POI,buy,1774.40,1764.40,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.10.25 08:25,V61,POI,buy,1774.40,1764.40,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.10.25 08:42,V61,BLOCK,buy,1774.40,1764.40,0.00,0.02,0.00,0.00,edge filter: gold too quiet (ATR ratio 0.88 < 1.00)
+2021.10.25 08:50,V61,POI,buy,1774.40,1764.40,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.10.25 09:14,V61,BLOCK,buy,1774.40,1764.40,0.00,0.02,0.00,0.00,edge filter: gold too quiet (ATR ratio 0.84 < 1.00)
+2021.10.25 12:55,V61,POI,buy,1774.40,1764.40,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.10.25 23:45,V61,POI,buy,1774.40,1764.40,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.10.26 08:00,V61,POI,sell,1774.40,1764.40,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.10.26 12:30,V61,POI,sell,1774.40,1764.40,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.10.26 13:35,V61,POI,sell,1774.40,1764.40,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.10.26 22:00,V61,POI,sell,1774.40,1764.40,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.10.26 22:21,V61,GO_MARKET,sell,1792.26,1802.26,0.00,0.02,0.00,0.00,M1 engulfing in the M5 retest | stop: original
+2021.10.26 22:21,V61,FILLED,sell,1792.26,1802.26,0.00,0.02,0.00,0.00,order filled
+2021.10.27 01:15,V61,POI,sell,1792.26,1802.26,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.10.27 01:28,V61,BLOCK,sell,1792.26,1802.26,0.00,0.02,0.00,0.00,rulebook: one position at a time
+2021.10.27 05:15,V61,POI,sell,1792.26,1802.26,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.10.27 05:45,V61,POI,sell,1792.26,1802.26,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.10.27 13:40,V61,POI,buy,1792.26,1802.26,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.10.27 20:55,V61,CLOSED,sell,1792.26,1802.26,0.00,0.02,-9.64,-0.48,loss mfe=0.86 plan=3.00
+2021.10.28 13:30,V61,POI,buy,1792.26,1802.26,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.10.29 07:15,V61,POI,buy,1792.26,1802.26,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.11.01 05:30,V61,POI,sell,1792.26,1802.26,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.11.01 05:56,V61,BLOCK,sell,1792.26,1802.26,0.00,0.02,0.00,0.00,edge filter: gold too quiet (ATR ratio 0.70 < 1.00)
+2021.11.02 04:35,V61,POI,buy,1792.26,1802.26,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.11.02 06:20,V61,POI,buy,1792.26,1802.26,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.11.02 16:35,V61,POI,sell,1792.26,1802.26,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.11.02 23:25,V61,POI,sell,1792.26,1802.26,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.11.02 23:51,V61,BLOCK,sell,1792.26,1802.26,0.00,0.02,0.00,0.00,edge filter: gold too quiet (ATR ratio 0.84 < 1.00)
+2021.11.03 01:05,V61,POI,sell,1792.26,1802.26,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.11.03 01:26,V61,BLOCK,sell,1792.26,1802.26,0.00,0.02,0.00,0.00,edge filter: gold too quiet (ATR ratio 0.88 < 1.00)
+2021.11.03 05:20,V61,POI,sell,1792.26,1802.26,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.11.05 06:05,V61,POI,buy,1792.26,1802.26,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.11.05 06:14,V61,BLOCK,buy,1792.26,1802.26,0.00,0.02,0.00,0.00,edge filter: gold too quiet (ATR ratio 0.72 < 1.00)
+2021.11.05 07:20,V61,POI,buy,1792.26,1802.26,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.11.05 07:33,V61,BLOCK,buy,1792.26,1802.26,0.00,0.02,0.00,0.00,edge filter: gold too quiet (ATR ratio 0.71 < 1.00)
+2021.11.05 12:30,V61,POI,buy,1792.26,1802.26,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.11.05 12:47,V61,BLOCK,buy,1792.26,1802.26,0.00,0.02,0.00,0.00,edge filter: gold too quiet (ATR ratio 0.98 < 1.00)
+2021.11.05 17:25,V61,POI,buy,1792.26,1802.26,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.11.05 17:48,V61,GO_MARKET,buy,1814.61,1804.61,0.00,0.02,0.00,0.00,M1 engulfing in the M5 retest | stop: original
+2021.11.05 17:48,V61,FILLED,buy,1814.61,1804.61,0.00,0.02,0.00,0.00,order filled
+2021.11.07 23:01,V61,CLOSED,buy,1814.61,1804.61,0.00,0.02,4.30,0.21,win mfe=0.38 plan=3.00
+2021.11.08 12:45,V61,POI,buy,1814.61,1804.61,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.11.08 18:20,V61,POI,buy,1814.61,1804.61,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.11.09 05:45,V61,POI,buy,1814.61,1804.61,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.11.09 12:00,V61,POI,sell,1814.61,1804.61,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.11.09 12:29,V61,BLOCK,sell,1814.61,1804.61,0.00,0.02,0.00,0.00,edge filter: gold too quiet (ATR ratio 0.79 < 1.00)
+2021.11.09 20:05,V61,POI,buy,1814.61,1804.61,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.11.09 20:18,V61,GO_MARKET,buy,1831.94,1821.94,0.00,0.02,0.00,0.00,M1 engulfing in the M5 retest | stop: original
+2021.11.09 20:18,V61,FILLED,buy,1831.94,1821.94,0.00,0.02,0.00,0.00,order filled
+2021.11.09 21:55,V61,CLOSED,buy,1831.94,1821.94,0.00,0.02,-0.62,-0.03,loss mfe=0.07 plan=3.00
+2021.11.10 13:40,V61,POI,buy,1831.94,1821.94,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.11.12 10:35,V61,POI,sell,1831.94,1821.94,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.11.12 17:50,V61,POI,buy,1831.94,1821.94,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.11.12 18:04,V61,GO_MARKET,buy,1864.80,1854.80,0.00,0.02,0.00,0.00,M1 engulfing in the M5 retest | stop: original
+2021.11.12 18:04,V61,FILLED,buy,1864.80,1854.80,0.00,0.02,0.00,0.00,order filled
+2021.11.12 21:55,V61,CLOSED,buy,1864.80,1854.80,0.00,0.02,-1.00,-0.05,loss mfe=0.38 plan=3.00
+2021.11.14 23:05,V61,POI,buy,1864.80,1854.80,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.11.14 23:26,V61,GO_MARKET,buy,1866.92,1856.92,0.00,0.02,0.00,0.00,M1 engulfing in the M5 retest | stop: original
+2021.11.14 23:26,V61,FILLED,buy,1866.92,1856.92,0.00,0.02,0.00,0.00,order filled
+2021.11.15 03:46,V61,CLOSED,buy,1866.92,1856.92,0.00,0.02,-20.00,-0.99,loss mfe=0.08 plan=3.00
+2021.11.15 10:20,V61,POI,buy,1866.92,1856.92,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.11.15 10:33,V61,BLOCK,buy,1866.92,1856.92,0.00,0.02,0.00,0.00,edge filter: gold too quiet (ATR ratio 0.85 < 1.00)
+2021.11.15 18:45,V61,POI,buy,1866.92,1856.92,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.11.16 13:15,V61,POI,buy,1866.92,1856.92,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.11.17 14:35,V61,POI,buy,1866.92,1856.92,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.11.17 14:42,V61,BLOCK,buy,1866.92,1856.92,0.00,0.02,0.00,0.00,edge filter: gold too quiet (ATR ratio 0.85 < 1.00)
+2021.11.18 13:25,V61,POI,sell,1866.92,1856.92,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.11.18 20:05,V61,POI,sell,1866.92,1856.92,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.11.18 20:16,V61,GO_MARKET,sell,1857.50,1867.50,0.00,0.02,0.00,0.00,M1 engulfing in the M5 retest | stop: original
+2021.11.18 20:16,V61,FILLED,sell,1857.50,1867.50,0.00,0.02,0.00,0.00,order filled
+2021.11.18 21:55,V61,CLOSED,sell,1857.50,1867.50,0.00,0.02,-2.92,-0.14,loss mfe=0.00 plan=3.00
+2021.11.19 07:55,V61,POI,sell,1857.50,1867.50,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.11.19 08:25,V61,POI,sell,1857.50,1867.50,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.11.19 10:00,V61,POI,buy,1857.50,1867.50,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.11.19 10:33,V61,BLOCK,buy,1857.50,1867.50,0.00,0.02,0.00,0.00,edge filter: gold too quiet (ATR ratio 0.93 < 1.00)
+2021.11.19 21:50,V61,POI,sell,1857.50,1867.50,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.11.22 13:05,V61,POI,sell,1857.50,1867.50,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.11.23 02:15,V61,POI,sell,1857.50,1867.50,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.11.23 09:30,V61,POI,sell,1857.50,1867.50,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.11.23 10:16,V61,BLOCK,sell,1857.50,1867.50,0.00,0.02,0.00,0.00,edge filter: gold too quiet (ATR ratio 0.98 < 1.00)
+2021.11.23 13:00,V61,POI,sell,1857.50,1867.50,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.11.23 16:15,V61,POI,sell,1857.50,1867.50,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.11.23 16:24,V61,GO_MARKET,sell,1783.43,1793.43,0.00,0.02,0.00,0.00,M1 engulfing in the M5 retest | stop: original
+2021.11.23 16:24,V61,FILLED,sell,1783.43,1793.43,0.00,0.02,0.00,0.00,order filled
+2021.11.23 21:55,V61,CLOSED,sell,1783.43,1793.43,0.00,0.02,-11.98,-0.59,loss mfe=0.13 plan=3.00
+2021.11.24 08:45,V61,POI,sell,1783.43,1793.43,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.11.24 09:22,V61,BLOCK,sell,1783.43,1793.43,0.00,0.02,0.00,0.00,edge filter: gold too quiet (ATR ratio 0.73 < 1.00)
+2021.11.24 10:05,V61,POI,sell,1783.43,1793.43,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.11.24 10:33,V61,BLOCK,sell,1783.43,1793.43,0.00,0.02,0.00,0.00,edge filter: gold too quiet (ATR ratio 0.67 < 1.00)
+2021.11.24 12:35,V61,POI,sell,1783.43,1793.43,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.11.24 13:01,V61,BLOCK,sell,1783.43,1793.43,0.00,0.02,0.00,0.00,edge filter: gold too quiet (ATR ratio 0.72 < 1.00)
+2021.11.24 15:10,V61,POI,sell,1783.43,1793.43,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.11.25 08:20,V61,POI,buy,1783.43,1793.43,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.11.25 08:36,V61,BLOCK,buy,1783.43,1793.43,0.00,0.02,0.00,0.00,edge filter: gold too quiet (ATR ratio 0.56 < 1.00)
+2021.11.26 10:00,V61,POI,buy,1783.43,1793.43,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.11.29 13:40,V61,POI,sell,1783.43,1793.43,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.11.29 13:52,V61,GO_MARKET,sell,1789.23,1799.23,0.00,0.02,0.00,0.00,M1 engulfing in the M5 retest | stop: original
+2021.11.29 13:52,V61,FILLED,sell,1789.23,1799.23,0.00,0.02,0.00,0.00,order filled
+2021.11.29 19:20,V61,POI,sell,1789.23,1799.23,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.11.29 21:55,V61,CLOSED,sell,1789.23,1799.23,0.00,0.02,8.08,0.40,win mfe=0.79 plan=3.00
+2021.12.01 13:15,V61,POI,sell,1789.23,1799.23,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.12.02 03:40,V61,POI,sell,1789.23,1799.23,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.12.02 07:45,V61,POI,sell,1789.23,1799.23,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.12.02 08:13,V61,BLOCK,sell,1789.23,1799.23,0.00,0.02,0.00,0.00,edge filter: gold too quiet (ATR ratio 0.61 < 1.00)
+2021.12.03 07:15,V61,POI,sell,1789.23,1799.23,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.12.03 07:24,V61,BLOCK,sell,1789.23,1799.23,0.00,0.02,0.00,0.00,edge filter: gold too quiet (ATR ratio 0.67 < 1.00)
+2021.12.07 07:00,V61,POI,buy,1789.23,1799.23,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.12.07 07:54,V61,BLOCK,buy,1789.23,1799.23,0.00,0.02,0.00,0.00,edge filter: gold too quiet (ATR ratio 0.69 < 1.00)
+2021.12.08 01:45,V61,POI,buy,1789.23,1799.23,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.12.09 02:45,V61,POI,sell,1789.23,1799.23,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.12.09 11:45,V61,POI,sell,1789.23,1799.23,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.12.09 21:15,V61,POI,sell,1789.23,1799.23,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.12.10 08:20,V61,POI,sell,1789.23,1799.23,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.12.12 23:15,V61,POI,buy,1789.23,1799.23,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.12.12 23:44,V61,GO_MARKET,buy,1783.87,1773.87,0.00,0.02,0.00,0.00,M1 engulfing in the M5 retest | stop: original
+2021.12.12 23:44,V61,FILLED,buy,1783.87,1773.87,0.00,0.02,0.00,0.00,order filled
+2021.12.13 12:25,V61,POI,buy,1783.87,1773.87,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.12.13 21:55,V61,CLOSED,buy,1783.87,1773.87,0.00,0.02,6.06,0.30,win mfe=0.76 plan=3.00
+2021.12.13 23:05,V61,POI,sell,1783.87,1773.87,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.12.14 13:25,V61,POI,sell,1783.87,1773.87,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.12.14 18:30,V61,POI,sell,1783.87,1773.87,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.12.14 19:24,V61,GO_MARKET,sell,1772.74,1782.74,0.00,0.02,0.00,0.00,M1 engulfing in the M5 retest | stop: original
+2021.12.14 19:24,V61,FILLED,sell,1772.74,1782.74,0.00,0.02,0.00,0.00,order filled
+2021.12.14 20:45,V61,POI,sell,1772.74,1782.74,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.12.14 21:55,V61,CLOSED,sell,1772.74,1782.74,0.00,0.02,4.20,0.21,win mfe=0.23 plan=3.00
+2021.12.15 05:25,V61,POI,sell,1772.74,1782.74,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.12.15 07:00,V61,POI,sell,1772.74,1782.74,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.12.15 07:21,V61,BLOCK,sell,1772.74,1782.74,0.00,0.02,0.00,0.00,edge filter: gold too quiet (ATR ratio 0.70 < 1.00)
+2021.12.16 01:55,V61,POI,buy,1772.74,1782.74,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.12.16 05:55,V61,POI,buy,1772.74,1782.74,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.12.16 08:40,V61,POI,buy,1772.74,1782.74,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.12.16 09:55,V61,POI,buy,1772.74,1782.74,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.12.16 11:15,V61,POI,buy,1772.74,1782.74,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.12.16 11:39,V61,GO_MARKET,buy,1786.19,1776.19,0.00,0.02,0.00,0.00,M1 engulfing in the M5 retest | stop: original
+2021.12.16 11:39,V61,FILLED,buy,1786.19,1776.19,0.00,0.02,0.00,0.00,order filled
+2021.12.16 16:35,V61,POI,buy,1786.19,1776.19,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.12.16 16:58,V61,BLOCK,buy,1786.19,1776.19,0.00,0.02,0.00,0.00,edge filter: gold too quiet (ATR ratio 0.94 < 1.00)
+2021.12.16 21:00,V61,POI,buy,1786.19,1776.19,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.12.16 21:55,V61,CLOSED,buy,1786.19,1776.19,0.00,0.02,25.54,1.27,win mfe=1.32 plan=3.00
+2021.12.17 05:45,V61,POI,buy,1786.19,1776.19,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.12.20 00:30,V61,POI,buy,1786.19,1776.19,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.12.20 05:15,V61,POI,buy,1786.19,1776.19,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.12.20 12:00,V61,POI,sell,1786.19,1776.19,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.12.20 12:07,V61,BLOCK,sell,1786.19,1776.19,0.00,0.02,0.00,0.00,edge filter: gold too quiet (ATR ratio 0.81 < 1.00)
+2021.12.20 13:30,V61,POI,sell,1786.19,1776.19,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.12.20 19:50,V61,POI,sell,1786.19,1776.19,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.12.21 13:00,V61,POI,buy,1786.19,1776.19,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.12.21 13:21,V61,BLOCK,buy,1786.19,1776.19,0.00,0.02,0.00,0.00,edge filter: gold too quiet (ATR ratio 0.76 < 1.00)
+2021.12.22 07:15,V61,POI,sell,1786.19,1776.19,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.12.23 12:15,V61,POI,sell,1786.19,1776.19,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.12.23 12:46,V61,BLOCK,sell,1786.19,1776.19,0.00,0.02,0.00,0.00,edge filter: gold too quiet (ATR ratio 0.70 < 1.00)
+2021.12.27 11:25,V61,POI,sell,1786.19,1776.19,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.12.27 13:25,V61,POI,sell,1786.19,1776.19,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.12.28 04:45,V61,POI,buy,1786.19,1776.19,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.12.28 13:30,V61,POI,buy,1786.19,1776.19,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.12.29 00:15,V61,POI,sell,1786.19,1776.19,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.12.29 01:20,V61,POI,sell,1786.19,1776.19,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.12.29 12:55,V61,POI,sell,1786.19,1776.19,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.12.30 04:10,V61,POI,sell,1786.19,1776.19,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.12.30 07:25,V61,POI,sell,1786.19,1776.19,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.12.30 18:25,V61,POI,buy,1786.19,1776.19,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.12.30 19:40,V61,POI,buy,1786.19,1776.19,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.12.30 19:58,V61,GO_MARKET,buy,1815.24,1805.24,0.00,0.02,0.00,0.00,M1 engulfing in the M5 retest | stop: original
+2021.12.30 19:58,V61,FILLED,buy,1815.24,1805.24,0.00,0.02,0.00,0.00,order filled
+2021.12.30 21:55,V61,CLOSED,buy,1815.24,1805.24,0.00,0.02,-0.60,-0.03,loss mfe=0.18 plan=3.00
+2021.12.31 01:10,V61,POI,buy,1815.24,1805.24,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.12.31 07:05,V61,POI,buy,1815.24,1805.24,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.12.31 07:16,V61,BLOCK,buy,1815.24,1805.24,0.00,0.02,0.00,0.00,edge filter: gold too quiet (ATR ratio 0.89 < 1.00)
+2021.12.31 13:15,V61,POI,buy,1815.24,1805.24,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.12.31 20:40,V61,POI,buy,1815.24,1805.24,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2021.12.31 21:11,V61,BLOCK,buy,1815.24,1805.24,0.00,0.02,0.00,0.00,timing: daily rollover window
+2022.01.02 23:05,V61,POI,buy,1815.24,1805.24,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.01.03 09:15,V61,POI,buy,1815.24,1805.24,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.01.04 15:15,V61,POI,buy,1815.24,1805.24,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.01.04 19:00,V61,POI,buy,1815.24,1805.24,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.01.05 02:35,V61,POI,buy,1815.24,1805.24,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.01.05 02:43,V61,GO_MARKET,buy,1815.65,1805.65,0.00,0.02,0.00,0.00,M1 engulfing in the M5 retest | stop: original
+2022.01.05 02:43,V61,FILLED,buy,1815.65,1805.65,0.00,0.02,0.00,0.00,order filled
+2022.01.05 03:30,V61,POI,buy,1815.65,1805.65,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.01.05 03:41,V61,BLOCK,buy,1815.65,1805.65,0.00,0.02,0.00,0.00,rulebook: one position at a time
+2022.01.05 06:20,V61,POI,buy,1815.65,1805.65,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.01.05 11:30,V61,POI,buy,1815.65,1805.65,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.01.05 13:30,V61,POI,buy,1815.65,1805.65,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.01.05 21:55,V61,CLOSED,buy,1815.65,1805.65,0.00,0.02,-10.40,-0.52,loss mfe=1.39 plan=3.00
+2022.01.06 00:10,V61,POI,sell,1815.65,1805.65,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.01.06 03:30,V61,POI,sell,1815.65,1805.65,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.01.06 08:30,V61,POI,sell,1815.65,1805.65,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.01.07 08:15,V61,POI,sell,1815.65,1805.65,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.01.07 17:55,V61,POI,buy,1815.65,1805.65,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.01.07 18:09,V61,GO_MARKET,buy,1796.26,1786.26,0.00,0.02,0.00,0.00,M1 engulfing in the M5 retest | stop: original
+2022.01.07 18:09,V61,FILLED,buy,1796.26,1786.26,0.00,0.02,0.00,0.00,order filled
+2022.01.07 21:55,V61,CLOSED,buy,1796.26,1786.26,0.00,0.02,-0.02,-0.00,loss mfe=0.23 plan=3.00
+2022.01.10 09:00,V61,POI,buy,1796.26,1786.26,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.01.10 21:30,V61,POI,buy,1796.26,1786.26,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.01.11 16:00,V61,POI,buy,1796.26,1786.26,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.01.11 17:55,V61,POI,buy,1796.26,1786.26,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.01.12 12:55,V61,POI,buy,1796.26,1786.26,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.01.12 13:18,V61,BLOCK,buy,1796.26,1786.26,0.00,0.02,0.00,0.00,edge filter: gold too quiet (ATR ratio 0.68 < 1.00)
+2022.01.12 17:00,V61,POI,buy,1796.26,1786.26,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.01.14 05:45,V61,POI,buy,1796.26,1786.26,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.01.14 05:56,V61,BLOCK,buy,1796.26,1786.26,0.00,0.02,0.00,0.00,edge filter: gold too quiet (ATR ratio 1.00 < 1.00)
+2022.01.14 08:20,V61,POI,buy,1796.26,1786.26,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.01.16 23:50,V61,POI,sell,1796.26,1786.26,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.01.17 00:01,V61,GO_MARKET,sell,1816.20,1826.20,0.00,0.02,0.00,0.00,M1 engulfing in the M5 retest | stop: original
+2022.01.17 00:01,V61,FILLED,sell,1816.20,1826.20,0.00,0.02,0.00,0.00,order filled
+2022.01.17 07:25,V61,POI,buy,1816.20,1826.20,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.01.17 23:00,V61,CLOSED,sell,1816.20,1826.20,0.00,0.02,-5.14,-0.26,loss mfe=0.29 plan=3.00
+2022.01.18 07:15,V61,POI,sell,1816.20,1826.20,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.01.19 02:00,V61,POI,sell,1816.20,1826.20,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.01.20 12:25,V61,POI,sell,1816.20,1826.20,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.01.20 23:40,V61,POI,sell,1816.20,1826.20,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.01.21 00:26,V61,GO_MARKET,sell,1838.06,1848.06,0.00,0.02,0.00,0.00,M1 engulfing in the M5 retest | stop: original
+2022.01.21 00:26,V61,FILLED,sell,1838.06,1848.06,0.00,0.02,0.00,0.00,order filled
+2022.01.21 01:10,V61,POI,sell,1838.06,1848.06,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.01.21 01:27,V61,BLOCK,sell,1838.06,1848.06,0.00,0.02,0.00,0.00,rulebook: one position at a time
+2022.01.21 06:40,V61,POI,sell,1838.06,1848.06,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.01.21 21:55,V61,CLOSED,sell,1838.06,1848.06,0.00,0.02,6.86,0.34,win mfe=0.95 plan=3.00
+2022.01.25 09:00,V61,POI,sell,1838.06,1848.06,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.01.25 10:35,V61,POI,sell,1838.06,1848.06,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.01.25 10:44,V61,BLOCK,sell,1838.06,1848.06,0.00,0.02,0.00,0.00,edge filter: gold too quiet (ATR ratio 0.73 < 1.00)
+2022.01.25 19:50,V61,POI,buy,1838.06,1848.06,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.01.26 10:30,V61,POI,sell,1838.06,1848.06,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.01.26 11:55,V61,POI,sell,1838.06,1848.06,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.01.26 12:24,V61,BLOCK,sell,1838.06,1848.06,0.00,0.02,0.00,0.00,edge filter: gold too quiet (ATR ratio 0.63 < 1.00)
+2022.01.26 17:15,V61,POI,sell,1838.06,1848.06,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.01.26 19:45,V61,POI,sell,1838.06,1848.06,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.01.27 02:05,V61,POI,sell,1838.06,1848.06,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.01.27 05:20,V61,POI,sell,1838.06,1848.06,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.01.27 13:00,V61,POI,sell,1838.06,1848.06,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.01.28 07:05,V61,POI,sell,1838.06,1848.06,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.01.28 09:15,V61,POI,sell,1838.06,1848.06,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.01.28 10:40,V61,POI,sell,1838.06,1848.06,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.01.28 14:50,V61,POI,sell,1838.06,1848.06,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.01.28 15:04,V61,BLOCK,sell,1838.06,1848.06,0.00,0.02,0.00,0.00,edge filter: gold too quiet (ATR ratio 0.91 < 1.00)
+2022.01.31 13:55,V61,POI,buy,1838.06,1848.06,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.01.31 17:10,V61,POI,buy,1838.06,1848.06,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.02.01 04:45,V61,POI,buy,1838.06,1848.06,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.02.01 07:25,V61,POI,buy,1838.06,1848.06,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.02.01 09:00,V61,POI,buy,1838.06,1848.06,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.02.01 10:40,V61,POI,buy,1838.06,1848.06,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.02.01 11:13,V61,BLOCK,buy,1838.06,1848.06,0.00,0.02,0.00,0.00,edge filter: gold too quiet (ATR ratio 0.60 < 1.00)
+2022.02.02 06:35,V61,POI,sell,1838.06,1848.06,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.02.02 07:01,V61,BLOCK,sell,1838.06,1848.06,0.00,0.02,0.00,0.00,edge filter: gold too quiet (ATR ratio 0.56 < 1.00)
+2022.02.02 07:40,V61,POI,sell,1838.06,1848.06,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.02.02 08:02,V61,BLOCK,sell,1838.06,1848.06,0.00,0.02,0.00,0.00,edge filter: gold too quiet (ATR ratio 0.56 < 1.00)
+2022.02.02 14:00,V61,POI,sell,1838.06,1848.06,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.02.02 14:23,V61,BLOCK,sell,1838.06,1848.06,0.00,0.02,0.00,0.00,edge filter: gold too quiet (ATR ratio 0.70 < 1.00)
+2022.02.03 02:00,V61,POI,buy,1838.06,1848.06,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.02.03 10:30,V61,POI,sell,1838.06,1848.06,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.02.03 11:20,V61,POI,sell,1838.06,1848.06,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.02.03 12:10,V61,POI,sell,1838.06,1848.06,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.02.03 12:34,V61,BLOCK,sell,1838.06,1848.06,0.00,0.02,0.00,0.00,edge filter: gold too quiet (ATR ratio 0.59 < 1.00)
+2022.02.03 14:45,V61,POI,sell,1838.06,1848.06,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.02.07 07:15,V61,POI,buy,1838.06,1848.06,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.02.07 08:17,V61,BLOCK,buy,1838.06,1848.06,0.00,0.02,0.00,0.00,edge filter: gold too quiet (ATR ratio 0.80 < 1.00)
+2022.02.07 13:05,V61,POI,buy,1838.06,1848.06,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.02.07 13:13,V61,BLOCK,buy,1838.06,1848.06,0.00,0.02,0.00,0.00,edge filter: gold too quiet (ATR ratio 0.86 < 1.00)
+2022.02.07 15:25,V61,POI,buy,1838.06,1848.06,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.02.07 15:43,V61,BLOCK,buy,1838.06,1848.06,0.00,0.02,0.00,0.00,edge filter: gold too quiet (ATR ratio 0.87 < 1.00)
+2022.02.07 16:30,V61,POI,buy,1838.06,1848.06,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.02.07 16:52,V61,BLOCK,buy,1838.06,1848.06,0.00,0.02,0.00,0.00,edge filter: gold too quiet (ATR ratio 0.83 < 1.00)
+2022.02.08 15:15,V61,POI,buy,1838.06,1848.06,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.02.09 01:15,V61,POI,buy,1838.06,1848.06,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.02.10 01:10,V61,POI,buy,1838.06,1848.06,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.02.10 01:47,V61,BLOCK,buy,1838.06,1848.06,0.00,0.02,0.00,0.00,edge filter: gold too quiet (ATR ratio 0.96 < 1.00)
+2022.02.10 07:35,V61,POI,buy,1838.06,1848.06,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.02.10 07:52,V61,BLOCK,buy,1838.06,1848.06,0.00,0.02,0.00,0.00,edge filter: gold too quiet (ATR ratio 0.62 < 1.00)
+2022.02.10 16:55,V61,POI,buy,1838.06,1848.06,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.02.11 10:40,V61,POI,buy,1838.06,1848.06,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.02.11 12:15,V61,POI,buy,1838.06,1848.06,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.02.11 15:20,V61,POI,buy,1838.06,1848.06,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.02.11 17:05,V61,POI,buy,1838.06,1848.06,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.02.11 17:08,V61,GO_MARKET,buy,1837.65,1827.65,0.00,0.02,0.00,0.00,M1 engulfing in the M5 retest | stop: original
+2022.02.11 17:08,V61,FILLED,buy,1837.65,1827.65,0.00,0.02,0.00,0.00,order filled
+2022.02.11 18:35,V61,POI,buy,1837.65,1827.65,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.02.11 21:55,V61,CLOSED,buy,1837.65,1827.65,0.00,0.02,42.60,2.12,win mfe=2.78 plan=3.00
+2022.02.14 18:55,V61,POI,buy,1837.65,1827.65,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.02.15 14:35,V61,POI,sell,1837.65,1827.65,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.02.16 01:05,V61,POI,sell,1837.65,1827.65,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.02.16 01:13,V61,GO_MARKET,sell,1850.78,1860.78,0.00,0.02,0.00,0.00,M1 engulfing in the M5 retest | stop: original
+2022.02.16 01:13,V61,FILLED,sell,1850.78,1860.78,0.00,0.02,0.00,0.00,order filled
+2022.02.16 09:50,V61,POI,buy,1850.78,1860.78,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.02.16 14:30,V61,CLOSED,sell,1850.78,1860.78,0.00,0.02,-20.00,-0.99,loss mfe=-0.02 plan=3.00
+2022.02.16 14:35,V61,POI,buy,1850.78,1860.78,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.02.16 20:35,V61,POI,buy,1850.78,1860.78,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.02.17 06:35,V61,POI,buy,1850.78,1860.78,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.02.17 06:56,V61,BLOCK,buy,1850.78,1860.78,0.00,0.02,0.00,0.00,edge filter: gold too quiet (ATR ratio 0.91 < 1.00)
+2022.02.17 09:30,V61,POI,buy,1850.78,1860.78,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.02.17 10:01,V61,GO_MARKET,buy,1889.34,1879.34,0.00,0.02,0.00,0.00,M1 CHOCH in the M5 retest | stop: original
+2022.02.17 10:01,V61,FILLED,buy,1889.34,1879.34,0.00,0.02,0.00,0.00,order filled
+2022.02.17 16:05,V61,POI,buy,1889.34,1879.34,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.02.17 21:55,V61,CLOSED,buy,1889.34,1879.34,0.00,0.02,17.72,0.88,win mfe=1.17 plan=3.00
+2022.02.18 00:20,V61,POI,buy,1889.34,1879.34,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.02.18 00:52,V61,GO_MARKET,buy,1900.48,1890.48,0.00,0.02,0.00,0.00,M1 engulfing in the M5 retest | stop: original
+2022.02.18 00:52,V61,FILLED,buy,1900.48,1890.48,0.00,0.02,0.00,0.00,order filled
+2022.02.18 01:56,V61,CLOSED,buy,1900.48,1890.48,0.00,0.02,-20.00,-0.99,loss mfe=-0.02 plan=3.00
+2022.02.22 07:05,V61,POI,buy,1900.48,1890.48,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.02.22 07:41,V61,BLOCK,buy,1900.48,1890.48,0.00,0.02,0.00,0.00,edge filter: gold too quiet (ATR ratio 0.96 < 1.00)
+2022.02.23 02:25,V61,POI,buy,1900.48,1890.48,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.02.23 08:55,V61,POI,sell,1900.48,1890.48,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.02.23 17:05,V61,POI,buy,1900.48,1890.48,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.02.23 17:24,V61,BLOCK,buy,1900.48,1890.48,0.00,0.02,0.00,0.00,edge filter: gold too quiet (ATR ratio 0.85 < 1.00)
+2022.02.24 08:55,V61,POI,buy,1900.48,1890.48,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.02.24 09:35,V61,POI,buy,1900.48,1890.48,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.02.25 10:30,V61,POI,sell,1900.48,1890.48,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.02.25 13:15,V61,POI,sell,1900.48,1890.48,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.02.25 13:40,V61,POI,sell,1900.48,1890.48,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.02.25 15:10,V61,POI,sell,1900.48,1890.48,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.03.01 15:50,V61,POI,buy,1900.48,1890.48,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.03.02 16:10,V61,POI,sell,1900.48,1890.48,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.03.02 16:22,V61,GO_MARKET,sell,1921.91,1931.91,0.00,0.02,0.00,0.00,M1 CHOCH in the M5 retest | stop: original
+2022.03.02 16:22,V61,FILLED,sell,1921.91,1931.91,0.00,0.02,0.00,0.00,order filled
+2022.03.02 17:05,V61,POI,sell,1921.91,1931.91,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.03.02 20:05,V61,CLOSED,sell,1921.91,1931.91,0.00,0.02,-20.00,-0.99,loss mfe=0.69 plan=3.00
+2022.03.03 03:50,V61,POI,sell,1921.91,1931.91,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.03.03 04:37,V61,BLOCK,sell,1921.91,1931.91,0.00,0.02,0.00,0.00,edge filter: gold too quiet (ATR ratio 0.84 < 1.00)
+2022.03.03 18:10,V61,POI,buy,1921.91,1931.91,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.03.03 20:05,V61,POI,buy,1921.91,1931.91,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.03.04 12:20,V61,POI,buy,1921.91,1931.91,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.03.04 14:30,V61,POI,buy,1921.91,1931.91,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.03.04 16:10,V61,POI,buy,1921.91,1931.91,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.03.07 01:05,V61,POI,buy,1921.91,1931.91,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.03.07 09:55,V61,POI,buy,1921.91,1931.91,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.03.07 10:40,V61,POI,buy,1921.91,1931.91,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.03.08 15:05,V61,POI,buy,1921.91,1931.91,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.03.08 17:05,V61,POI,buy,1921.91,1931.91,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.03.10 00:10,V61,POI,sell,1921.91,1931.91,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.03.10 00:22,V61,GO_MARKET,sell,1988.32,1998.32,0.00,0.02,0.00,0.00,M1 engulfing in the M5 retest | stop: original
+2022.03.10 00:22,V61,FILLED,sell,1988.32,1998.32,0.00,0.02,0.00,0.00,order filled
+2022.03.10 10:13,V61,CLOSED,sell,1988.32,1998.32,0.00,0.02,-20.00,-0.99,loss mfe=1.74 plan=3.00
+2022.03.10 12:40,V61,POI,buy,1988.32,1998.32,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.03.10 17:30,V61,POI,buy,1988.32,1998.32,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.03.11 13:50,V61,POI,sell,1988.32,1998.32,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.03.11 14:01,V61,BLOCK,sell,1988.32,1998.32,0.00,0.02,0.00,0.00,edge filter: gold too quiet (ATR ratio 0.79 < 1.00)
+2022.03.13 21:25,V61,POI,sell,1988.32,1998.32,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.03.14 10:25,V61,POI,sell,1988.32,1998.32,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.03.14 23:05,V61,POI,sell,1988.32,1998.32,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.03.15 00:20,V61,POI,sell,1988.32,1998.32,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.03.15 09:55,V61,POI,sell,1988.32,1998.32,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.03.15 12:15,V61,POI,sell,1988.32,1998.32,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.03.15 12:19,V61,BLOCK,sell,1988.32,1998.32,0.00,0.02,0.00,0.00,edge filter: gold too quiet (ATR ratio 0.82 < 1.00)
+2022.03.16 02:30,V61,POI,sell,1988.32,1998.32,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.03.16 05:35,V61,POI,sell,1988.32,1998.32,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.03.16 06:13,V61,BLOCK,sell,1988.32,1998.32,0.00,0.02,0.00,0.00,edge filter: gold too quiet (ATR ratio 0.64 < 1.00)
+2022.03.16 07:20,V61,POI,sell,1988.32,1998.32,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.03.16 12:50,V61,POI,sell,1988.32,1998.32,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.03.16 13:15,V61,POI,sell,1988.32,1998.32,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.03.16 17:20,V61,POI,sell,1988.32,1998.32,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.03.17 00:05,V61,POI,buy,1988.32,1998.32,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.03.17 00:09,V61,GO_MARKET,buy,1928.13,1918.13,0.00,0.02,0.00,0.00,M1 engulfing in the M5 retest | stop: original
+2022.03.17 00:09,V61,FILLED,buy,1928.13,1918.13,0.00,0.02,0.00,0.00,order filled
+2022.03.17 00:30,V61,POI,buy,1928.13,1918.13,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.03.17 09:05,V61,POI,buy,1928.13,1918.13,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.03.17 22:00,V61,CLOSED,buy,1928.13,1918.13,0.00,0.02,24.42,1.21,win mfe=2.16 plan=3.00
+2022.03.18 08:35,V61,POI,sell,1928.13,1918.13,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.03.18 08:48,V61,BLOCK,sell,1928.13,1918.13,0.00,0.02,0.00,0.00,edge filter: gold too quiet (ATR ratio 0.73 < 1.00)
+2022.03.18 17:40,V61,POI,sell,1928.13,1918.13,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.03.21 12:20,V61,POI,sell,1928.13,1918.13,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.03.22 02:00,V61,POI,buy,1928.13,1918.13,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.03.22 04:45,V61,POI,buy,1928.13,1918.13,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.03.22 12:35,V61,POI,sell,1928.13,1918.13,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.03.22 13:01,V61,BLOCK,sell,1928.13,1918.13,0.00,0.02,0.00,0.00,edge filter: gold too quiet (ATR ratio 0.84 < 1.00)
+2022.03.23 08:00,V61,POI,buy,1928.13,1918.13,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.03.24 09:30,V61,POI,buy,1928.13,1918.13,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.03.24 10:40,V61,POI,buy,1928.13,1918.13,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.03.24 13:20,V61,POI,buy,1928.13,1918.13,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.03.25 09:35,V61,POI,sell,1928.13,1918.13,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.03.28 01:15,V61,POI,sell,1928.13,1918.13,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.03.28 03:55,V61,POI,sell,1928.13,1918.13,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.03.28 08:30,V61,POI,sell,1928.13,1918.13,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.03.29 07:30,V61,POI,sell,1928.13,1918.13,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.03.29 08:30,V61,POI,sell,1928.13,1918.13,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.03.30 04:45,V61,POI,buy,1928.13,1918.13,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.03.30 13:35,V61,POI,buy,1928.13,1918.13,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.03.30 20:05,V61,POI,buy,1928.13,1918.13,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.03.30 20:14,V61,BLOCK,buy,1928.13,1918.13,0.00,0.02,0.00,0.00,edge filter: gold too quiet (ATR ratio 0.97 < 1.00)
+2022.03.31 15:30,V61,POI,buy,1928.13,1918.13,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.03.31 17:10,V61,POI,buy,1928.13,1918.13,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.03.31 17:59,V61,GO_MARKET,buy,1945.93,1935.93,0.00,0.02,0.00,0.00,M1 engulfing in the M5 retest | stop: original
+2022.03.31 17:59,V61,FILLED,buy,1945.93,1935.93,0.00,0.02,0.00,0.00,order filled
+2022.03.31 19:50,V61,CLOSED,buy,1945.93,1935.93,0.00,0.02,-20.00,-0.99,loss mfe=-0.02 plan=3.00
+2022.04.01 10:10,V61,POI,sell,1945.93,1935.93,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.04.01 13:15,V61,POI,sell,1945.93,1935.93,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.04.01 14:35,V61,POI,sell,1945.93,1935.93,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.04.04 04:15,V61,POI,sell,1945.93,1935.93,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.04.04 04:21,V61,BLOCK,sell,1945.93,1935.93,0.00,0.02,0.00,0.00,edge filter: gold too quiet (ATR ratio 0.98 < 1.00)
+2022.04.04 12:35,V61,POI,buy,1945.93,1935.93,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.04.05 05:45,V61,POI,buy,1945.93,1935.93,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.04.05 12:25,V61,POI,buy,1945.93,1935.93,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.04.05 16:00,V61,POI,sell,1945.93,1935.93,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.04.05 16:21,V61,GO_MARKET,sell,1924.65,1934.65,0.00,0.02,0.00,0.00,M1 engulfing in the M5 retest | stop: original
+2022.04.05 16:21,V61,FILLED,sell,1924.65,1934.65,0.00,0.02,0.00,0.00,order filled
+2022.04.05 20:55,V61,CLOSED,sell,1924.65,1934.65,0.00,0.02,1.64,0.08,win mfe=0.51 plan=3.00
+2022.04.06 00:50,V61,POI,sell,1924.65,1934.65,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.04.06 06:05,V61,POI,sell,1924.65,1934.65,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.04.06 06:49,V61,BLOCK,sell,1924.65,1934.65,0.00,0.02,0.00,0.00,edge filter: gold too quiet (ATR ratio 0.96 < 1.00)
+2022.04.06 13:35,V61,POI,buy,1924.65,1934.65,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.04.07 09:55,V61,POI,buy,1924.65,1934.65,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.04.07 11:20,V61,POI,buy,1924.65,1934.65,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.04.07 11:33,V61,BLOCK,buy,1924.65,1934.65,0.00,0.02,0.00,0.00,edge filter: gold too quiet (ATR ratio 0.63 < 1.00)
+2022.04.07 14:40,V61,POI,buy,1924.65,1934.65,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.04.07 14:54,V61,BLOCK,buy,1924.65,1934.65,0.00,0.02,0.00,0.00,edge filter: gold too quiet (ATR ratio 0.85 < 1.00)
+2022.04.11 11:50,V61,POI,buy,1924.65,1934.65,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.04.12 12:35,V61,POI,buy,1924.65,1934.65,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.04.12 12:41,V61,BLOCK,buy,1924.65,1934.65,0.00,0.02,0.00,0.00,edge filter: gold too quiet (ATR ratio 0.80 < 1.00)
+2022.04.12 14:50,V61,POI,buy,1924.65,1934.65,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.04.12 15:18,V61,GO_MARKET,buy,1973.14,1963.14,0.00,0.02,0.00,0.00,M1 engulfing in the M5 retest | stop: original
+2022.04.12 15:18,V61,FILLED,buy,1973.14,1963.14,0.00,0.02,0.00,0.00,order filled
+2022.04.12 20:55,V61,CLOSED,buy,1973.14,1963.14,0.00,0.02,-13.78,-0.68,loss mfe=0.27 plan=3.00
+2022.04.14 02:00,V61,POI,buy,1973.14,1963.14,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.04.14 02:19,V61,BLOCK,buy,1973.14,1963.14,0.00,0.02,0.00,0.00,edge filter: gold too quiet (ATR ratio 0.92 < 1.00)
+2022.04.14 06:50,V61,POI,sell,1973.14,1963.14,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.04.18 05:15,V61,POI,buy,1973.14,1963.14,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.04.18 06:30,V61,POI,buy,1973.14,1963.14,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.04.18 09:05,V61,POI,buy,1973.14,1963.14,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.04.18 09:25,V61,POI,buy,1973.14,1963.14,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.04.18 16:45,V61,POI,sell,1973.14,1963.14,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.04.19 14:40,V61,POI,sell,1973.14,1963.14,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.04.20 06:45,V61,POI,sell,1973.14,1963.14,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.04.22 10:20,V61,POI,sell,1973.14,1963.14,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.04.22 20:50,V61,POI,sell,1973.14,1963.14,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.04.25 00:50,V61,POI,sell,1973.14,1963.14,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.04.25 01:08,V61,GO_MARKET,sell,1926.36,1936.36,0.00,0.02,0.00,0.00,M1 CHOCH in the M5 retest | stop: original
+2022.04.25 01:08,V61,FILLED,sell,1926.36,1936.36,0.00,0.02,0.00,0.00,order filled
+2022.04.25 01:35,V61,POI,sell,1926.36,1936.36,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.04.25 01:50,V61,POI,sell,1926.36,1936.36,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.04.25 04:35,V61,POI,sell,1926.36,1936.36,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.04.25 10:40,V61,POI,sell,1926.36,1936.36,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.04.25 12:15,V61,POI,sell,1926.36,1936.36,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.04.25 20:55,V61,CLOSED,sell,1926.36,1936.36,0.00,0.02,56.86,2.82,win mfe=3.48 plan=3.00
+2022.04.26 05:40,V61,POI,buy,1926.36,1936.36,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.04.26 11:00,V61,POI,buy,1926.36,1936.36,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.04.27 02:25,V61,POI,sell,1926.36,1936.36,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.04.27 04:35,V61,POI,sell,1926.36,1936.36,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.04.27 13:45,V61,POI,sell,1926.36,1936.36,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.04.27 15:40,V61,POI,sell,1926.36,1936.36,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.04.27 19:35,V61,POI,sell,1926.36,1936.36,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.04.27 19:49,V61,GO_MARKET,sell,1886.18,1896.18,0.00,0.02,0.00,0.00,M1 engulfing in the M5 retest | stop: original
+2022.04.27 19:49,V61,FILLED,sell,1886.18,1896.18,0.00,0.02,0.00,0.00,order filled
+2022.04.27 20:55,V61,CLOSED,sell,1886.18,1896.18,0.00,0.02,0.74,0.04,win mfe=0.12 plan=3.00
+2022.04.27 22:55,V61,POI,sell,1886.18,1896.18,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.04.28 05:55,V61,POI,sell,1886.18,1896.18,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.04.28 05:57,V61,BLOCK,sell,1886.18,1896.18,0.00,0.02,0.00,0.00,edge filter: gold too quiet (ATR ratio 0.69 < 1.00)
+2022.04.28 12:45,V61,POI,buy,1886.18,1896.18,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.04.28 18:10,V61,POI,buy,1886.18,1896.18,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.04.29 10:30,V61,POI,buy,1886.18,1896.18,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.04.29 10:38,V61,BLOCK,buy,1886.18,1896.18,0.00,0.02,0.00,0.00,edge filter: gold too quiet (ATR ratio 0.81 < 1.00)
+2022.04.29 11:55,V61,POI,buy,1886.18,1896.18,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.05.02 05:05,V61,POI,sell,1886.18,1896.18,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.05.02 05:27,V61,GO_MARKET,sell,1883.10,1893.10,0.00,0.02,0.00,0.00,M1 engulfing in the M5 retest | stop: original
+2022.05.02 05:27,V61,FILLED,sell,1883.10,1893.10,0.00,0.02,0.00,0.00,order filled
+2022.05.02 08:25,V61,POI,sell,1883.10,1893.10,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.05.02 19:00,V61,POI,sell,1883.10,1893.10,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.05.02 20:55,V61,CLOSED,sell,1883.10,1893.10,0.00,0.02,39.50,1.96,win mfe=2.86 plan=3.00
+2022.05.03 07:05,V61,POI,sell,1883.10,1893.10,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.05.03 07:22,V61,BLOCK,sell,1883.10,1893.10,0.00,0.02,0.00,0.00,edge filter: gold too quiet (ATR ratio 0.79 < 1.00)
+2022.05.03 08:25,V61,POI,sell,1883.10,1893.10,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.05.04 06:05,V61,POI,sell,1883.10,1893.10,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.05.04 06:14,V61,BLOCK,sell,1883.10,1893.10,0.00,0.02,0.00,0.00,edge filter: gold too quiet (ATR ratio 0.67 < 1.00)
+2022.05.04 12:25,V61,POI,sell,1883.10,1893.10,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.05.04 23:50,V61,POI,buy,1883.10,1893.10,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.05.05 01:05,V61,POI,buy,1883.10,1893.10,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.05.05 11:10,V61,POI,buy,1883.10,1893.10,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.05.05 12:20,V61,POI,buy,1883.10,1893.10,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.05.05 23:50,V61,POI,sell,1883.10,1893.10,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.05.06 12:35,V61,POI,buy,1883.10,1893.10,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.05.09 08:40,V61,POI,sell,1883.10,1893.10,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.05.09 09:19,V61,BLOCK,sell,1883.10,1893.10,0.00,0.02,0.00,0.00,edge filter: gold too quiet (ATR ratio 0.75 < 1.00)
+2022.05.09 17:25,V61,POI,sell,1883.10,1893.10,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.05.09 17:50,V61,POI,sell,1883.10,1893.10,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.05.09 18:07,V61,GO_MARKET,sell,1856.63,1866.63,0.00,0.02,0.00,0.00,M1 CHOCH in the M5 retest | stop: original
+2022.05.09 18:07,V61,FILLED,sell,1856.63,1866.63,0.00,0.02,0.00,0.00,order filled
+2022.05.09 20:55,V61,CLOSED,sell,1856.63,1866.63,0.00,0.02,4.50,0.22,win mfe=0.48 plan=3.00
+2022.05.10 14:40,V61,POI,sell,1856.63,1866.63,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.05.10 17:25,V61,POI,sell,1856.63,1866.63,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.05.10 17:29,V61,GO_MARKET,sell,1841.59,1851.59,0.00,0.02,0.00,0.00,M1 engulfing in the M5 retest | stop: original
+2022.05.10 17:29,V61,FILLED,sell,1841.59,1851.59,0.00,0.02,0.00,0.00,order filled
+2022.05.10 19:45,V61,POI,sell,1841.59,1851.59,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.05.10 20:28,V61,BLOCK,sell,1841.59,1851.59,0.00,0.02,0.00,0.00,rulebook: one position at a time
+2022.05.10 20:55,V61,CLOSED,sell,1841.59,1851.59,0.00,0.02,6.44,0.32,win mfe=0.60 plan=3.00
+2022.05.11 09:00,V61,POI,buy,1841.59,1851.59,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.05.11 09:31,V61,BLOCK,buy,1841.59,1851.59,0.00,0.02,0.00,0.00,edge filter: gold too quiet (ATR ratio 0.88 < 1.00)
+2022.05.11 13:45,V61,POI,buy,1841.59,1851.59,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.05.11 17:20,V61,POI,buy,1841.59,1851.59,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.05.11 18:05,V61,POI,buy,1841.59,1851.59,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.05.12 00:40,V61,POI,buy,1841.59,1851.59,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.05.12 01:35,V61,POI,buy,1841.59,1851.59,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.05.12 01:46,V61,GO_MARKET,buy,1858.64,1848.64,0.00,0.02,0.00,0.00,M1 engulfing in the M5 retest | stop: original
+2022.05.12 01:46,V61,FILLED,buy,1858.64,1848.64,0.00,0.02,0.00,0.00,order filled
+2022.05.12 05:32,V61,CLOSED,buy,1858.64,1848.64,0.00,0.02,-20.00,-0.99,loss mfe=0.00 plan=3.00
+2022.05.12 13:55,V61,POI,sell,1858.64,1848.64,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.05.12 14:16,V61,GO_MARKET,sell,1842.19,1852.19,0.00,0.02,0.00,0.00,M1 engulfing in the M5 retest | stop: original
+2022.05.12 14:16,V61,FILLED,sell,1842.19,1852.19,0.00,0.02,0.00,0.00,order filled
+2022.05.12 18:40,V61,POI,sell,1842.19,1852.19,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.05.12 20:55,V61,CLOSED,sell,1842.19,1852.19,0.00,0.02,40.38,2.00,win mfe=2.05 plan=3.00
+2022.05.12 22:30,V61,POI,sell,1842.19,1852.19,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.05.13 11:55,V61,POI,sell,1842.19,1852.19,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.05.13 12:55,V61,POI,sell,1842.19,1852.19,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.05.13 19:30,V61,POI,sell,1842.19,1852.19,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.05.13 19:37,V61,GO_MARKET,sell,1807.51,1817.51,0.00,0.02,0.00,0.00,M1 engulfing in the M5 retest | stop: original
+2022.05.13 19:37,V61,FILLED,sell,1807.51,1817.51,0.00,0.02,0.00,0.00,order filled
+2022.05.13 20:55,V61,CLOSED,sell,1807.51,1817.51,0.00,0.02,-8.46,-0.42,loss mfe=0.01 plan=3.00
+2022.05.16 06:10,V61,POI,sell,1807.51,1817.51,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.05.16 07:40,V61,POI,sell,1807.51,1817.51,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.05.16 19:00,V61,POI,buy,1807.51,1817.51,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.05.17 05:45,V61,POI,buy,1807.51,1817.51,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.05.17 07:00,V61,POI,buy,1807.51,1817.51,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.05.17 18:15,V61,POI,sell,1807.51,1817.51,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.05.19 14:05,V61,POI,buy,1807.51,1817.51,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.05.19 14:36,V61,BLOCK,buy,1807.51,1817.51,0.00,0.02,0.00,0.00,edge filter: gold too quiet (ATR ratio 0.96 < 1.00)
+2022.05.23 03:05,V61,POI,buy,1807.51,1817.51,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.05.23 03:34,V61,GO_MARKET,buy,1854.16,1844.16,0.00,0.02,0.00,0.00,M1 engulfing in the M5 retest | stop: original
+2022.05.23 03:34,V61,FILLED,buy,1854.16,1844.16,0.00,0.02,0.00,0.00,order filled
+2022.05.23 05:50,V61,POI,buy,1854.16,1844.16,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.05.23 08:20,V61,POI,buy,1854.16,1844.16,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.05.23 20:55,V61,CLOSED,buy,1854.16,1844.16,0.00,0.02,-1.30,-0.06,loss mfe=1.11 plan=3.00
+2022.05.24 01:00,V61,POI,sell,1854.16,1844.16,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.05.24 08:00,V61,POI,buy,1854.16,1844.16,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.05.24 13:00,V61,POI,buy,1854.16,1844.16,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.05.24 13:50,V61,POI,buy,1854.16,1844.16,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.05.24 14:21,V61,BLOCK,buy,1854.16,1844.16,0.00,0.02,0.00,0.00,edge filter: gold too quiet (ATR ratio 0.89 < 1.00)
+2022.05.24 15:55,V61,POI,buy,1854.16,1844.16,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.05.25 06:10,V61,POI,sell,1854.16,1844.16,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.05.25 06:56,V61,BLOCK,sell,1854.16,1844.16,0.00,0.02,0.00,0.00,edge filter: gold too quiet (ATR ratio 0.73 < 1.00)
+2022.05.25 08:30,V61,POI,sell,1854.16,1844.16,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.05.25 10:15,V61,POI,sell,1854.16,1844.16,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.05.25 10:19,V61,BLOCK,sell,1854.16,1844.16,0.00,0.02,0.00,0.00,edge filter: gold too quiet (ATR ratio 0.72 < 1.00)
+2022.05.26 01:50,V61,POI,sell,1854.16,1844.16,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.05.26 04:30,V61,POI,sell,1854.16,1844.16,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.05.27 07:15,V61,POI,buy,1854.16,1844.16,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.05.27 12:05,V61,POI,buy,1854.16,1844.16,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.05.27 12:22,V61,BLOCK,buy,1854.16,1844.16,0.00,0.02,0.00,0.00,edge filter: gold too quiet (ATR ratio 0.87 < 1.00)
+2022.05.31 09:45,V61,POI,sell,1854.16,1844.16,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.05.31 10:08,V61,BLOCK,sell,1854.16,1844.16,0.00,0.02,0.00,0.00,edge filter: gold too quiet (ATR ratio 0.84 < 1.00)
+2022.05.31 14:05,V61,POI,sell,1854.16,1844.16,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.06.01 01:45,V61,POI,sell,1854.16,1844.16,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.06.01 04:50,V61,POI,sell,1854.16,1844.16,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.06.01 05:09,V61,GO_MARKET,sell,1832.01,1842.01,0.00,0.02,0.00,0.00,M1 engulfing in the M5 retest | stop: original
+2022.06.01 05:09,V61,FILLED,sell,1832.01,1842.01,0.00,0.02,0.00,0.00,order filled
+2022.06.01 09:00,V61,POI,sell,1832.01,1842.01,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.06.01 09:09,V61,BLOCK,sell,1832.01,1842.01,0.00,0.02,0.00,0.00,edge filter: gold too quiet (ATR ratio 0.95 < 1.00)
+2022.06.01 12:43,V61,CLOSED,sell,1832.01,1842.01,0.00,0.02,-20.00,-0.99,loss mfe=0.34 plan=3.00
+2022.06.02 00:20,V61,POI,buy,1832.01,1842.01,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.06.02 00:53,V61,GO_MARKET,buy,1847.62,1837.62,0.00,0.02,0.00,0.00,M1 engulfing in the M5 retest | stop: original
+2022.06.02 00:53,V61,FILLED,buy,1847.62,1837.62,0.00,0.02,0.00,0.00,order filled
+2022.06.02 09:20,V61,POI,buy,1847.62,1837.62,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.06.02 12:05,V61,POI,buy,1847.62,1837.62,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.06.02 16:15,V61,POI,buy,1847.62,1837.62,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.06.02 20:55,V61,CLOSED,buy,1847.62,1837.62,0.00,0.02,41.50,2.06,win mfe=2.28 plan=3.00
+2022.06.03 00:35,V61,POI,buy,1847.62,1837.62,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.06.03 00:47,V61,BLOCK,buy,1847.62,1837.62,0.00,0.02,0.00,0.00,edge filter: gold too quiet (ATR ratio 0.92 < 1.00)
+2022.06.06 07:25,V61,POI,sell,1847.62,1837.62,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.06.06 07:44,V61,BLOCK,sell,1847.62,1837.62,0.00,0.02,0.00,0.00,edge filter: gold too quiet (ATR ratio 0.69 < 1.00)
+2022.06.06 13:45,V61,POI,sell,1847.62,1837.62,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.06.06 13:57,V61,BLOCK,sell,1847.62,1837.62,0.00,0.02,0.00,0.00,edge filter: gold too quiet (ATR ratio 0.75 < 1.00)
+2022.06.06 23:25,V61,POI,sell,1847.62,1837.62,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.06.07 17:15,V61,POI,sell,1847.62,1837.62,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.06.07 23:55,V61,POI,buy,1847.62,1837.62,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.06.08 07:45,V61,POI,buy,1847.62,1837.62,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.06.08 08:09,V61,BLOCK,buy,1847.62,1837.62,0.00,0.02,0.00,0.00,edge filter: gold too quiet (ATR ratio 0.79 < 1.00)
+2022.06.09 03:30,V61,POI,buy,1847.62,1837.62,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.06.09 11:50,V61,POI,sell,1847.62,1837.62,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.06.10 00:15,V61,POI,sell,1847.62,1837.62,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.06.10 03:25,V61,POI,sell,1847.62,1837.62,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.06.10 09:30,V61,POI,sell,1847.62,1837.62,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.06.10 11:20,V61,POI,sell,1847.62,1837.62,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.06.12 22:05,V61,POI,buy,1847.62,1837.62,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.06.13 12:20,V61,POI,sell,1847.62,1837.62,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.06.14 15:40,V61,POI,sell,1847.62,1837.62,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.06.14 16:23,V61,BLOCK,sell,1847.62,1837.62,0.00,0.02,0.00,0.00,edge filter: gold too quiet (ATR ratio 0.99 < 1.00)
+2022.06.15 07:35,V61,POI,buy,1847.62,1837.62,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.06.15 12:50,V61,POI,buy,1847.62,1837.62,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.06.16 09:00,V61,POI,buy,1847.62,1837.62,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.06.16 15:00,V61,POI,buy,1847.62,1837.62,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.06.16 15:09,V61,BLOCK,buy,1847.62,1837.62,0.00,0.02,0.00,0.00,edge filter: gold too quiet (ATR ratio 0.97 < 1.00)
+2022.06.17 19:00,V61,POI,sell,1847.62,1837.62,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.06.17 19:47,V61,BLOCK,sell,1847.62,1837.62,0.00,0.02,0.00,0.00,edge filter: gold too quiet (ATR ratio 0.88 < 1.00)
+2022.06.21 04:30,V61,POI,sell,1847.62,1837.62,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.06.21 06:55,V61,POI,sell,1847.62,1837.62,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.06.21 10:25,V61,POI,sell,1847.62,1837.62,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.06.21 11:00,V61,POI,sell,1847.62,1837.62,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.06.21 11:08,V61,BLOCK,sell,1847.62,1837.62,0.00,0.02,0.00,0.00,edge filter: gold too quiet (ATR ratio 0.66 < 1.00)
+2022.06.21 11:45,V61,POI,sell,1847.62,1837.62,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.06.21 18:00,V61,POI,sell,1847.62,1837.62,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.06.21 18:24,V61,BLOCK,sell,1847.62,1837.62,0.00,0.02,0.00,0.00,edge filter: gold too quiet (ATR ratio 0.96 < 1.00)
+2022.06.21 23:05,V61,POI,sell,1847.62,1837.62,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.06.21 23:19,V61,BLOCK,sell,1847.62,1837.62,0.00,0.02,0.00,0.00,edge filter: gold too quiet (ATR ratio 0.92 < 1.00)
+2022.06.22 00:15,V61,POI,sell,1847.62,1837.62,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.06.22 02:10,V61,POI,sell,1847.62,1837.62,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.06.22 02:31,V61,BLOCK,sell,1847.62,1837.62,0.00,0.02,0.00,0.00,edge filter: gold too quiet (ATR ratio 0.92 < 1.00)
+2022.06.22 17:50,V61,POI,buy,1847.62,1837.62,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.06.22 18:31,V61,GO_MARKET,buy,1839.67,1829.67,0.00,0.02,0.00,0.00,M1 engulfing in the M5 retest | stop: original
+2022.06.22 18:31,V61,FILLED,buy,1839.67,1829.67,0.00,0.02,0.00,0.00,order filled
+2022.06.22 20:55,V61,CLOSED,buy,1839.67,1829.67,0.00,0.02,-2.92,-0.14,loss mfe=0.08 plan=3.00
+2022.06.23 07:45,V61,POI,buy,1839.67,1829.67,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.06.23 11:10,V61,POI,sell,1839.67,1829.67,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.06.24 01:05,V61,POI,sell,1839.67,1829.67,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.06.24 13:05,V61,POI,sell,1839.67,1829.67,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.06.27 06:35,V61,POI,buy,1839.67,1829.67,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.06.27 07:00,V61,POI,buy,1839.67,1829.67,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.06.27 10:40,V61,POI,buy,1839.67,1829.67,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.06.28 06:10,V61,POI,buy,1839.67,1829.67,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.06.28 06:21,V61,BLOCK,buy,1839.67,1829.67,0.00,0.02,0.00,0.00,edge filter: gold too quiet (ATR ratio 0.59 < 1.00)
+2022.06.28 08:45,V61,POI,buy,1839.67,1829.67,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.06.28 18:35,V61,POI,sell,1839.67,1829.67,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.06.29 09:40,V61,POI,sell,1839.67,1829.67,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.06.30 02:30,V61,POI,buy,1839.67,1829.67,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.07.01 05:35,V61,POI,sell,1839.67,1829.67,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.07.05 13:10,V61,POI,sell,1839.67,1829.67,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.07.05 15:30,V61,POI,sell,1839.67,1829.67,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.07.05 20:30,V61,POI,sell,1839.67,1829.67,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.07.06 13:55,V61,POI,sell,1839.67,1829.67,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.07.08 04:20,V61,POI,sell,1839.67,1829.67,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.07.11 11:40,V61,POI,sell,1839.67,1829.67,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.07.11 11:59,V61,BLOCK,sell,1839.67,1829.67,0.00,0.02,0.00,0.00,edge filter: gold too quiet (ATR ratio 0.62 < 1.00)
+2022.07.11 17:30,V61,POI,sell,1839.67,1829.67,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.07.12 12:50,V61,POI,sell,1839.67,1829.67,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.07.12 19:40,V61,POI,sell,1839.67,1829.67,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.07.12 19:43,V61,GO_MARKET,sell,1724.88,1734.88,0.00,0.02,0.00,0.00,M1 engulfing in the M5 retest | stop: original
+2022.07.12 19:43,V61,FILLED,sell,1724.88,1734.88,0.00,0.02,0.00,0.00,order filled
+2022.07.12 20:55,V61,CLOSED,sell,1724.88,1734.88,0.00,0.02,-3.12,-0.15,loss mfe=0.02 plan=3.00
+2022.07.13 00:05,V61,POI,sell,1724.88,1734.88,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.07.13 00:21,V61,BLOCK,sell,1724.88,1734.88,0.00,0.02,0.00,0.00,edge filter: gold too quiet (ATR ratio 0.93 < 1.00)
+2022.07.13 19:00,V61,POI,sell,1724.88,1734.88,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.07.14 06:15,V61,POI,sell,1724.88,1734.88,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.07.14 09:35,V61,POI,sell,1724.88,1734.88,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.07.14 13:00,V61,POI,sell,1724.88,1734.88,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.07.15 03:30,V61,POI,sell,1724.88,1734.88,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.07.15 04:30,V61,POI,sell,1724.88,1734.88,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.07.15 06:05,V61,POI,sell,1724.88,1734.88,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.07.15 06:18,V61,BLOCK,sell,1724.88,1734.88,0.00,0.02,0.00,0.00,edge filter: gold too quiet (ATR ratio 0.84 < 1.00)
+2022.07.15 10:10,V61,POI,sell,1724.88,1734.88,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.07.18 09:25,V61,POI,buy,1724.88,1734.88,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.07.18 18:55,V61,POI,sell,1724.88,1734.88,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.07.18 19:43,V61,BLOCK,sell,1724.88,1734.88,0.00,0.02,0.00,0.00,edge filter: gold too quiet (ATR ratio 1.00 < 1.00)
+2022.07.19 00:20,V61,POI,sell,1724.88,1734.88,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.07.19 00:38,V61,BLOCK,sell,1724.88,1734.88,0.00,0.02,0.00,0.00,edge filter: gold too quiet (ATR ratio 0.89 < 1.00)
+2022.07.20 05:45,V61,POI,sell,1724.88,1734.88,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.07.20 16:45,V61,POI,sell,1724.88,1734.88,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.07.20 17:55,V61,POI,sell,1724.88,1734.88,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.07.20 19:45,V61,POI,sell,1724.88,1734.88,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.07.21 01:05,V61,POI,sell,1724.88,1734.88,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.07.21 01:21,V61,GO_MARKET,sell,1691.28,1701.28,0.00,0.02,0.00,0.00,M1 engulfing in the M5 retest | stop: original
+2022.07.21 01:21,V61,FILLED,sell,1691.28,1701.28,0.00,0.02,0.00,0.00,order filled
+2022.07.21 06:25,V61,POI,sell,1691.28,1701.28,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.07.21 09:00,V61,POI,sell,1691.28,1701.28,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.07.21 09:36,V61,BLOCK,sell,1691.28,1701.28,0.00,0.02,0.00,0.00,edge filter: gold too quiet (ATR ratio 0.94 < 1.00)
+2022.07.21 10:45,V61,POI,sell,1691.28,1701.28,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.07.21 11:40,V61,POI,sell,1691.28,1701.28,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.07.21 12:48,V61,CLOSED,sell,1691.28,1701.28,0.00,0.02,-20.00,-0.99,loss mfe=1.03 plan=3.00
+2022.07.21 19:20,V61,POI,buy,1691.28,1701.28,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.07.22 09:25,V61,POI,buy,1691.28,1701.28,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.07.25 08:40,V61,POI,buy,1691.28,1701.28,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.07.25 08:49,V61,BLOCK,buy,1691.28,1701.28,0.00,0.02,0.00,0.00,edge filter: gold too quiet (ATR ratio 0.85 < 1.00)
+2022.07.26 12:25,V61,POI,sell,1691.28,1701.28,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.07.27 18:40,V61,POI,buy,1691.28,1701.28,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.07.28 01:35,V61,POI,buy,1691.28,1701.28,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.07.28 01:46,V61,GO_MARKET,buy,1740.39,1730.39,0.00,0.02,0.00,0.00,M1 engulfing in the M5 retest | stop: original
+2022.07.28 01:46,V61,FILLED,buy,1740.39,1730.39,0.00,0.02,0.00,0.00,order filled
+2022.07.28 07:10,V61,POI,buy,1740.39,1730.39,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.07.28 13:25,V61,POI,buy,1740.39,1730.39,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.07.28 13:36,V61,BLOCK,buy,1740.39,1730.39,0.00,0.02,0.00,0.00,rulebook: one position at a time
+2022.07.28 14:55,V61,POI,buy,1740.39,1730.39,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.07.28 15:13,V61,BLOCK,buy,1740.39,1730.39,0.00,0.02,0.00,0.00,rulebook: one position at a time
+2022.07.28 20:55,V61,CLOSED,buy,1740.39,1730.39,0.00,0.02,31.94,1.59,win mfe=1.66 plan=3.00
+2022.07.29 05:40,V61,POI,buy,1740.39,1730.39,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.07.29 05:44,V61,BLOCK,buy,1740.39,1730.39,0.00,0.02,0.00,0.00,edge filter: gold too quiet (ATR ratio 0.90 < 1.00)
+2022.08.02 22:20,V61,POI,sell,1740.39,1730.39,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.08.04 03:05,V61,POI,buy,1740.39,1730.39,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.08.04 04:05,V61,POI,buy,1740.39,1730.39,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.08.04 05:25,V61,POI,buy,1740.39,1730.39,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.08.04 08:55,V61,POI,buy,1740.39,1730.39,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.08.04 16:20,V61,POI,buy,1740.39,1730.39,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.08.04 16:32,V61,BLOCK,buy,1740.39,1730.39,0.00,0.02,0.00,0.00,edge filter: gold too quiet (ATR ratio 0.97 < 1.00)
+2022.08.04 17:50,V61,POI,buy,1740.39,1730.39,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.08.04 18:08,V61,GO_MARKET,buy,1792.34,1782.34,0.00,0.02,0.00,0.00,M1 engulfing in the M5 retest | stop: original
+2022.08.04 18:08,V61,FILLED,buy,1792.34,1782.34,0.00,0.02,0.00,0.00,order filled
+2022.08.04 20:55,V61,CLOSED,buy,1792.34,1782.34,0.00,0.02,-2.44,-0.12,loss mfe=0.25 plan=3.00
+2022.08.05 10:45,V61,POI,sell,1792.34,1782.34,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.08.05 12:35,V61,POI,sell,1792.34,1782.34,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.08.08 12:05,V61,POI,buy,1792.34,1782.34,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.08.08 12:25,V61,POI,buy,1792.34,1782.34,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.08.08 12:29,V61,BLOCK,buy,1792.34,1782.34,0.00,0.02,0.00,0.00,edge filter: gold too quiet (ATR ratio 0.72 < 1.00)
+2022.08.08 23:35,V61,POI,buy,1792.34,1782.34,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.08.09 05:45,V61,POI,buy,1792.34,1782.34,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.08.09 10:45,V61,POI,buy,1792.34,1782.34,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.08.09 12:40,V61,POI,buy,1792.34,1782.34,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.08.09 13:02,V61,BLOCK,buy,1792.34,1782.34,0.00,0.02,0.00,0.00,edge filter: gold too quiet (ATR ratio 0.95 < 1.00)
+2022.08.10 08:45,V61,POI,buy,1792.34,1782.34,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.08.10 09:02,V61,BLOCK,buy,1792.34,1782.34,0.00,0.02,0.00,0.00,edge filter: gold too quiet (ATR ratio 0.59 < 1.00)
+2022.08.10 12:35,V61,POI,buy,1792.34,1782.34,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.08.11 18:15,V61,POI,sell,1792.34,1782.34,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.08.11 18:38,V61,GO_MARKET,sell,1787.75,1797.75,0.00,0.02,0.00,0.00,M1 engulfing in the M5 retest | stop: original
+2022.08.11 18:38,V61,FILLED,sell,1787.75,1797.75,0.00,0.02,0.00,0.00,order filled
+2022.08.11 20:55,V61,CLOSED,sell,1787.75,1797.75,0.00,0.02,-4.06,-0.20,loss mfe=0.26 plan=3.00
+2022.08.12 00:30,V61,POI,sell,1787.75,1797.75,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.08.12 02:30,V61,POI,sell,1787.75,1797.75,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.08.12 17:05,V61,POI,buy,1787.75,1797.75,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.08.12 17:37,V61,GO_MARKET,buy,1799.68,1789.68,0.00,0.02,0.00,0.00,M1 CHOCH in the M5 retest | stop: original
+2022.08.12 17:37,V61,FILLED,buy,1799.68,1789.68,0.00,0.02,0.00,0.00,order filled
+2022.08.12 19:45,V61,POI,buy,1799.68,1789.68,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.08.12 20:55,V61,CLOSED,buy,1799.68,1789.68,0.00,0.02,3.86,0.19,win mfe=0.24 plan=3.00
+2022.08.14 22:00,V61,POI,buy,1799.68,1789.68,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.08.15 11:35,V61,POI,sell,1799.68,1789.68,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.08.15 23:00,V61,POI,sell,1799.68,1789.68,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.08.15 23:45,V61,POI,sell,1799.68,1789.68,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.08.16 15:20,V61,POI,sell,1799.68,1789.68,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.08.17 10:30,V61,POI,sell,1799.68,1789.68,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.08.17 12:35,V61,POI,sell,1799.68,1789.68,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.08.18 03:40,V61,POI,sell,1799.68,1789.68,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.08.19 00:10,V61,POI,sell,1799.68,1789.68,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.08.19 07:05,V61,POI,sell,1799.68,1789.68,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.08.19 10:05,V61,POI,sell,1799.68,1789.68,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.08.21 22:05,V61,POI,sell,1799.68,1789.68,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.08.22 06:05,V61,POI,sell,1799.68,1789.68,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.08.22 12:05,V61,POI,sell,1799.68,1789.68,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.08.22 22:50,V61,POI,sell,1799.68,1789.68,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.08.23 00:05,V61,POI,sell,1799.68,1789.68,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.08.24 05:15,V61,POI,buy,1799.68,1789.68,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.08.24 08:00,V61,POI,buy,1799.68,1789.68,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.08.24 08:16,V61,BLOCK,buy,1799.68,1789.68,0.00,0.02,0.00,0.00,edge filter: gold too quiet (ATR ratio 0.70 < 1.00)
+2022.08.25 00:35,V61,POI,buy,1799.68,1789.68,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.08.25 00:58,V61,GO_MARKET,buy,1753.21,1743.21,0.00,0.02,0.00,0.00,M1 engulfing in the M5 retest | stop: original
+2022.08.25 00:58,V61,FILLED,buy,1753.21,1743.21,0.00,0.02,0.00,0.00,order filled
+2022.08.25 04:50,V61,POI,buy,1753.21,1743.21,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.08.25 05:36,V61,BLOCK,buy,1753.21,1743.21,0.00,0.02,0.00,0.00,edge filter: gold too quiet (ATR ratio 0.92 < 1.00)
+2022.08.25 17:00,V61,POI,buy,1753.21,1743.21,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.08.25 17:23,V61,BLOCK,buy,1753.21,1743.21,0.00,0.02,0.00,0.00,rulebook: one position at a time
+2022.08.25 20:55,V61,CLOSED,buy,1753.21,1743.21,0.00,0.02,10.08,0.50,win mfe=1.22 plan=3.00
+2022.08.26 09:55,V61,POI,sell,1753.21,1743.21,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.08.26 14:55,V61,POI,sell,1753.21,1743.21,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.08.29 00:50,V61,POI,sell,1753.21,1743.21,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.08.29 07:20,V61,POI,sell,1753.21,1743.21,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.08.29 17:30,V61,POI,sell,1753.21,1743.21,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.08.29 23:05,V61,POI,sell,1753.21,1743.21,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.08.30 01:50,V61,POI,sell,1753.21,1743.21,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.08.30 01:58,V61,GO_MARKET,sell,1735.85,1745.85,0.00,0.02,0.00,0.00,M1 engulfing in the M5 retest | stop: original
+2022.08.30 01:58,V61,FILLED,sell,1735.85,1745.85,0.00,0.02,0.00,0.00,order filled
+2022.08.30 05:25,V61,POI,sell,1735.85,1745.85,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.08.30 06:30,V61,POI,sell,1735.85,1745.85,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.08.30 14:20,V61,POI,sell,1735.85,1745.85,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.08.30 20:00,V61,POI,sell,1735.85,1745.85,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.08.30 20:55,V61,CLOSED,sell,1735.85,1745.85,0.00,0.02,22.50,1.12,win mfe=1.46 plan=3.00
+2022.08.31 01:25,V61,POI,sell,1735.85,1745.85,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.08.31 02:06,V61,BLOCK,sell,1735.85,1745.85,0.00,0.02,0.00,0.00,edge filter: gold too quiet (ATR ratio 0.92 < 1.00)
+2022.08.31 08:20,V61,POI,sell,1735.85,1745.85,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.09.01 01:30,V61,POI,sell,1735.85,1745.85,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.09.01 10:40,V61,POI,sell,1735.85,1745.85,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.09.01 12:45,V61,POI,sell,1735.85,1745.85,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.09.05 04:30,V61,POI,buy,1735.85,1745.85,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.09.05 04:43,V61,GO_MARKET,buy,1713.57,1703.57,0.00,0.02,0.00,0.00,M1 engulfing in the M5 retest | stop: original
+2022.09.05 04:43,V61,FILLED,buy,1713.57,1703.57,0.00,0.02,0.00,0.00,order filled
+2022.09.05 22:00,V61,CLOSED,buy,1713.57,1703.57,0.00,0.02,-10.62,-0.53,loss mfe=0.21 plan=3.00
+2022.09.06 14:05,V61,POI,sell,1713.57,1703.57,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.09.06 19:00,V61,POI,sell,1713.57,1703.57,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.09.07 03:15,V61,POI,sell,1713.57,1703.57,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.09.07 03:38,V61,GO_MARKET,sell,1693.50,1703.50,0.00,0.02,0.00,0.00,M1 engulfing in the M5 retest | stop: original
+2022.09.07 03:38,V61,FILLED,sell,1693.50,1703.50,0.00,0.02,0.00,0.00,order filled
+2022.09.07 04:20,V61,POI,sell,1693.50,1703.50,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.09.07 04:32,V61,BLOCK,sell,1693.50,1703.50,0.00,0.02,0.00,0.00,rulebook: one position at a time
+2022.09.07 07:57,V61,CLOSED,sell,1693.50,1703.50,0.00,0.02,-20.00,-0.99,loss mfe=0.21 plan=3.00
+2022.09.07 09:20,V61,POI,buy,1693.50,1703.50,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.09.07 16:45,V61,POI,buy,1693.50,1703.50,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.09.08 01:25,V61,POI,buy,1693.50,1703.50,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.09.08 06:15,V61,POI,buy,1693.50,1703.50,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.09.08 09:25,V61,POI,buy,1693.50,1703.50,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.09.08 10:08,V61,BLOCK,buy,1693.50,1703.50,0.00,0.02,0.00,0.00,edge filter: gold too quiet (ATR ratio 0.79 < 1.00)
+2022.09.09 05:05,V61,POI,buy,1693.50,1703.50,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.09.09 06:20,V61,POI,buy,1693.50,1703.50,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.09.12 09:05,V61,POI,buy,1693.50,1703.50,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.09.12 09:48,V61,BLOCK,buy,1693.50,1703.50,0.00,0.02,0.00,0.00,edge filter: gold too quiet (ATR ratio 0.82 < 1.00)
+2022.09.12 11:05,V61,POI,buy,1693.50,1703.50,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.09.12 11:12,V61,BLOCK,buy,1693.50,1703.50,0.00,0.02,0.00,0.00,edge filter: gold too quiet (ATR ratio 0.89 < 1.00)
+2022.09.12 11:40,V61,POI,buy,1693.50,1703.50,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.09.12 11:49,V61,BLOCK,buy,1693.50,1703.50,0.00,0.02,0.00,0.00,edge filter: gold too quiet (ATR ratio 0.89 < 1.00)
+2022.09.12 23:20,V61,POI,buy,1693.50,1703.50,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.09.12 23:39,V61,GO_MARKET,buy,1725.58,1715.58,0.00,0.02,0.00,0.00,M1 engulfing in the M5 retest | stop: original
+2022.09.12 23:39,V61,FILLED,buy,1725.58,1715.58,0.00,0.02,0.00,0.00,order filled
+2022.09.12 23:45,V61,POI,buy,1725.58,1715.58,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.09.13 00:04,V61,BLOCK,buy,1725.58,1715.58,0.00,0.02,0.00,0.00,rulebook: one position at a time
+2022.09.13 04:05,V61,POI,sell,1725.58,1715.58,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.09.13 12:30,V61,CLOSED,buy,1725.58,1715.58,0.00,0.02,-20.00,-0.99,loss mfe=0.61 plan=3.00
+2022.09.13 22:05,V61,POI,sell,1725.58,1715.58,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.09.14 00:40,V61,POI,sell,1725.58,1715.58,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.09.15 07:10,V61,POI,sell,1725.58,1715.58,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.09.15 12:25,V61,POI,sell,1725.58,1715.58,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.09.15 13:40,V61,POI,sell,1725.58,1715.58,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.09.15 14:50,V61,POI,sell,1725.58,1715.58,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.09.15 16:10,V61,POI,sell,1725.58,1715.58,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.09.15 16:29,V61,GO_MARKET,sell,1663.77,1673.77,0.00,0.02,0.00,0.00,M1 engulfing in the M5 retest | stop: original
+2022.09.15 16:29,V61,FILLED,sell,1663.77,1673.77,0.00,0.02,0.00,0.00,order filled
+2022.09.15 20:55,V61,CLOSED,sell,1663.77,1673.77,0.00,0.02,-1.28,-0.06,loss mfe=0.21 plan=3.00
+2022.09.16 06:30,V61,POI,sell,1663.77,1673.77,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.09.16 07:50,V61,POI,sell,1663.77,1673.77,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.09.19 12:30,V61,POI,buy,1663.77,1673.77,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.09.20 00:05,V61,POI,buy,1663.77,1673.77,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.09.20 00:46,V61,BLOCK,buy,1663.77,1673.77,0.00,0.02,0.00,0.00,edge filter: gold too quiet (ATR ratio 0.86 < 1.00)
+2022.09.21 00:15,V61,POI,buy,1663.77,1673.77,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.09.23 10:50,V61,POI,sell,1663.77,1673.77,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.09.26 00:45,V61,POI,sell,1663.77,1673.77,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.09.26 03:45,V61,POI,sell,1663.77,1673.77,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.09.26 03:59,V61,GO_MARKET,sell,1638.79,1648.79,0.00,0.02,0.00,0.00,M1 engulfing in the M5 retest | stop: original
+2022.09.26 03:59,V61,FILLED,sell,1638.79,1648.79,0.00,0.02,0.00,0.00,order filled
+2022.09.26 07:29,V61,CLOSED,sell,1638.79,1648.79,0.00,0.02,-20.00,-0.99,loss mfe=0.41 plan=3.00
+2022.09.26 14:25,V61,POI,buy,1638.79,1648.79,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.09.28 00:45,V61,POI,sell,1638.79,1648.79,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.09.28 05:55,V61,POI,sell,1638.79,1648.79,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.09.28 07:10,V61,POI,sell,1638.79,1648.79,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.09.28 07:49,V61,BLOCK,sell,1638.79,1648.79,0.00,0.02,0.00,0.00,edge filter: gold too quiet (ATR ratio 0.63 < 1.00)
+2022.09.28 15:05,V61,POI,buy,1638.79,1648.79,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.09.28 17:05,V61,POI,buy,1638.79,1648.79,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.09.28 17:24,V61,GO_MARKET,buy,1662.15,1652.15,0.00,0.02,0.00,0.00,M1 engulfing in the M5 retest | stop: original
+2022.09.28 17:24,V61,FILLED,buy,1662.15,1652.15,0.00,0.02,0.00,0.00,order filled
+2022.09.28 20:55,V61,CLOSED,buy,1662.15,1652.15,0.00,0.02,-4.54,-0.23,loss mfe=0.04 plan=3.00
+2022.09.29 09:30,V61,POI,buy,1662.15,1652.15,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.09.29 11:20,V61,POI,buy,1662.15,1652.15,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.09.29 13:20,V61,POI,buy,1662.15,1652.15,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.09.29 15:10,V61,POI,buy,1662.15,1652.15,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.09.29 23:55,V61,POI,buy,1662.15,1652.15,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.09.30 14:00,V61,POI,buy,1662.15,1652.15,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.10.03 03:00,V61,POI,sell,1662.15,1652.15,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.10.03 03:07,V61,BLOCK,sell,1662.15,1652.15,0.00,0.02,0.00,0.00,edge filter: gold too quiet (ATR ratio 0.94 < 1.00)
+2022.10.03 04:10,V61,POI,sell,1662.15,1652.15,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.10.03 09:45,V61,POI,sell,1662.15,1652.15,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.10.03 19:50,V61,POI,buy,1662.15,1652.15,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.10.03 23:25,V61,POI,buy,1662.15,1652.15,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.10.03 23:36,V61,GO_MARKET,buy,1702.41,1692.41,0.00,0.02,0.00,0.00,M1 CHOCH in the M5 retest | stop: original
+2022.10.03 23:36,V61,FILLED,buy,1702.41,1692.41,0.00,0.02,0.00,0.00,order filled
+2022.10.04 04:40,V61,POI,buy,1702.41,1692.41,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.10.04 05:55,V61,POI,buy,1702.41,1692.41,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.10.04 10:25,V61,POI,buy,1702.41,1692.41,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.10.04 10:48,V61,BLOCK,buy,1702.41,1692.41,0.00,0.02,0.00,0.00,edge filter: gold too quiet (ATR ratio 0.80 < 1.00)
+2022.10.04 13:15,V61,POI,buy,1702.41,1692.41,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.10.04 14:05,V61,POI,buy,1702.41,1692.41,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.10.04 20:55,V61,CLOSED,buy,1702.41,1692.41,0.00,0.02,46.98,2.33,win mfe=2.70 plan=3.00
+2022.10.05 05:15,V61,POI,buy,1702.41,1692.41,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.10.05 06:25,V61,POI,buy,1702.41,1692.41,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.10.05 17:40,V61,POI,buy,1702.41,1692.41,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.10.06 00:05,V61,POI,buy,1702.41,1692.41,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.10.06 00:12,V61,GO_MARKET,buy,1720.26,1710.26,0.00,0.02,0.00,0.00,M1 engulfing in the M5 retest | stop: original
+2022.10.06 00:12,V61,FILLED,buy,1720.26,1710.26,0.00,0.02,0.00,0.00,order filled
+2022.10.06 05:40,V61,POI,buy,1720.26,1710.26,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.10.06 13:52,V61,CLOSED,buy,1720.26,1710.26,0.00,0.02,-20.00,-0.99,loss mfe=0.52 plan=3.00
+2022.10.07 11:30,V61,POI,sell,1720.26,1710.26,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.10.07 12:45,V61,POI,sell,1720.26,1710.26,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.10.10 01:05,V61,POI,sell,1720.26,1710.26,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.10.10 02:55,V61,POI,sell,1720.26,1710.26,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.10.10 04:25,V61,POI,sell,1720.26,1710.26,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.10.10 04:49,V61,BLOCK,sell,1720.26,1710.26,0.00,0.02,0.00,0.00,edge filter: gold too quiet (ATR ratio 0.97 < 1.00)
+2022.10.10 07:45,V61,POI,sell,1720.26,1710.26,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.10.10 14:40,V61,POI,sell,1720.26,1710.26,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.10.12 12:10,V61,POI,sell,1720.26,1710.26,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.10.14 08:20,V61,POI,sell,1720.26,1710.26,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.10.14 08:42,V61,BLOCK,sell,1720.26,1710.26,0.00,0.02,0.00,0.00,edge filter: gold too quiet (ATR ratio 0.86 < 1.00)
+2022.10.14 13:45,V61,POI,sell,1720.26,1710.26,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.10.14 14:12,V61,GO_MARKET,sell,1650.29,1660.29,0.00,0.02,0.00,0.00,M1 engulfing in the M5 retest | stop: original
+2022.10.14 14:12,V61,FILLED,sell,1650.29,1660.29,0.00,0.02,0.00,0.00,order filled
+2022.10.14 15:20,V61,POI,sell,1650.29,1660.29,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.10.14 16:00,V61,POI,sell,1650.29,1660.29,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.10.14 20:55,V61,CLOSED,sell,1650.29,1660.29,0.00,0.02,10.94,0.54,win mfe=1.00 plan=3.00
+2022.10.17 07:50,V61,POI,buy,1650.29,1660.29,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.10.17 09:45,V61,POI,buy,1650.29,1660.29,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.10.17 10:10,V61,POI,buy,1650.29,1660.29,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.10.18 01:00,V61,POI,buy,1650.29,1660.29,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.10.18 01:21,V61,BLOCK,buy,1650.29,1660.29,0.00,0.02,0.00,0.00,edge filter: gold too quiet (ATR ratio 0.87 < 1.00)
+2022.10.18 12:15,V61,POI,buy,1650.29,1660.29,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.10.18 12:23,V61,BLOCK,buy,1650.29,1660.29,0.00,0.02,0.00,0.00,edge filter: gold too quiet (ATR ratio 0.77 < 1.00)
+2022.10.19 10:25,V61,POI,sell,1650.29,1660.29,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.10.19 16:00,V61,POI,sell,1650.29,1660.29,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.10.19 19:05,V61,POI,sell,1650.29,1660.29,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.10.20 02:00,V61,POI,sell,1650.29,1660.29,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.10.20 14:20,V61,POI,buy,1650.29,1660.29,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.10.21 03:40,V61,POI,sell,1650.29,1660.29,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.10.21 07:10,V61,POI,sell,1650.29,1660.29,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.10.21 11:45,V61,POI,sell,1650.29,1660.29,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.10.21 12:02,V61,BLOCK,sell,1650.29,1660.29,0.00,0.02,0.00,0.00,edge filter: gold too quiet (ATR ratio 0.87 < 1.00)
+2022.10.21 13:00,V61,POI,buy,1650.29,1660.29,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.10.21 15:25,V61,POI,buy,1650.29,1660.29,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.10.21 17:05,V61,POI,buy,1650.29,1660.29,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.10.21 19:15,V61,POI,buy,1650.29,1660.29,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.10.21 19:46,V61,GO_MARKET,buy,1654.99,1644.99,0.00,0.02,0.00,0.00,M1 engulfing in the M5 retest | stop: original
+2022.10.21 19:46,V61,FILLED,buy,1654.99,1644.99,0.00,0.02,0.00,0.00,order filled
+2022.10.21 20:55,V61,CLOSED,buy,1654.99,1644.99,0.00,0.02,3.78,0.19,win mfe=0.25 plan=3.00
+2022.10.23 23:40,V61,POI,buy,1654.99,1644.99,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.10.24 13:45,V61,POI,sell,1654.99,1644.99,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.10.25 07:30,V61,POI,sell,1654.99,1644.99,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.10.25 07:34,V61,BLOCK,sell,1654.99,1644.99,0.00,0.02,0.00,0.00,edge filter: gold too quiet (ATR ratio 0.62 < 1.00)
+2022.10.25 09:00,V61,POI,sell,1654.99,1644.99,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.10.25 17:50,V61,POI,buy,1654.99,1644.99,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.10.26 02:30,V61,POI,buy,1654.99,1644.99,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.10.26 02:43,V61,GO_MARKET,buy,1655.23,1645.23,0.00,0.02,0.00,0.00,M1 engulfing in the M5 retest | stop: original
+2022.10.26 02:43,V61,FILLED,buy,1655.23,1645.23,0.00,0.02,0.00,0.00,order filled
+2022.10.26 06:15,V61,POI,buy,1655.23,1645.23,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.10.26 20:55,V61,CLOSED,buy,1655.23,1645.23,0.00,0.02,17.80,0.88,win mfe=1.97 plan=3.00
+2022.10.27 05:15,V61,POI,buy,1655.23,1645.23,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.10.27 05:34,V61,BLOCK,buy,1655.23,1645.23,0.00,0.02,0.00,0.00,edge filter: gold too quiet (ATR ratio 0.73 < 1.00)
+2022.10.28 12:30,V61,POI,sell,1655.23,1645.23,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.10.31 15:55,V61,POI,sell,1655.23,1645.23,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.10.31 16:12,V61,BLOCK,sell,1655.23,1645.23,0.00,0.02,0.00,0.00,edge filter: gold too quiet (ATR ratio 0.94 < 1.00)
+2022.10.31 18:00,V61,POI,sell,1655.23,1645.23,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.10.31 22:35,V61,POI,sell,1655.23,1645.23,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.10.31 23:19,V61,BLOCK,sell,1655.23,1645.23,0.00,0.02,0.00,0.00,edge filter: gold too quiet (ATR ratio 0.85 < 1.00)
+2022.11.02 02:00,V61,POI,buy,1655.23,1645.23,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.11.02 02:39,V61,GO_MARKET,buy,1651.46,1641.46,0.00,0.02,0.00,0.00,M1 engulfing in the M5 retest | stop: original
+2022.11.02 02:39,V61,FILLED,buy,1651.46,1641.46,0.00,0.02,0.00,0.00,order filled
+2022.11.02 07:00,V61,POI,buy,1651.46,1641.46,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.11.02 07:54,V61,BLOCK,buy,1651.46,1641.46,0.00,0.02,0.00,0.00,edge filter: gold too quiet (ATR ratio 0.72 < 1.00)
+2022.11.02 08:30,V61,POI,buy,1651.46,1641.46,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.11.02 09:35,V61,POI,buy,1651.46,1641.46,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.11.02 11:05,V61,POI,buy,1651.46,1641.46,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.11.02 11:19,V61,BLOCK,buy,1651.46,1641.46,0.00,0.02,0.00,0.00,edge filter: gold too quiet (ATR ratio 0.72 < 1.00)
+2022.11.02 18:20,V61,CLOSED,buy,1651.46,1641.46,0.00,0.02,-20.00,-0.99,loss mfe=1.80 plan=3.00
+2022.11.03 10:25,V61,POI,sell,1651.46,1641.46,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.11.04 10:20,V61,POI,buy,1651.46,1641.46,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.11.04 17:30,V61,POI,buy,1651.46,1641.46,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.11.08 00:05,V61,POI,sell,1651.46,1641.46,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.11.08 08:50,V61,POI,sell,1651.46,1641.46,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.11.09 15:10,V61,POI,buy,1651.46,1641.46,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.11.10 05:05,V61,POI,buy,1651.46,1641.46,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.11.10 05:46,V61,BLOCK,buy,1651.46,1641.46,0.00,0.02,0.00,0.00,edge filter: gold too quiet (ATR ratio 0.98 < 1.00)
+2022.11.10 13:00,V61,POI,buy,1651.46,1641.46,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.11.10 20:55,V61,POI,buy,1651.46,1641.46,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.11.10 21:47,V61,BLOCK,buy,1651.46,1641.46,0.00,0.02,0.00,0.00,timing: daily rollover window
+2022.11.11 08:50,V61,POI,buy,1651.46,1641.46,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.11.11 09:08,V61,GO_MARKET,buy,1763.51,1753.51,0.00,0.02,0.00,0.00,M1 engulfing in the M5 retest | stop: original
+2022.11.11 09:08,V61,FILLED,buy,1763.51,1753.51,0.00,0.02,0.00,0.00,order filled
+2022.11.11 18:10,V61,POI,buy,1763.51,1753.51,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.11.11 21:55,V61,CLOSED,buy,1763.51,1753.51,0.00,0.02,12.58,0.62,win mfe=0.91 plan=3.00
+2022.11.14 10:00,V61,POI,sell,1763.51,1753.51,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.11.14 10:03,V61,BLOCK,sell,1763.51,1753.51,0.00,0.02,0.00,0.00,edge filter: gold too quiet (ATR ratio 0.87 < 1.00)
+2022.11.14 20:05,V61,POI,buy,1763.51,1753.51,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.11.15 13:35,V61,POI,buy,1763.51,1753.51,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.11.15 23:55,V61,POI,buy,1763.51,1753.51,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.11.16 00:01,V61,GO_MARKET,buy,1781.22,1771.22,0.00,0.02,0.00,0.00,M1 engulfing in the M5 retest | stop: original
+2022.11.16 00:01,V61,FILLED,buy,1781.22,1771.22,0.00,0.02,0.00,0.00,order filled
+2022.11.16 04:04,V61,CLOSED,buy,1781.22,1771.22,0.00,0.02,-20.00,-0.99,loss mfe=0.00 plan=3.00
+2022.11.17 13:05,V61,POI,sell,1781.22,1771.22,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.11.17 23:30,V61,POI,sell,1781.22,1771.22,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.11.18 14:30,V61,POI,sell,1781.22,1771.22,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.11.18 18:50,V61,POI,sell,1781.22,1771.22,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.11.21 07:45,V61,POI,sell,1781.22,1771.22,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.11.21 08:14,V61,BLOCK,sell,1781.22,1771.22,0.00,0.02,0.00,0.00,edge filter: gold too quiet (ATR ratio 0.72 < 1.00)
+2022.11.21 19:55,V61,POI,sell,1781.22,1771.22,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.11.21 20:12,V61,BLOCK,sell,1781.22,1771.22,0.00,0.02,0.00,0.00,edge filter: gold too quiet (ATR ratio 0.98 < 1.00)
+2022.11.22 19:10,V61,POI,sell,1781.22,1771.22,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.11.22 19:45,V61,POI,sell,1781.22,1771.22,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.11.23 01:45,V61,POI,sell,1781.22,1771.22,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.11.23 03:30,V61,POI,sell,1781.22,1771.22,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.11.23 19:05,V61,POI,buy,1781.22,1771.22,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.11.24 00:25,V61,POI,buy,1781.22,1771.22,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.11.24 00:47,V61,GO_MARKET,buy,1754.18,1744.18,0.00,0.02,0.00,0.00,M1 engulfing in the M5 retest | stop: original
+2022.11.24 00:47,V61,FILLED,buy,1754.18,1744.18,0.00,0.02,0.00,0.00,order filled
+2022.11.24 10:15,V61,POI,buy,1754.18,1744.18,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.11.24 15:35,V61,POI,buy,1754.18,1744.18,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.11.24 15:58,V61,BLOCK,buy,1754.18,1744.18,0.00,0.02,0.00,0.00,edge filter: gold too quiet (ATR ratio 0.72 < 1.00)
+2022.11.24 23:00,V61,CLOSED,buy,1754.18,1744.18,0.00,0.02,0.26,0.01,win mfe=0.44 plan=3.00
+2022.11.25 01:40,V61,POI,buy,1754.18,1744.18,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.11.25 01:53,V61,BLOCK,buy,1754.18,1744.18,0.00,0.02,0.00,0.00,edge filter: gold too quiet (ATR ratio 0.70 < 1.00)
+2022.11.25 02:55,V61,POI,buy,1754.18,1744.18,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.11.25 04:00,V61,POI,buy,1754.18,1744.18,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.11.25 04:21,V61,BLOCK,buy,1754.18,1744.18,0.00,0.02,0.00,0.00,edge filter: gold too quiet (ATR ratio 0.71 < 1.00)
+2022.11.25 09:40,V61,POI,sell,1754.18,1744.18,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.11.28 01:15,V61,POI,sell,1754.18,1744.18,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.11.28 16:05,V61,POI,sell,1754.18,1744.18,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.11.28 18:10,V61,POI,sell,1754.18,1744.18,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.11.29 12:45,V61,POI,sell,1754.18,1744.18,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.11.29 13:15,V61,POI,sell,1754.18,1744.18,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.11.29 20:45,V61,POI,sell,1754.18,1744.18,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.11.29 21:03,V61,BLOCK,sell,1754.18,1744.18,0.00,0.02,0.00,0.00,timing: daily rollover window
+2022.11.30 06:45,V61,POI,sell,1754.18,1744.18,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.11.30 13:25,V61,POI,buy,1754.18,1744.18,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.11.30 23:10,V61,POI,buy,1754.18,1744.18,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.11.30 23:36,V61,GO_MARKET,buy,1771.03,1761.03,0.00,0.02,0.00,0.00,M1 engulfing in the M5 retest | stop: original
+2022.11.30 23:36,V61,FILLED,buy,1771.03,1761.03,0.00,0.02,0.00,0.00,order filled
+2022.12.01 11:30,V61,POI,buy,1771.03,1761.03,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.12.01 11:53,V61,BLOCK,buy,1771.03,1761.03,0.00,0.02,0.00,0.00,edge filter: gold too quiet (ATR ratio 1.00 < 1.00)
+2022.12.01 19:50,V61,POI,buy,1771.03,1761.03,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.12.01 21:55,V61,CLOSED,buy,1771.03,1761.03,0.00,0.02,63.90,3.17,win mfe=3.29 plan=3.00
+2022.12.01 23:15,V61,POI,buy,1771.03,1761.03,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.12.01 23:28,V61,GO_MARKET,buy,1803.60,1793.60,0.00,0.02,0.00,0.00,M1 engulfing in the M5 retest | stop: original
+2022.12.01 23:28,V61,FILLED,buy,1803.60,1793.60,0.00,0.02,0.00,0.00,order filled
+2022.12.02 06:15,V61,POI,buy,1803.60,1793.60,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.12.02 06:53,V61,BLOCK,buy,1803.60,1793.60,0.00,0.02,0.00,0.00,edge filter: gold too quiet (ATR ratio 0.81 < 1.00)
+2022.12.02 13:30,V61,CLOSED,buy,1803.60,1793.60,0.00,0.02,-20.00,-0.99,loss mfe=-0.03 plan=3.00
+2022.12.05 17:05,V61,POI,sell,1803.60,1793.60,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.12.07 07:35,V61,POI,buy,1803.60,1793.60,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.12.07 13:00,V61,POI,buy,1803.60,1793.60,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.12.07 19:50,V61,POI,buy,1803.60,1793.60,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.12.08 11:35,V61,POI,buy,1803.60,1793.60,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.12.08 11:49,V61,BLOCK,buy,1803.60,1793.60,0.00,0.02,0.00,0.00,edge filter: gold too quiet (ATR ratio 0.69 < 1.00)
+2022.12.08 13:10,V61,POI,buy,1803.60,1793.60,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.12.09 01:00,V61,POI,buy,1803.60,1793.60,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.12.09 16:25,V61,POI,buy,1803.60,1793.60,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.12.12 05:15,V61,POI,sell,1803.60,1793.60,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.12.12 13:00,V61,POI,sell,1803.60,1793.60,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.12.12 14:00,V61,POI,sell,1803.60,1793.60,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.12.12 14:40,V61,POI,sell,1803.60,1793.60,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.12.12 15:40,V61,POI,sell,1803.60,1793.60,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.12.12 15:46,V61,BLOCK,sell,1803.60,1793.60,0.00,0.02,0.00,0.00,edge filter: gold too quiet (ATR ratio 0.89 < 1.00)
+2022.12.12 17:35,V61,POI,sell,1803.60,1793.60,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.12.12 18:05,V61,POI,sell,1803.60,1793.60,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.12.13 10:30,V61,POI,buy,1803.60,1793.60,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.12.13 12:50,V61,POI,buy,1803.60,1793.60,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.12.14 11:50,V61,POI,sell,1803.60,1793.60,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.12.14 12:19,V61,BLOCK,sell,1803.60,1793.60,0.00,0.02,0.00,0.00,edge filter: gold too quiet (ATR ratio 0.68 < 1.00)
+2022.12.14 19:05,V61,POI,sell,1803.60,1793.60,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.12.15 00:30,V61,POI,sell,1803.60,1793.60,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.12.15 00:39,V61,GO_MARKET,sell,1806.05,1816.05,0.00,0.02,0.00,0.00,M1 engulfing in the M5 retest | stop: original
+2022.12.15 00:39,V61,FILLED,sell,1806.05,1816.05,0.00,0.02,0.00,0.00,order filled
+2022.12.15 04:15,V61,POI,sell,1806.05,1816.05,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.12.15 13:25,V61,POI,sell,1806.05,1816.05,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.12.15 13:38,V61,BLOCK,sell,1806.05,1816.05,0.00,0.02,0.00,0.00,rulebook: one position at a time
+2022.12.15 21:55,V61,CLOSED,sell,1806.05,1816.05,0.00,0.02,58.50,2.90,win mfe=3.22 plan=3.00
+2022.12.16 14:50,V61,POI,buy,1806.05,1816.05,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.12.16 18:35,V61,POI,buy,1806.05,1816.05,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.12.16 19:11,V61,GO_MARKET,buy,1791.31,1781.31,0.00,0.02,0.00,0.00,M1 engulfing in the M5 retest | stop: original
+2022.12.16 19:11,V61,FILLED,buy,1791.31,1781.31,0.00,0.02,0.00,0.00,order filled
+2022.12.16 20:00,V61,POI,buy,1791.31,1781.31,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.12.16 20:16,V61,BLOCK,buy,1791.31,1781.31,0.00,0.02,0.00,0.00,rulebook: one position at a time
+2022.12.16 21:55,V61,CLOSED,buy,1791.31,1781.31,0.00,0.02,3.34,0.17,win mfe=0.29 plan=3.00
+2022.12.20 00:05,V61,POI,sell,1791.31,1781.31,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.12.20 11:25,V61,POI,buy,1791.31,1781.31,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.12.20 11:44,V61,BLOCK,buy,1791.31,1781.31,0.00,0.02,0.00,0.00,edge filter: gold too quiet (ATR ratio 0.98 < 1.00)
+2022.12.21 01:10,V61,POI,buy,1791.31,1781.31,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.12.21 07:30,V61,POI,buy,1791.31,1781.31,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.12.21 07:38,V61,BLOCK,buy,1791.31,1781.31,0.00,0.02,0.00,0.00,edge filter: gold too quiet (ATR ratio 0.65 < 1.00)
+2022.12.21 15:10,V61,POI,buy,1791.31,1781.31,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.12.23 12:45,V61,POI,sell,1791.31,1781.31,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.12.23 13:35,V61,POI,sell,1791.31,1781.31,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.12.27 07:10,V61,POI,buy,1791.31,1781.31,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.12.27 09:25,V61,POI,buy,1791.31,1781.31,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.12.27 10:07,V61,BLOCK,buy,1791.31,1781.31,0.00,0.02,0.00,0.00,edge filter: gold too quiet (ATR ratio 0.73 < 1.00)
+2022.12.27 11:35,V61,POI,buy,1791.31,1781.31,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.12.27 12:09,V61,BLOCK,buy,1791.31,1781.31,0.00,0.02,0.00,0.00,edge filter: gold too quiet (ATR ratio 0.73 < 1.00)
+2022.12.29 08:20,V61,POI,buy,1791.31,1781.31,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.12.29 08:47,V61,BLOCK,buy,1791.31,1781.31,0.00,0.02,0.00,0.00,edge filter: gold too quiet (ATR ratio 0.76 < 1.00)
+2022.12.29 13:25,V61,POI,buy,1791.31,1781.31,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.12.29 14:35,V61,POI,buy,1791.31,1781.31,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.12.29 17:20,V61,POI,buy,1791.31,1781.31,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.12.29 17:55,V61,POI,buy,1791.31,1781.31,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.12.29 18:03,V61,GO_MARKET,buy,1818.79,1808.79,0.00,0.02,0.00,0.00,M1 engulfing in the M5 retest | stop: original
+2022.12.29 18:03,V61,FILLED,buy,1818.79,1808.79,0.00,0.02,0.00,0.00,order filled
+2022.12.29 21:55,V61,CLOSED,buy,1818.79,1808.79,0.00,0.02,-7.78,-0.39,loss mfe=0.13 plan=3.00
+2022.12.30 13:45,V61,POI,buy,1818.79,1808.79,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing
+2022.12.30 17:30,V61,POI,buy,1818.79,1808.79,0.00,0.02,0.00,0.00,M5 close beyond the last M5 swing

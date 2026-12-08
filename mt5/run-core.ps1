@@ -78,6 +78,33 @@ $runs = [ordered]@{
   # Edge filter (8 Dec 2026): before 13:00 UTC and H1 ATR(14) >= ATR(100). Found on train + 2023-24 + 2021-22 FEAT logs.
   V61E   = @{ InpV61 = "true"; InpLeaveOpen = "true"; InpRiskPctLower = 0.25; InpMaxTradesDay = 99; InpNoLossLock = "true"; InpV61VolMin = 1.0; InpV61LastHourUtc = 13 }
   LYF_E  = @{ InpV61 = "true"; InpLeaveOpen = "true"; InpRiskPctLower = 0.25; InpMaxTradesDay = 99; InpNoLossLock = "true"; InpV61VolMin = 1.0; InpV61LastHourUtc = 13; InpLyPips = 40; InpLyFirstFull = "true"; InpLyLayerFrac = 0.5; InpLyBEPips = 50; InpLyBEOnlyLayered = "true" }
+  # "More trades" checks (8 Dec 2026), all with the edge filter
+  E_MP3   = @{ InpV61 = "true"; InpLeaveOpen = "true"; InpRiskPctLower = 0.25; InpMaxTradesDay = 99; InpNoLossLock = "true"; InpV61VolMin = 1.0; InpV61LastHourUtc = 13; InpMaxPositions = 3; InpAddMinR = 0 }
+  EV_MP3  = @{ InpV61 = "true"; InpLeaveOpen = "true"; InpRiskPctLower = 0.25; InpMaxTradesDay = 99; InpNoLossLock = "true"; InpV61VolMin = 1.0; InpMaxPositions = 3; InpAddMinR = 0 }
+  E_CONTA = @{ InpV61 = "true"; InpLeaveOpen = "true"; InpRiskPctLower = 0.25; InpMaxTradesDay = 99; InpNoLossLock = "true"; InpV61VolMin = 1.0; InpV61LastHourUtc = 13; InpEdgeAll = "true"; InpCONT = "true"; InpContAddOnly = "true"; InpMaxPositions = 3; InpAddMinR = 0.5 }
+  E_CONTS = @{ InpV61 = "true"; InpLeaveOpen = "true"; InpRiskPctLower = 0.25; InpMaxTradesDay = 99; InpNoLossLock = "true"; InpV61VolMin = 1.0; InpV61LastHourUtc = 13; InpEdgeAll = "true"; InpCONT = "true" }
+  EV_CONTS= @{ InpV61 = "true"; InpLeaveOpen = "true"; InpRiskPctLower = 0.25; InpMaxTradesDay = 99; InpNoLossLock = "true"; InpV61VolMin = 1.0; InpEdgeAll = "true"; InpCONT = "true" }
+  E_LONG  = @{ InpV61 = "true"; InpLeaveOpen = "true"; InpRiskPctLower = 0.25; InpMaxTradesDay = 99; InpNoLossLock = "true"; InpV61VolMin = 1.0; InpV61LastHourUtc = 13; InpV61RetestMin = 90; InpV61ExpiryMin = 240 }
+  XAG_E   = @{ InpV61 = "true"; InpLeaveOpen = "true"; InpRiskPctLower = 0.25; InpMaxTradesDay = 99; InpNoLossLock = "true"; InpV61VolMin = 1.0; InpV61LastHourUtc = 13; InpV61ZoneHalf = 0.006; InpV61StopBuf = 0.012; InpV61MinStop = 0.06; InpV61MaxStop = 0.18; InpV61FallStop = 0.12; InpPipSize = 0.001 }
+  XAG_EV  = @{ InpV61 = "true"; InpLeaveOpen = "true"; InpRiskPctLower = 0.25; InpMaxTradesDay = 99; InpNoLossLock = "true"; InpV61VolMin = 1.0; InpV61ZoneHalf = 0.006; InpV61StopBuf = 0.012; InpV61MinStop = 0.06; InpV61MaxStop = 0.18; InpV61FallStop = 0.12; InpPipSize = 0.001 }
+  # Idea 4 (owner's priority, 8 Dec 2026): watch several M5 swing levels at once
+  L1_REG  = @{ InpV61 = "true"; InpLeaveOpen = "true"; InpRiskPctLower = 0.25; InpMaxTradesDay = 99; InpNoLossLock = "true"; InpV61Levels = 1 }
+  L3      = @{ InpV61 = "true"; InpLeaveOpen = "true"; InpRiskPctLower = 0.25; InpMaxTradesDay = 99; InpNoLossLock = "true"; InpV61Levels = 3 }
+  L5      = @{ InpV61 = "true"; InpLeaveOpen = "true"; InpRiskPctLower = 0.25; InpMaxTradesDay = 99; InpNoLossLock = "true"; InpV61Levels = 5 }
+  E_L3    = @{ InpV61 = "true"; InpLeaveOpen = "true"; InpRiskPctLower = 0.25; InpMaxTradesDay = 99; InpNoLossLock = "true"; InpV61VolMin = 1.0; InpV61LastHourUtc = 13; InpV61Levels = 3 }
+  E_L5    = @{ InpV61 = "true"; InpLeaveOpen = "true"; InpRiskPctLower = 0.25; InpMaxTradesDay = 99; InpNoLossLock = "true"; InpV61VolMin = 1.0; InpV61LastHourUtc = 13; InpV61Levels = 5 }
+  EV_L3   = @{ InpV61 = "true"; InpLeaveOpen = "true"; InpRiskPctLower = 0.25; InpMaxTradesDay = 99; InpNoLossLock = "true"; InpV61VolMin = 1.0; InpV61Levels = 3 }
+  EV_L5   = @{ InpV61 = "true"; InpLeaveOpen = "true"; InpRiskPctLower = 0.25; InpMaxTradesDay = 99; InpNoLossLock = "true"; InpV61VolMin = 1.0; InpV61Levels = 5 }
+  E_L3_MP = @{ InpV61 = "true"; InpLeaveOpen = "true"; InpRiskPctLower = 0.25; InpMaxTradesDay = 99; InpNoLossLock = "true"; InpV61VolMin = 1.0; InpV61LastHourUtc = 13; InpV61Levels = 3; InpMaxPositions = 3; InpAddMinR = 0 }
+  # Higher-TF swing levels (owner 8 Dec 2026): M5 close breaking the last M15 / H1 swing
+  HTF2     = @{ InpV61 = "true"; InpLeaveOpen = "true"; InpRiskPctLower = 0.25; InpMaxTradesDay = 99; InpNoLossLock = "true"; InpV61Htf = 2 }
+  E_HTF1   = @{ InpV61 = "true"; InpLeaveOpen = "true"; InpRiskPctLower = 0.25; InpMaxTradesDay = 99; InpNoLossLock = "true"; InpV61VolMin = 1.0; InpV61LastHourUtc = 13; InpV61Htf = 1 }
+  E_HTF2   = @{ InpV61 = "true"; InpLeaveOpen = "true"; InpRiskPctLower = 0.25; InpMaxTradesDay = 99; InpNoLossLock = "true"; InpV61VolMin = 1.0; InpV61LastHourUtc = 13; InpV61Htf = 2 }
+  EV_HTF2  = @{ InpV61 = "true"; InpLeaveOpen = "true"; InpRiskPctLower = 0.25; InpMaxTradesDay = 99; InpNoLossLock = "true"; InpV61VolMin = 1.0; InpV61Htf = 2 }
+  E_L3HTF2 = @{ InpV61 = "true"; InpLeaveOpen = "true"; InpRiskPctLower = 0.25; InpMaxTradesDay = 99; InpNoLossLock = "true"; InpV61VolMin = 1.0; InpV61LastHourUtc = 13; InpV61Levels = 3; InpV61Htf = 2 }
+  HCONF    = @{ InpV61 = "true"; InpLeaveOpen = "true"; InpRiskPctLower = 0.25; InpMaxTradesDay = 99; InpNoLossLock = "true"; InpV61HtfConfirm = "true" }
+  E_HCONF  = @{ InpV61 = "true"; InpLeaveOpen = "true"; InpRiskPctLower = 0.25; InpMaxTradesDay = 99; InpNoLossLock = "true"; InpV61VolMin = 1.0; InpV61LastHourUtc = 13; InpV61HtfConfirm = "true" }
+  EV_HCONF = @{ InpV61 = "true"; InpLeaveOpen = "true"; InpRiskPctLower = 0.25; InpMaxTradesDay = 99; InpNoLossLock = "true"; InpV61VolMin = 1.0; InpV61HtfConfirm = "true" }
   V61E_V = @{ InpV61 = "true"; InpLeaveOpen = "true"; InpRiskPctLower = 0.25; InpMaxTradesDay = 99; InpNoLossLock = "true"; InpV61VolMin = 1.0 }
   LYF_F_BE50LO = @{ InpV61 = "true"; InpLeaveOpen = "true"; InpRiskPctLower = 0.25; InpMaxTradesDay = 99; InpNoLossLock = "true"; InpLyPips = 40; InpLyFirstFull = "true"; InpLyLayerFrac = 1.0; InpLyBEPips = 50; InpLyBEOnlyLayered = "true" }
   LYF_H_NOBE   = @{ InpV61 = "true"; InpLeaveOpen = "true"; InpRiskPctLower = 0.25; InpMaxTradesDay = 99; InpNoLossLock = "true"; InpLyPips = 40; InpLyFirstFull = "true"; InpLyLayerFrac = 0.5 }
