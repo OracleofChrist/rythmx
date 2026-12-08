@@ -53,6 +53,7 @@ input double       InpTPL3             = 0;
 input double       InpTPLPct           = 25;
 input int          InpTPLBE            = 0;     // move the stop to breakeven after TP n (0 = never)
 input bool         InpTPLTrail         = false; // after TP2 the stop goes to TP1, after TP3 to TP2
+input double       InpBasketTPPips     = 0;     // SCALP TEST ONLY (owner 8 Dec 2026): close the WHOLE basket (first + layers) when price is this many pips past the FIRST entry; 0 = off
 input double       InpMinRR            = 1.5;   // minimum net reward-to-risk
 input double       InpTargetR          = 2.0;   // fixed target, net R (Brad Goh beginner 2R; TEST PARAM)
 input double       InpCommissionPerLot = 7.0;   // round-turn commission per lot
@@ -514,6 +515,12 @@ void ManageLive()
          for(int i = PositionsTotal() - 1; i >= 0; i--) { ulong t = PositionGetTicket(i);
             if(t > 0 && PositionGetString(POSITION_SYMBOL) == _Symbol && PositionGetInteger(POSITION_MAGIC) == InpMagic) trade.PositionClose(t); }
      }
+   if(InpBasketTPPips > 0 && g_open && !g_pending)
+     { double px = (g_dir > 0 ? SymbolInfoDouble(_Symbol, SYMBOL_BID) : SymbolInfoDouble(_Symbol, SYMBOL_ASK));
+       if(g_dir * (px - g_entry) >= InpBasketTPPips * InpPipSize)
+         { Log(g_sid, "BASKET_TP", g_dir, StringFormat("%.0f pips past the first entry: close the basket (%d layers)", InpBasketTPPips, g_lyN));
+           for(int i = PositionsTotal() - 1; i >= 0; i--) { ulong t = PositionGetTicket(i);
+              if(t > 0 && PositionGetString(POSITION_SYMBOL) == _Symbol && PositionGetInteger(POSITION_MAGIC) == InpMagic) trade.PositionClose(t); } } }
    if(InpBEAllPips > 0 && (g_open || ad_n > 0))
      {
       double vs = 0, ws = 0; int dd = 0;

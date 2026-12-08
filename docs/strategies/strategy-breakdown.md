@@ -474,3 +474,10 @@ Ladder does not add trades; BE after TP2 matches a plain 300-pip TP with a small
 | none, 0.95 RX24_95 | ~0.9 | 1.20/1.07/1.35 |
 Scalp versions (RXS*) are a little weaker. Holdout (used once each): RX16_95 left open 69 trades (~0.65/day), +0.25R, PF 1.30, DD 4.3%;
 RXS16_95 300-pip scalp 75 trades, -0.07R, PF 0.89 (lost). No profitability claim.
+
+## Scalp test round (8 Dec 2026) — PAUSED, nothing run yet
+- Built: `InpBasketTPPips` (TEST ONLY): close the whole basket when price is N pips past the first entry. 100-pip stop = `InpV61MinStop/MaxStop/FallStop = 10`.
+- 8 runs added in `mt5/run-core.ps1`: `SP_{H1|HM}_{L|N}_{B|T}` (H1-only vs H1+M15 bias · layering on/off · basket +50 pips vs TP ladder 50/100/200/300 with BE after TP2). NY kept (no time cut), vol filter 0.95, 3 levels + M15/H1, confirmations 163.
+- Stopped by the owner before any finished. Resume with:
+  `.\run-core.ps1 -Periods train -TrainModel 4 -TrainLabel scalp -Only SP_H1_L_B,SP_H1_L_T,SP_H1_N_B,SP_H1_N_T,SP_HM_L_B,SP_HM_L_T,SP_HM_N_B,SP_HM_N_T`
+- Then: best 2 on 2021-22 and 2023-24, then holdout once. Pass mark: profit after costs in all periods, PF ≥ 1.3, ≥ 4 trades/day, DD < 15%.
