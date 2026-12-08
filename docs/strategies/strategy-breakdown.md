@@ -444,3 +444,33 @@ Cells: trades, avg net R, PF. 2021-22 | 2023-24 | 2025-26 (train).
 Winner: **E_L3HTF2** — the most trades that still passes 5.8 in all three periods. Holdout (Jul-Nov 2026, used once):
 30 trades, +0.59R, PF 1.63, DD 2.1% (FAIL only on the 60-trade minimum). ~1.7 trades a week on gold.
 Dropped: standalone CONT, silver, the "must also break M15/H1" rule. No profitability claim.
+
+## Funnel, 8 confirmations, scalp TP, TP1-TP4 ladder, relaxed filter (8 Dec 2026)
+
+**Funnel** (`InpV61Funnel`, E_L3HTF2, 2025-26, per day): ~11 levels broken; 4.8 retests with no M1 engulfing/CHOCH;
+3.4 never retested; 0.9 never left the zone; 1.7 triggers; filters remove ~1.5 (after 13:00 0.8, too quiet 0.7); 0.3 trades.
+H1 and M15 disagree on ~30% of M5 bars (no direction). Fixes tested (trades 21-22/23-24/25-26, PF):
+looser trigger F_TRIG 196/208/198 1.29/1.26/1.42; H1-only F_H1 236/234/180 1.30/1.12/1.89; 90-min retest F_RET90 181/178/138 1.45/1.19/1.93;
+all F_ALL 276/287/277 1.13/1.11/1.63 — more trades, less total profit.
+
+**8 M1 confirmations** (`InpV61Confirm` bitmask, any one fires; each alone, trades / PF 21-22, 23-24, 25-26):
+1 engulfing 160/154/124 1.43/1.33/1.99 (best) | 2 CHOCH 89/97/43 1.73/1.13/1.94 | 4 pin bar 174/185/148 1.31/1.22/1.59 |
+8 sweep & reclaim 170/196/171 1.42/1.17/1.21 | 16 inside-bar breakout 69/83/50 1.50/1.12/2.07 | 32 star 89/95/65 1.84/1.22/1.76 |
+64 tweezer 158/180/134 1.19/1.16/1.43 (weakest) | 128 momentum 173/178/146 1.33/1.24/1.90 | all 255: 208/236/237 1.24/1.15/1.54.
+Best four (163 = engulfing + CHOCH + star + momentum) CF163: 186/198/171, PF 1.39/1.25/1.95.
+
+**Scalp TP (max 300 pips, flat 16:55 NY)**: SC300_E PF 1.43/1.30/1.63, DD ~3% (vs ~7% left open); TP 150 pips is mostly blocked
+by the 1.5R rulebook minimum with a ~100-pip stop. **TP1-TP4 ladder** (`InpTPL1..3`, 25% each, TP4 = 300):
+75/150/225/300 no BE 1.39/1.27/1.56; BE after TP2 1.44/1.22/1.86 DD 2.1%; BE after TP1 1.36/1.21/2.00 DD 1.5%; trail 1.37/1.16/1.87.
+Ladder does not add trades; BE after TP2 matches a plain 300-pip TP with a smaller drawdown.
+
+**Relaxed filter** (CF163, `InpV61LastHourUtc` / `InpV61VolMin`), trades/day and PF 21-22/23-24/25-26:
+| Run | per day | PF | 
+|---|---|---|
+| 13:00, 1.00 (CF163) | ~0.4 | 1.39/1.25/1.95 |
+| 14:00, 0.95 RX14_95 | ~0.5 | 1.41/1.21/1.66 |
+| 16:00, 0.95 RX16_95 | ~0.6 | 1.41/1.16/1.63 |
+| none, 1.00 RX24_100 | ~0.8 | 1.20/1.15/1.56 |
+| none, 0.95 RX24_95 | ~0.9 | 1.20/1.07/1.35 |
+Scalp versions (RXS*) are a little weaker. Holdout (used once each): RX16_95 left open 69 trades (~0.65/day), +0.25R, PF 1.30, DD 4.3%;
+RXS16_95 300-pip scalp 75 trades, -0.07R, PF 0.89 (lost). No profitability claim.
