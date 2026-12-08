@@ -359,3 +359,17 @@ Gold, $10 stop, $10,000 test account, half-size layers every 40 pips (train):
 | $25 | first 0.02 lots, no layer fits (max $24.9) | 301 | 1.40 | 4.5% |
 | $12 | first 0.01 lots, no layer; 8 setups left | 298 | 1.31 | 2.5% |
 | $5 | every setup left: below one minimum lot with a $10 stop | 0 | - | - |
+
+## One-time holdout: no layering vs option 3 (8 Dec 2026)
+
+Holdout 2026.07.01–2026.11.30, real ticks (Model 4), run once per candidate, owner asked for BOTH.
+
+| Run | Trades | Win % | Avg net R | PF | Max DD | 5.8 check |
+|---|---|---|---|---|---|---|
+| V61T_BASE (no layering) | 96 | 20.8 | +0.21 | 1.30 (just under 1.3) | 3.9% | FAIL |
+| LYF_H_BE50LO (option 3 layering) | 98 | 33.7 | +0.51 | 1.79 | 4.0% | PASS |
+
+Across all three periods option 3: train +0.15R PF 1.28 (DD 6.5%), 2023-24 +0.08R PF 1.18, holdout +0.51R PF 1.79.
+It passes the holdout only. The train DD is above 6% and 2023-24 is weak, so it is not a proven edge.
+Layering adds to a losing trade: it stays TEST ONLY and is never used live.
+No profitability claim. Next: forward-test on demo in the Strategy Tester as new months arrive, and re-check 2023-24.

@@ -1,0 +1,1017 @@
+time_utc,strategy,event,dir,entry,sl,tp,lots,result_money,result_R,reason
+2026.06.30 22:55,V61,POI,sell,0.00,0.00,0.00,0.00,0.00,0.00,M5 close beyond the last M5 swing
+2026.06.30 23:25,V61,POI,sell,0.00,0.00,0.00,0.00,0.00,0.00,M5 close beyond the last M5 swing
+2026.06.30 23:50,V61,POI,sell,0.00,0.00,0.00,0.00,0.00,0.00,M5 close beyond the last M5 swing
+2026.07.01 00:18,V61,GO_MARKET,sell,4006.20,4016.20,3974.40,0.04,0.00,0.00,M1 engulfing in the M5 retest
+2026.07.01 00:18,V61,FILLED,sell,4006.20,4016.20,3974.40,0.04,0.00,0.00,order filled
+2026.07.01 00:20,V61,POI,sell,4006.20,4016.20,3974.40,0.04,0.00,0.00,M5 close beyond the last M5 swing
+2026.07.01 00:27,V61,BLOCK,sell,4006.20,4016.20,3974.40,0.04,0.00,0.00,rulebook: one position at a time
+2026.07.01 01:53,V61,CLOSED,sell,4006.20,4016.20,3974.40,0.04,127.56,3.17,win
+2026.07.01 02:05,V61,POI,sell,4006.20,4016.20,3974.40,0.04,0.00,0.00,M5 close beyond the last M5 swing
+2026.07.01 03:35,V61,POI,sell,4006.20,4016.20,3974.40,0.04,0.00,0.00,M5 close beyond the last M5 swing
+2026.07.01 05:15,V61,POI,sell,4006.20,4016.20,3974.40,0.04,0.00,0.00,M5 close beyond the last M5 swing
+2026.07.01 06:10,V61,POI,sell,4006.20,4016.20,3974.40,0.04,0.00,0.00,M5 close beyond the last M5 swing
+2026.07.01 07:15,V61,POI,sell,4006.20,4016.20,3974.40,0.04,0.00,0.00,M5 close beyond the last M5 swing
+2026.07.01 14:35,V61,POI,buy,4006.20,4016.20,3974.40,0.04,0.00,0.00,M5 close beyond the last M5 swing
+2026.07.02 00:50,V61,POI,buy,4006.20,4016.20,3974.40,0.04,0.00,0.00,M5 close beyond the last M5 swing
+2026.07.02 02:45,V61,POI,buy,4006.20,4016.20,3974.40,0.04,0.00,0.00,M5 close beyond the last M5 swing
+2026.07.02 06:05,V61,POI,buy,4006.20,4016.20,3974.40,0.04,0.00,0.00,M5 close beyond the last M5 swing
+2026.07.02 08:55,V61,POI,buy,4006.20,4016.20,3974.40,0.04,0.00,0.00,M5 close beyond the last M5 swing
+2026.07.02 11:45,V61,POI,buy,4006.20,4016.20,3974.40,0.04,0.00,0.00,M5 close beyond the last M5 swing
+2026.07.02 12:35,V61,POI,buy,4006.20,4016.20,3974.40,0.04,0.00,0.00,M5 close beyond the last M5 swing
+2026.07.02 13:50,V61,POI,buy,4006.20,4016.20,3974.40,0.04,0.00,0.00,M5 close beyond the last M5 swing
+2026.07.02 18:10,V61,POI,buy,4006.20,4016.20,3974.40,0.04,0.00,0.00,M5 close beyond the last M5 swing
+2026.07.02 18:35,V61,POI,buy,4006.20,4016.20,3974.40,0.04,0.00,0.00,M5 close beyond the last M5 swing
+2026.07.02 22:05,V61,POI,buy,4006.20,4016.20,3974.40,0.04,0.00,0.00,M5 close beyond the last M5 swing
+2026.07.02 23:10,V61,POI,buy,4006.20,4016.20,3974.40,0.04,0.00,0.00,M5 close beyond the last M5 swing
+2026.07.03 00:15,V61,POI,buy,4006.20,4016.20,3974.40,0.04,0.00,0.00,M5 close beyond the last M5 swing
+2026.07.03 02:40,V61,POI,buy,4006.20,4016.20,3974.40,0.04,0.00,0.00,M5 close beyond the last M5 swing
+2026.07.03 11:15,V61,POI,buy,4006.20,4016.20,3974.40,0.04,0.00,0.00,M5 close beyond the last M5 swing
+2026.07.05 22:35,V61,POI,buy,4006.20,4016.20,3974.40,0.04,0.00,0.00,M5 close beyond the last M5 swing
+2026.07.05 23:30,V61,POI,buy,4006.20,4016.20,3974.40,0.04,0.00,0.00,M5 close beyond the last M5 swing
+2026.07.06 06:00,V61,POI,sell,4006.20,4016.20,3974.40,0.04,0.00,0.00,M5 close beyond the last M5 swing
+2026.07.06 06:04,V61,GO_MARKET,sell,4146.69,4157.80,4111.56,0.04,0.00,0.00,M1 engulfing in the M5 retest
+2026.07.06 06:04,V61,FILLED,sell,4146.69,4157.80,4111.56,0.04,0.00,0.00,order filled
+2026.07.06 06:30,V61,CLOSED,sell,4146.69,4157.80,4111.56,0.04,-44.56,-1.00,loss
+2026.07.06 09:30,V61,POI,sell,4146.69,4157.80,4111.56,0.04,0.00,0.00,M5 close beyond the last M5 swing
+2026.07.06 12:25,V61,POI,sell,4146.69,4157.80,4111.56,0.04,0.00,0.00,M5 close beyond the last M5 swing
+2026.07.06 14:45,V61,POI,sell,4146.69,4157.80,4111.56,0.04,0.00,0.00,M5 close beyond the last M5 swing
+2026.07.07 00:40,V61,POI,sell,4146.69,4157.80,4111.56,0.04,0.00,0.00,M5 close beyond the last M5 swing
+2026.07.07 02:50,V61,POI,sell,4146.69,4157.80,4111.56,0.04,0.00,0.00,M5 close beyond the last M5 swing
+2026.07.07 03:45,V61,POI,sell,4146.69,4157.80,4111.56,0.04,0.00,0.00,M5 close beyond the last M5 swing
+2026.07.07 05:15,V61,POI,sell,4146.69,4157.80,4111.56,0.04,0.00,0.00,M5 close beyond the last M5 swing
+2026.07.07 08:00,V61,POI,sell,4146.69,4157.80,4111.56,0.04,0.00,0.00,M5 close beyond the last M5 swing
+2026.07.07 17:45,V61,POI,buy,4146.69,4157.80,4111.56,0.04,0.00,0.00,M5 close beyond the last M5 swing
+2026.07.08 08:20,V61,POI,sell,4146.69,4157.80,4111.56,0.04,0.00,0.00,M5 close beyond the last M5 swing
+2026.07.08 09:45,V61,POI,sell,4146.69,4157.80,4111.56,0.04,0.00,0.00,M5 close beyond the last M5 swing
+2026.07.08 15:15,V61,POI,sell,4146.69,4157.80,4111.56,0.04,0.00,0.00,M5 close beyond the last M5 swing
+2026.07.09 02:55,V61,POI,sell,4146.69,4157.80,4111.56,0.04,0.00,0.00,M5 close beyond the last M5 swing
+2026.07.09 07:00,V61,POI,buy,4146.69,4157.80,4111.56,0.04,0.00,0.00,M5 close beyond the last M5 swing
+2026.07.09 07:50,V61,POI,buy,4146.69,4157.80,4111.56,0.04,0.00,0.00,M5 close beyond the last M5 swing
+2026.07.09 07:53,V61,GO_MARKET,buy,4109.98,4099.98,4141.78,0.05,0.00,0.00,M1 engulfing in the M5 retest
+2026.07.09 07:53,V61,FILLED,buy,4109.98,4099.98,4141.78,0.05,0.00,0.00,order filled
+2026.07.09 08:25,V61,POI,buy,4109.98,4099.98,4141.78,0.05,0.00,0.00,M5 close beyond the last M5 swing
+2026.07.09 10:48,V61,CLOSED,buy,4109.98,4099.98,4141.78,0.05,-50.00,-0.99,loss
+2026.07.09 11:55,V61,POI,buy,4109.98,4099.98,4141.78,0.05,0.00,0.00,M5 close beyond the last M5 swing
+2026.07.09 12:07,V61,GO_MARKET,buy,4109.22,4099.22,4141.02,0.04,0.00,0.00,M1 engulfing in the M5 retest
+2026.07.09 12:07,V61,FILLED,buy,4109.22,4099.22,4141.02,0.04,0.00,0.00,order filled
+2026.07.09 12:40,V61,POI,buy,4109.22,4099.22,4141.02,0.04,0.00,0.00,M5 close beyond the last M5 swing
+2026.07.09 13:25,V61,POI,buy,4109.22,4099.22,4141.02,0.04,0.00,0.00,M5 close beyond the last M5 swing
+2026.07.09 13:43,V61,BLOCK,buy,4109.22,4099.22,4141.02,0.04,0.00,0.00,rulebook: one position at a time
+2026.07.09 14:05,V61,POI,buy,4109.22,4099.22,4141.02,0.04,0.00,0.00,M5 close beyond the last M5 swing
+2026.07.09 15:00,V61,POI,buy,4109.22,4099.22,4141.02,0.04,0.00,0.00,M5 close beyond the last M5 swing
+2026.07.09 16:30,V61,POI,buy,4109.22,4099.22,4141.02,0.04,0.00,0.00,M5 close beyond the last M5 swing
+2026.07.09 16:42,V61,BLOCK,buy,4109.22,4099.22,4141.02,0.04,0.00,0.00,rulebook: one position at a time
+2026.07.10 03:55,V61,POI,sell,4109.22,4099.22,4141.02,0.04,0.00,0.00,M5 close beyond the last M5 swing
+2026.07.10 04:07,V61,BLOCK,sell,4109.22,4099.22,4141.02,0.04,0.00,0.00,rulebook: one position at a time
+2026.07.10 05:40,V61,POI,sell,4109.22,4099.22,4141.02,0.04,0.00,0.00,M5 close beyond the last M5 swing
+2026.07.10 07:45,V61,POI,sell,4109.22,4099.22,4141.02,0.04,0.00,0.00,M5 close beyond the last M5 swing
+2026.07.10 07:56,V61,BLOCK,sell,4109.22,4099.22,4141.02,0.04,0.00,0.00,rulebook: one position at a time
+2026.07.10 08:35,V61,POI,sell,4109.22,4099.22,4141.02,0.04,0.00,0.00,M5 close beyond the last M5 swing
+2026.07.10 08:46,V61,CLOSED,buy,4109.22,4099.22,4141.02,0.04,-42.92,-1.07,loss
+2026.07.10 11:30,V61,POI,sell,4109.22,4099.22,4141.02,0.04,0.00,0.00,M5 close beyond the last M5 swing
+2026.07.13 02:30,V61,POI,sell,4109.22,4099.22,4141.02,0.04,0.00,0.00,M5 close beyond the last M5 swing
+2026.07.13 03:05,V61,POI,sell,4109.22,4099.22,4141.02,0.04,0.00,0.00,M5 close beyond the last M5 swing
+2026.07.13 04:10,V61,POI,sell,4109.22,4099.22,4141.02,0.04,0.00,0.00,M5 close beyond the last M5 swing
+2026.07.13 04:26,V61,GO_MARKET,sell,4056.24,4066.24,4024.44,0.04,0.00,0.00,M1 engulfing in the M5 retest
+2026.07.13 04:26,V61,FILLED,sell,4056.24,4066.24,4024.44,0.04,0.00,0.00,order filled
+2026.07.13 05:07,V61,CLOSED,sell,4056.24,4066.24,4024.44,0.04,-40.00,-0.99,loss
+2026.07.13 06:05,V61,POI,sell,4056.24,4066.24,4024.44,0.04,0.00,0.00,M5 close beyond the last M5 swing
+2026.07.13 16:25,V61,POI,sell,4056.24,4066.24,4024.44,0.04,0.00,0.00,M5 close beyond the last M5 swing
+2026.07.13 23:35,V61,POI,sell,4056.24,4066.24,4024.44,0.04,0.00,0.00,M5 close beyond the last M5 swing
+2026.07.13 23:42,V61,GO_MARKET,sell,3995.49,4005.49,3963.77,0.04,0.00,0.00,M1 engulfing in the M5 retest
+2026.07.13 23:42,V61,FILLED,sell,3995.49,4005.49,3963.77,0.04,0.00,0.00,order filled
+2026.07.14 00:20,V61,POI,sell,3995.49,4005.49,3963.77,0.04,0.00,0.00,M5 close beyond the last M5 swing
+2026.07.14 00:34,V61,CLOSED,sell,3995.49,4005.49,3963.77,0.04,-41.80,-1.04,loss
+2026.07.14 15:10,V61,POI,buy,3995.49,4005.49,3963.77,0.04,0.00,0.00,M5 close beyond the last M5 swing
+2026.07.15 03:15,V61,POI,sell,3995.49,4005.49,3963.77,0.04,0.00,0.00,M5 close beyond the last M5 swing
+2026.07.15 05:15,V61,POI,sell,3995.49,4005.49,3963.77,0.04,0.00,0.00,M5 close beyond the last M5 swing
+2026.07.15 05:22,V61,GO_MARKET,sell,4027.18,4037.18,3995.46,0.04,0.00,0.00,M1 engulfing in the M5 retest
+2026.07.15 05:22,V61,FILLED,sell,4027.18,4037.18,3995.46,0.04,0.00,0.00,order filled
+2026.07.15 07:40,V61,POI,sell,4027.18,4037.18,3995.46,0.04,0.00,0.00,M5 close beyond the last M5 swing
+2026.07.15 08:15,V61,POI,sell,4027.18,4037.18,3995.46,0.04,0.00,0.00,M5 close beyond the last M5 swing
+2026.07.15 11:41,V61,CLOSED,sell,4027.18,4037.18,3995.46,0.04,-40.04,-0.99,loss
+2026.07.15 17:30,V61,POI,buy,4027.18,4037.18,3995.46,0.04,0.00,0.00,M5 close beyond the last M5 swing
+2026.07.15 22:10,V61,POI,buy,4027.18,4037.18,3995.46,0.04,0.00,0.00,M5 close beyond the last M5 swing
+2026.07.15 22:18,V61,GO_MARKET,buy,4064.16,4054.16,4095.88,0.04,0.00,0.00,M1 engulfing in the M5 retest
+2026.07.15 22:18,V61,FILLED,buy,4064.16,4054.16,4095.88,0.04,0.00,0.00,order filled
+2026.07.16 00:44,V61,CLOSED,buy,4064.16,4054.16,4095.88,0.04,-40.52,-1.01,loss
+2026.07.16 11:45,V61,POI,buy,4064.16,4054.16,4095.88,0.04,0.00,0.00,M5 close beyond the last M5 swing
+2026.07.16 16:20,V61,POI,sell,4064.16,4054.16,4095.88,0.04,0.00,0.00,M5 close beyond the last M5 swing
+2026.07.16 16:34,V61,GO_MARKET,sell,3987.95,3997.95,3956.23,0.04,0.00,0.00,M1 engulfing in the M5 retest
+2026.07.16 16:34,V61,FILLED,sell,3987.95,3997.95,3956.23,0.04,0.00,0.00,order filled
+2026.07.16 17:45,V61,POI,sell,3987.95,3997.95,3956.23,0.04,0.00,0.00,M5 close beyond the last M5 swing
+2026.07.16 18:35,V61,POI,sell,3987.95,3997.95,3956.23,0.04,0.00,0.00,M5 close beyond the last M5 swing
+2026.07.16 18:48,V61,BLOCK,sell,3987.95,3997.95,3956.23,0.04,0.00,0.00,rulebook: one position at a time
+2026.07.16 19:35,V61,POI,sell,3987.95,3997.95,3956.23,0.04,0.00,0.00,M5 close beyond the last M5 swing
+2026.07.16 19:48,V61,BLOCK,sell,3987.95,3997.95,3956.23,0.04,0.00,0.00,rulebook: one position at a time
+2026.07.17 03:19,V61,CLOSED,sell,3987.95,3997.95,3956.23,0.04,-43.56,-1.08,loss
+2026.07.17 16:20,V61,POI,buy,3987.95,3997.95,3956.23,0.04,0.00,0.00,M5 close beyond the last M5 swing
+2026.07.17 18:30,V61,POI,buy,3987.95,3997.95,3956.23,0.04,0.00,0.00,M5 close beyond the last M5 swing
+2026.07.17 18:38,V61,GO_MARKET,buy,4012.52,4002.52,4044.24,0.04,0.00,0.00,M1 engulfing in the M5 retest
+2026.07.17 18:38,V61,FILLED,buy,4012.52,4002.52,4044.24,0.04,0.00,0.00,order filled
+2026.07.17 19:24,V61,LOCK,buy,4012.52,4002.52,4044.24,0.04,0.00,0.00,two losses in a row: done for the day
+2026.07.17 19:24,V61,CLOSED,buy,4012.52,4002.52,4044.24,0.04,-40.12,-1.00,loss
+2026.07.17 19:55,V61,POI,buy,4012.52,4002.52,4044.24,0.04,0.00,0.00,M5 close beyond the last M5 swing
+2026.07.17 20:13,V61,BLOCK,buy,4012.52,4002.52,4044.24,0.04,0.00,0.00,rulebook: two losses in a row, locked for the day
+2026.07.17 20:55,V61,POI,buy,4012.52,4002.52,4044.24,0.04,0.00,0.00,M5 close beyond the last M5 swing
+2026.07.20 03:45,V61,POI,buy,4012.52,4002.52,4044.24,0.04,0.00,0.00,M5 close beyond the last M5 swing
+2026.07.20 07:25,V61,POI,buy,4012.52,4002.52,4044.24,0.04,0.00,0.00,M5 close beyond the last M5 swing
+2026.07.20 09:50,V61,POI,buy,4012.52,4002.52,4044.24,0.04,0.00,0.00,M5 close beyond the last M5 swing
+2026.07.20 10:55,V61,POI,buy,4012.52,4002.52,4044.24,0.04,0.00,0.00,M5 close beyond the last M5 swing
+2026.07.20 11:09,V61,GO_MARKET,buy,4023.99,4013.99,4055.71,0.04,0.00,0.00,M1 engulfing in the M5 retest
+2026.07.20 11:09,V61,FILLED,buy,4023.99,4013.99,4055.71,0.04,0.00,0.00,order filled
+2026.07.20 11:35,V61,POI,buy,4023.99,4013.99,4055.71,0.04,0.00,0.00,M5 close beyond the last M5 swing
+2026.07.20 11:52,V61,BLOCK,buy,4023.99,4013.99,4055.71,0.04,0.00,0.00,rulebook: one position at a time
+2026.07.20 12:02,V61,CLOSED,buy,4023.99,4013.99,4055.71,0.04,-39.60,-0.98,loss
+2026.07.21 02:40,V61,POI,buy,4023.99,4013.99,4055.71,0.04,0.00,0.00,M5 close beyond the last M5 swing
+2026.07.21 03:30,V61,POI,buy,4023.99,4013.99,4055.71,0.04,0.00,0.00,M5 close beyond the last M5 swing
+2026.07.21 03:46,V61,GO_MARKET,buy,4043.09,4033.09,4074.81,0.04,0.00,0.00,M1 engulfing in the M5 retest
+2026.07.21 03:46,V61,FILLED,buy,4043.09,4033.09,4074.81,0.04,0.00,0.00,order filled
+2026.07.21 05:30,V61,POI,buy,4043.09,4033.09,4074.81,0.04,0.00,0.00,M5 close beyond the last M5 swing
+2026.07.21 06:35,V61,CLOSED,buy,4043.09,4033.09,4074.81,0.04,126.96,3.15,win
+2026.07.21 09:55,V61,POI,buy,4043.09,4033.09,4074.81,0.04,0.00,0.00,M5 close beyond the last M5 swing
+2026.07.21 14:15,V61,POI,buy,4043.09,4033.09,4074.81,0.04,0.00,0.00,M5 close beyond the last M5 swing
+2026.07.21 15:20,V61,POI,buy,4043.09,4033.09,4074.81,0.04,0.00,0.00,M5 close beyond the last M5 swing
+2026.07.21 18:20,V61,POI,buy,4043.09,4033.09,4074.81,0.04,0.00,0.00,M5 close beyond the last M5 swing
+2026.07.22 00:10,V61,POI,buy,4043.09,4033.09,4074.81,0.04,0.00,0.00,M5 close beyond the last M5 swing
+2026.07.22 01:05,V61,POI,buy,4043.09,4033.09,4074.81,0.04,0.00,0.00,M5 close beyond the last M5 swing
+2026.07.22 02:00,V61,POI,buy,4043.09,4033.09,4074.81,0.04,0.00,0.00,M5 close beyond the last M5 swing
+2026.07.22 02:25,V61,POI,buy,4043.09,4033.09,4074.81,0.04,0.00,0.00,M5 close beyond the last M5 swing
+2026.07.22 05:40,V61,POI,buy,4043.09,4033.09,4074.81,0.04,0.00,0.00,M5 close beyond the last M5 swing
+2026.07.22 05:43,V61,GO_MARKET,buy,4132.44,4125.02,4156.42,0.06,0.00,0.00,M1 engulfing in the M5 retest
+2026.07.22 05:43,V61,FILLED,buy,4132.44,4125.02,4156.42,0.06,0.00,0.00,order filled
+2026.07.22 06:05,V61,POI,buy,4132.44,4125.02,4156.42,0.06,0.00,0.00,M5 close beyond the last M5 swing
+2026.07.22 06:24,V61,CLOSED,buy,4132.44,4125.02,4156.42,0.06,-45.12,-1.00,loss
+2026.07.22 09:05,V61,POI,buy,4132.44,4125.02,4156.42,0.06,0.00,0.00,M5 close beyond the last M5 swing
+2026.07.22 09:11,V61,GO_MARKET,buy,4120.99,4110.99,4152.71,0.04,0.00,0.00,M1 engulfing in the M5 retest
+2026.07.22 09:11,V61,FILLED,buy,4120.99,4110.99,4152.71,0.04,0.00,0.00,order filled
+2026.07.22 10:25,V61,POI,buy,4120.99,4110.99,4152.71,0.04,0.00,0.00,M5 close beyond the last M5 swing
+2026.07.22 11:20,V61,POI,buy,4120.99,4110.99,4152.71,0.04,0.00,0.00,M5 close beyond the last M5 swing
+2026.07.22 12:05,V61,POI,buy,4120.99,4110.99,4152.71,0.04,0.00,0.00,M5 close beyond the last M5 swing
+2026.07.22 12:56,V61,LOCK,buy,4120.99,4110.99,4152.71,0.04,0.00,0.00,two losses in a row: done for the day
+2026.07.22 12:56,V61,CLOSED,buy,4120.99,4110.99,4152.71,0.04,-44.52,-1.11,loss
+2026.07.22 13:35,V61,POI,buy,4120.99,4110.99,4152.71,0.04,0.00,0.00,M5 close beyond the last M5 swing
+2026.07.22 15:05,V61,POI,buy,4120.99,4110.99,4152.71,0.04,0.00,0.00,M5 close beyond the last M5 swing
+2026.07.23 10:25,V61,POI,sell,4120.99,4110.99,4152.71,0.04,0.00,0.00,M5 close beyond the last M5 swing
+2026.07.23 11:20,V61,POI,sell,4120.99,4110.99,4152.71,0.04,0.00,0.00,M5 close beyond the last M5 swing
+2026.07.23 12:25,V61,POI,sell,4120.99,4110.99,4152.71,0.04,0.00,0.00,M5 close beyond the last M5 swing
+2026.07.23 16:20,V61,POI,sell,4120.99,4110.99,4152.71,0.04,0.00,0.00,M5 close beyond the last M5 swing
+2026.07.23 17:40,V61,POI,sell,4120.99,4110.99,4152.71,0.04,0.00,0.00,M5 close beyond the last M5 swing
+2026.07.23 23:10,V61,POI,sell,4120.99,4110.99,4152.71,0.04,0.00,0.00,M5 close beyond the last M5 swing
+2026.07.23 23:18,V61,GO_MARKET,sell,4048.41,4058.41,4016.69,0.04,0.00,0.00,M1 engulfing in the M5 retest
+2026.07.23 23:18,V61,FILLED,sell,4048.41,4058.41,4016.69,0.04,0.00,0.00,order filled
+2026.07.24 00:00,V61,POI,sell,4048.41,4058.41,4016.69,0.04,0.00,0.00,M5 close beyond the last M5 swing
+2026.07.24 00:07,V61,BLOCK,sell,4048.41,4058.41,4016.69,0.04,0.00,0.00,rulebook: one position at a time
+2026.07.24 02:50,V61,POI,sell,4048.41,4058.41,4016.69,0.04,0.00,0.00,M5 close beyond the last M5 swing
+2026.07.24 04:45,V61,POI,sell,4048.41,4058.41,4016.69,0.04,0.00,0.00,M5 close beyond the last M5 swing
+2026.07.24 05:03,V61,BLOCK,sell,4048.41,4058.41,4016.69,0.04,0.00,0.00,rulebook: one position at a time
+2026.07.24 08:59,V61,CLOSED,sell,4048.41,4058.41,4016.69,0.04,-40.60,-1.01,loss
+2026.07.24 18:15,V61,POI,sell,4048.41,4058.41,4016.69,0.04,0.00,0.00,M5 close beyond the last M5 swing
+2026.07.24 19:20,V61,POI,sell,4048.41,4058.41,4016.69,0.04,0.00,0.00,M5 close beyond the last M5 swing
+2026.07.26 23:50,V61,POI,buy,4048.41,4058.41,4016.69,0.04,0.00,0.00,M5 close beyond the last M5 swing
+2026.07.27 00:01,V61,GO_MARKET,buy,4101.46,4091.62,4132.70,0.04,0.00,0.00,M1 engulfing in the M5 retest
+2026.07.27 00:01,V61,FILLED,buy,4101.46,4091.62,4132.70,0.04,0.00,0.00,order filled
+2026.07.27 00:27,V61,CLOSED,buy,4101.46,4091.62,4132.70,0.04,-39.44,-0.99,loss
+2026.07.27 05:10,V61,POI,buy,4101.46,4091.62,4132.70,0.04,0.00,0.00,M5 close beyond the last M5 swing
+2026.07.27 06:30,V61,POI,buy,4101.46,4091.62,4132.70,0.04,0.00,0.00,M5 close beyond the last M5 swing
+2026.07.27 06:36,V61,GO_MARKET,buy,4097.67,4087.67,4129.39,0.04,0.00,0.00,M1 CHOCH in the M5 retest
+2026.07.27 06:36,V61,FILLED,buy,4097.67,4087.67,4129.39,0.04,0.00,0.00,order filled
+2026.07.27 07:15,V61,POI,buy,4097.67,4087.67,4129.39,0.04,0.00,0.00,M5 close beyond the last M5 swing
+2026.07.27 08:05,V61,LOCK,buy,4097.67,4087.67,4129.39,0.04,0.00,0.00,two losses in a row: done for the day
+2026.07.27 08:05,V61,CLOSED,buy,4097.67,4087.67,4129.39,0.04,-40.32,-1.00,loss
+2026.07.27 09:50,V61,POI,buy,4097.67,4087.67,4129.39,0.04,0.00,0.00,M5 close beyond the last M5 swing
+2026.07.27 10:50,V61,POI,buy,4097.67,4087.67,4129.39,0.04,0.00,0.00,M5 close beyond the last M5 swing
+2026.07.27 11:10,V61,POI,buy,4097.67,4087.67,4129.39,0.04,0.00,0.00,M5 close beyond the last M5 swing
+2026.07.27 13:30,V61,POI,sell,4097.67,4087.67,4129.39,0.04,0.00,0.00,M5 close beyond the last M5 swing
+2026.07.27 14:00,V61,POI,sell,4097.67,4087.67,4129.39,0.04,0.00,0.00,M5 close beyond the last M5 swing
+2026.07.27 14:30,V61,POI,sell,4097.67,4087.67,4129.39,0.04,0.00,0.00,M5 close beyond the last M5 swing
+2026.07.27 14:37,V61,BLOCK,sell,4097.67,4087.67,4129.39,0.04,0.00,0.00,rulebook: two losses in a row, locked for the day
+2026.07.27 18:40,V61,POI,sell,4097.67,4087.67,4129.39,0.04,0.00,0.00,M5 close beyond the last M5 swing
+2026.07.27 22:25,V61,POI,sell,4097.67,4087.67,4129.39,0.04,0.00,0.00,M5 close beyond the last M5 swing
+2026.07.27 22:46,V61,BLOCK,sell,4097.67,4087.67,4129.39,0.04,0.00,0.00,rulebook: two losses in a row, locked for the day
+2026.07.27 23:50,V61,POI,sell,4097.67,4087.67,4129.39,0.04,0.00,0.00,M5 close beyond the last M5 swing
+2026.07.28 01:00,V61,POI,sell,4097.67,4087.67,4129.39,0.04,0.00,0.00,M5 close beyond the last M5 swing
+2026.07.28 03:00,V61,POI,sell,4097.67,4087.67,4129.39,0.04,0.00,0.00,M5 close beyond the last M5 swing
+2026.07.28 04:50,V61,POI,sell,4097.67,4087.67,4129.39,0.04,0.00,0.00,M5 close beyond the last M5 swing
+2026.07.28 05:23,V61,GO_MARKET,sell,4042.78,4052.78,4011.06,0.04,0.00,0.00,M1 engulfing in the M5 retest
+2026.07.28 05:23,V61,FILLED,sell,4042.78,4052.78,4011.06,0.04,0.00,0.00,order filled
+2026.07.28 05:35,V61,POI,sell,4042.78,4052.78,4011.06,0.04,0.00,0.00,M5 close beyond the last M5 swing
+2026.07.28 08:00,V61,POI,sell,4042.78,4052.78,4011.06,0.04,0.00,0.00,M5 close beyond the last M5 swing
+2026.07.28 08:02,V61,CLOSED,sell,4042.78,4052.78,4011.06,0.04,-40.52,-1.01,loss
+2026.07.28 08:40,V61,POI,sell,4042.78,4052.78,4011.06,0.04,0.00,0.00,M5 close beyond the last M5 swing
+2026.07.28 10:30,V61,POI,sell,4042.78,4052.78,4011.06,0.04,0.00,0.00,M5 close beyond the last M5 swing
+2026.07.28 14:20,V61,POI,sell,4042.78,4052.78,4011.06,0.04,0.00,0.00,M5 close beyond the last M5 swing
+2026.07.29 01:05,V61,POI,sell,4042.78,4052.78,4011.06,0.04,0.00,0.00,M5 close beyond the last M5 swing
+2026.07.29 13:55,V61,POI,sell,4042.78,4052.78,4011.06,0.04,0.00,0.00,M5 close beyond the last M5 swing
+2026.07.29 22:45,V61,POI,buy,4042.78,4052.78,4011.06,0.04,0.00,0.00,M5 close beyond the last M5 swing
+2026.07.30 13:40,V61,POI,buy,4042.78,4052.78,4011.06,0.04,0.00,0.00,M5 close beyond the last M5 swing
+2026.07.30 13:47,V61,GO_MARKET,buy,4090.59,4084.16,4111.60,0.07,0.00,0.00,M1 engulfing in the M5 retest
+2026.07.30 13:47,V61,FILLED,buy,4090.59,4084.16,4111.60,0.07,0.00,0.00,order filled
+2026.07.30 13:59,V61,CLOSED,buy,4090.59,4084.16,4111.60,0.07,147.77,3.25,win
+2026.07.30 16:05,V61,POI,buy,4090.59,4084.16,4111.60,0.07,0.00,0.00,M5 close beyond the last M5 swing
+2026.07.30 19:20,V61,POI,buy,4090.59,4084.16,4111.60,0.07,0.00,0.00,M5 close beyond the last M5 swing
+2026.07.31 08:00,V61,POI,sell,4090.59,4084.16,4111.60,0.07,0.00,0.00,M5 close beyond the last M5 swing
+2026.07.31 09:25,V61,POI,sell,4090.59,4084.16,4111.60,0.07,0.00,0.00,M5 close beyond the last M5 swing
+2026.07.31 13:40,V61,POI,sell,4090.59,4084.16,4111.60,0.07,0.00,0.00,M5 close beyond the last M5 swing
+2026.08.02 22:01,V61,POI,sell,4090.59,4084.16,4111.60,0.07,0.00,0.00,M5 close beyond the last M5 swing
+2026.08.03 05:15,V61,POI,sell,4090.59,4084.16,4111.60,0.07,0.00,0.00,M5 close beyond the last M5 swing
+2026.08.03 07:20,V61,POI,sell,4090.59,4084.16,4111.60,0.07,0.00,0.00,M5 close beyond the last M5 swing
+2026.08.03 09:30,V61,POI,sell,4090.59,4084.16,4111.60,0.07,0.00,0.00,M5 close beyond the last M5 swing
+2026.08.03 10:35,V61,POI,sell,4090.59,4084.16,4111.60,0.07,0.00,0.00,M5 close beyond the last M5 swing
+2026.08.03 12:45,V61,POI,sell,4090.59,4084.16,4111.60,0.07,0.00,0.00,M5 close beyond the last M5 swing
+2026.08.03 13:05,V61,POI,sell,4090.59,4084.16,4111.60,0.07,0.00,0.00,M5 close beyond the last M5 swing
+2026.08.03 17:05,V61,POI,sell,4090.59,4084.16,4111.60,0.07,0.00,0.00,M5 close beyond the last M5 swing
+2026.08.03 17:55,V61,POI,sell,4090.59,4084.16,4111.60,0.07,0.00,0.00,M5 close beyond the last M5 swing
+2026.08.04 01:00,V61,POI,sell,4090.59,4084.16,4111.60,0.07,0.00,0.00,M5 close beyond the last M5 swing
+2026.08.04 01:22,V61,GO_MARKET,sell,4049.10,4058.99,4017.71,0.04,0.00,0.00,M1 engulfing in the M5 retest
+2026.08.04 01:22,V61,FILLED,sell,4049.10,4058.99,4017.71,0.04,0.00,0.00,order filled
+2026.08.04 01:44,V61,CLOSED,sell,4049.10,4058.99,4017.71,0.04,-40.00,-1.00,loss
+2026.08.04 03:40,V61,POI,sell,4049.10,4058.99,4017.71,0.04,0.00,0.00,M5 close beyond the last M5 swing
+2026.08.04 06:35,V61,POI,sell,4049.10,4058.99,4017.71,0.04,0.00,0.00,M5 close beyond the last M5 swing
+2026.08.04 09:40,V61,POI,sell,4049.10,4058.99,4017.71,0.04,0.00,0.00,M5 close beyond the last M5 swing
+2026.08.04 13:50,V61,POI,buy,4049.10,4058.99,4017.71,0.04,0.00,0.00,M5 close beyond the last M5 swing
+2026.08.04 15:55,V61,POI,buy,4049.10,4058.99,4017.71,0.04,0.00,0.00,M5 close beyond the last M5 swing
+2026.08.04 16:50,V61,POI,buy,4049.10,4058.99,4017.71,0.04,0.00,0.00,M5 close beyond the last M5 swing
+2026.08.04 16:56,V61,GO_MARKET,buy,4091.94,4083.91,4117.75,0.05,0.00,0.00,M1 engulfing in the M5 retest
+2026.08.04 16:56,V61,FILLED,buy,4091.94,4083.91,4117.75,0.05,0.00,0.00,order filled
+2026.08.04 18:33,V61,LOCK,buy,4091.94,4083.91,4117.75,0.05,0.00,0.00,two losses in a row: done for the day
+2026.08.04 18:33,V61,CLOSED,buy,4091.94,4083.91,4117.75,0.05,-40.20,-0.99,loss
+2026.08.04 22:35,V61,POI,buy,4091.94,4083.91,4117.75,0.05,0.00,0.00,M5 close beyond the last M5 swing
+2026.08.05 01:15,V61,POI,buy,4091.94,4083.91,4117.75,0.05,0.00,0.00,M5 close beyond the last M5 swing
+2026.08.05 01:22,V61,GO_MARKET,buy,4088.05,4078.05,4119.77,0.04,0.00,0.00,M1 engulfing in the M5 retest
+2026.08.05 01:22,V61,FILLED,buy,4088.05,4078.05,4119.77,0.04,0.00,0.00,order filled
+2026.08.05 01:40,V61,POI,buy,4088.05,4078.05,4119.77,0.04,0.00,0.00,M5 close beyond the last M5 swing
+2026.08.05 02:30,V61,POI,buy,4088.05,4078.05,4119.77,0.04,0.00,0.00,M5 close beyond the last M5 swing
+2026.08.05 02:37,V61,CLOSED,buy,4088.05,4078.05,4119.77,0.04,127.20,3.16,win
+2026.08.05 04:10,V61,POI,buy,4088.05,4078.05,4119.77,0.04,0.00,0.00,M5 close beyond the last M5 swing
+2026.08.05 04:33,V61,GO_MARKET,buy,4138.37,4128.37,4170.09,0.04,0.00,0.00,M1 engulfing in the M5 retest
+2026.08.05 04:33,V61,FILLED,buy,4138.37,4128.37,4170.09,0.04,0.00,0.00,order filled
+2026.08.05 05:25,V61,POI,buy,4138.37,4128.37,4170.09,0.04,0.00,0.00,M5 close beyond the last M5 swing
+2026.08.05 05:47,V61,CLOSED,buy,4138.37,4128.37,4170.09,0.04,127.76,3.17,win
+2026.08.05 06:15,V61,POI,buy,4138.37,4128.37,4170.09,0.04,0.00,0.00,M5 close beyond the last M5 swing
+2026.08.05 06:40,V61,POI,buy,4138.37,4128.37,4170.09,0.04,0.00,0.00,M5 close beyond the last M5 swing
+2026.08.05 06:52,V61,GO_MARKET,buy,4175.94,4165.94,4207.66,0.04,0.00,0.00,M1 engulfing in the M5 retest
+2026.08.05 06:52,V61,FILLED,buy,4175.94,4165.94,4207.66,0.04,0.00,0.00,order filled
+2026.08.05 07:15,V61,CLOSED,buy,4175.94,4165.94,4207.66,0.04,-40.04,-0.99,loss
+2026.08.05 11:00,V61,POI,buy,4175.94,4165.94,4207.66,0.04,0.00,0.00,M5 close beyond the last M5 swing
+2026.08.05 14:00,V61,POI,buy,4175.94,4165.94,4207.66,0.04,0.00,0.00,M5 close beyond the last M5 swing
+2026.08.05 17:35,V61,POI,buy,4175.94,4165.94,4207.66,0.04,0.00,0.00,M5 close beyond the last M5 swing
+2026.08.05 23:05,V61,POI,buy,4175.94,4165.94,4207.66,0.04,0.00,0.00,M5 close beyond the last M5 swing
+2026.08.06 00:25,V61,POI,buy,4175.94,4165.94,4207.66,0.04,0.00,0.00,M5 close beyond the last M5 swing
+2026.08.06 08:15,V61,POI,buy,4175.94,4165.94,4207.66,0.04,0.00,0.00,M5 close beyond the last M5 swing
+2026.08.06 12:35,V61,POI,buy,4175.94,4165.94,4207.66,0.04,0.00,0.00,M5 close beyond the last M5 swing
+2026.08.06 19:25,V61,POI,sell,4175.94,4165.94,4207.66,0.04,0.00,0.00,M5 close beyond the last M5 swing
+2026.08.07 08:15,V61,POI,buy,4175.94,4165.94,4207.66,0.04,0.00,0.00,M5 close beyond the last M5 swing
+2026.08.07 09:45,V61,POI,buy,4175.94,4165.94,4207.66,0.04,0.00,0.00,M5 close beyond the last M5 swing
+2026.08.07 11:05,V61,POI,buy,4175.94,4165.94,4207.66,0.04,0.00,0.00,M5 close beyond the last M5 swing
+2026.08.07 12:35,V61,POI,buy,4175.94,4165.94,4207.66,0.04,0.00,0.00,M5 close beyond the last M5 swing
+2026.08.07 15:15,V61,POI,buy,4175.94,4165.94,4207.66,0.04,0.00,0.00,M5 close beyond the last M5 swing
+2026.08.07 19:05,V61,POI,buy,4175.94,4165.94,4207.66,0.04,0.00,0.00,M5 close beyond the last M5 swing
+2026.08.09 23:05,V61,POI,buy,4175.94,4165.94,4207.66,0.04,0.00,0.00,M5 close beyond the last M5 swing
+2026.08.10 05:00,V61,POI,buy,4175.94,4165.94,4207.66,0.04,0.00,0.00,M5 close beyond the last M5 swing
+2026.08.10 05:04,V61,GO_MARKET,buy,4337.12,4327.12,4368.84,0.04,0.00,0.00,M1 engulfing in the M5 retest
+2026.08.10 05:04,V61,FILLED,buy,4337.12,4327.12,4368.84,0.04,0.00,0.00,order filled
+2026.08.10 05:35,V61,POI,buy,4337.12,4327.12,4368.84,0.04,0.00,0.00,M5 close beyond the last M5 swing
+2026.08.10 06:45,V61,POI,buy,4337.12,4327.12,4368.84,0.04,0.00,0.00,M5 close beyond the last M5 swing
+2026.08.10 07:17,V61,BLOCK,buy,4337.12,4327.12,4368.84,0.04,0.00,0.00,rulebook: one position at a time
+2026.08.10 12:23,V61,CLOSED,buy,4337.12,4327.12,4368.84,0.04,-40.24,-1.00,loss
+2026.08.10 18:30,V61,POI,buy,4337.12,4327.12,4368.84,0.04,0.00,0.00,M5 close beyond the last M5 swing
+2026.08.10 19:25,V61,POI,buy,4337.12,4327.12,4368.84,0.04,0.00,0.00,M5 close beyond the last M5 swing
+2026.08.10 22:20,V61,POI,buy,4337.12,4327.12,4368.84,0.04,0.00,0.00,M5 close beyond the last M5 swing
+2026.08.10 22:34,V61,GO_MARKET,buy,4393.47,4383.47,4425.19,0.04,0.00,0.00,M1 engulfing in the M5 retest
+2026.08.10 22:34,V61,FILLED,buy,4393.47,4383.47,4425.19,0.04,0.00,0.00,order filled
+2026.08.11 00:00,V61,POI,buy,4393.47,4383.47,4425.19,0.04,0.00,0.00,M5 close beyond the last M5 swing
+2026.08.11 01:30,V61,POI,buy,4393.47,4383.47,4425.19,0.04,0.00,0.00,M5 close beyond the last M5 swing
+2026.08.11 01:49,V61,CLOSED,buy,4393.47,4383.47,4425.19,0.04,126.84,3.15,win
+2026.08.11 11:00,V61,POI,buy,4393.47,4383.47,4425.19,0.04,0.00,0.00,M5 close beyond the last M5 swing
+2026.08.11 12:10,V61,POI,buy,4393.47,4383.47,4425.19,0.04,0.00,0.00,M5 close beyond the last M5 swing
+2026.08.12 01:05,V61,POI,buy,4393.47,4383.47,4425.19,0.04,0.00,0.00,M5 close beyond the last M5 swing
+2026.08.12 02:45,V61,POI,buy,4393.47,4383.47,4425.19,0.04,0.00,0.00,M5 close beyond the last M5 swing
+2026.08.12 03:24,V61,GO_MARKET,buy,4406.83,4396.83,4438.55,0.04,0.00,0.00,M1 engulfing in the M5 retest
+2026.08.12 03:24,V61,FILLED,buy,4406.83,4396.83,4438.55,0.04,0.00,0.00,order filled
+2026.08.12 04:13,V61,CLOSED,buy,4406.83,4396.83,4438.55,0.04,-40.20,-1.00,loss
+2026.08.12 05:10,V61,POI,buy,4406.83,4396.83,4438.55,0.04,0.00,0.00,M5 close beyond the last M5 swing
+2026.08.12 07:40,V61,POI,buy,4406.83,4396.83,4438.55,0.04,0.00,0.00,M5 close beyond the last M5 swing
+2026.08.12 09:15,V61,POI,buy,4406.83,4396.83,4438.55,0.04,0.00,0.00,M5 close beyond the last M5 swing
+2026.08.12 12:30,V61,POI,buy,4406.83,4396.83,4438.55,0.04,0.00,0.00,M5 close beyond the last M5 swing
+2026.08.12 14:20,V61,POI,buy,4406.83,4396.83,4438.55,0.04,0.00,0.00,M5 close beyond the last M5 swing
+2026.08.12 18:45,V61,POI,buy,4406.83,4396.83,4438.55,0.04,0.00,0.00,M5 close beyond the last M5 swing
+2026.08.12 23:55,V61,POI,buy,4406.83,4396.83,4438.55,0.04,0.00,0.00,M5 close beyond the last M5 swing
+2026.08.13 08:05,V61,POI,sell,4406.83,4396.83,4438.55,0.04,0.00,0.00,M5 close beyond the last M5 swing
+2026.08.13 13:45,V61,POI,sell,4406.83,4396.83,4438.55,0.04,0.00,0.00,M5 close beyond the last M5 swing
+2026.08.13 16:15,V61,POI,sell,4406.83,4396.83,4438.55,0.04,0.00,0.00,M5 close beyond the last M5 swing
+2026.08.13 19:10,V61,POI,sell,4406.83,4396.83,4438.55,0.04,0.00,0.00,M5 close beyond the last M5 swing
+2026.08.14 00:25,V61,POI,sell,4406.83,4396.83,4438.55,0.04,0.00,0.00,M5 close beyond the last M5 swing
+2026.08.14 05:10,V61,POI,sell,4406.83,4396.83,4438.55,0.04,0.00,0.00,M5 close beyond the last M5 swing
+2026.08.14 13:35,V61,POI,buy,4406.83,4396.83,4438.55,0.04,0.00,0.00,M5 close beyond the last M5 swing
+2026.08.17 03:45,V61,POI,buy,4406.83,4396.83,4438.55,0.04,0.00,0.00,M5 close beyond the last M5 swing
+2026.08.17 03:58,V61,GO_MARKET,buy,4395.34,4385.34,4427.06,0.04,0.00,0.00,M1 engulfing in the M5 retest
+2026.08.17 03:58,V61,FILLED,buy,4395.34,4385.34,4427.06,0.04,0.00,0.00,order filled
+2026.08.17 07:30,V61,POI,buy,4395.34,4385.34,4427.06,0.04,0.00,0.00,M5 close beyond the last M5 swing
+2026.08.17 10:30,V61,POI,buy,4395.34,4385.34,4427.06,0.04,0.00,0.00,M5 close beyond the last M5 swing
+2026.08.17 12:26,V61,CLOSED,buy,4395.34,4385.34,4427.06,0.04,-42.80,-1.06,loss
+2026.08.17 15:55,V61,POI,buy,4395.34,4385.34,4427.06,0.04,0.00,0.00,M5 close beyond the last M5 swing
+2026.08.17 19:15,V61,POI,buy,4395.34,4385.34,4427.06,0.04,0.00,0.00,M5 close beyond the last M5 swing
+2026.08.17 23:20,V61,POI,buy,4395.34,4385.34,4427.06,0.04,0.00,0.00,M5 close beyond the last M5 swing
+2026.08.18 00:30,V61,POI,buy,4395.34,4385.34,4427.06,0.04,0.00,0.00,M5 close beyond the last M5 swing
+2026.08.18 01:00,V61,POI,buy,4395.34,4385.34,4427.06,0.04,0.00,0.00,M5 close beyond the last M5 swing
+2026.08.18 05:35,V61,POI,sell,4395.34,4385.34,4427.06,0.04,0.00,0.00,M5 close beyond the last M5 swing
+2026.08.18 08:00,V61,POI,sell,4395.34,4385.34,4427.06,0.04,0.00,0.00,M5 close beyond the last M5 swing
+2026.08.18 08:03,V61,GO_MARKET,sell,4394.92,4403.67,4366.95,0.05,0.00,0.00,M1 engulfing in the M5 retest
+2026.08.18 08:03,V61,FILLED,sell,4394.92,4403.67,4366.95,0.05,0.00,0.00,order filled
+2026.08.18 11:35,V61,POI,sell,4394.92,4403.67,4366.95,0.05,0.00,0.00,M5 close beyond the last M5 swing
+2026.08.18 13:10,V61,POI,sell,4394.92,4403.67,4366.95,0.05,0.00,0.00,M5 close beyond the last M5 swing
+2026.08.18 13:41,V61,CLOSED,sell,4394.92,4403.67,4366.95,0.05,-43.80,-0.99,loss
+2026.08.18 17:40,V61,POI,sell,4394.92,4403.67,4366.95,0.05,0.00,0.00,M5 close beyond the last M5 swing
+2026.08.18 19:45,V61,POI,sell,4394.92,4403.67,4366.95,0.05,0.00,0.00,M5 close beyond the last M5 swing
+2026.08.18 20:45,V61,POI,sell,4394.92,4403.67,4366.95,0.05,0.00,0.00,M5 close beyond the last M5 swing
+2026.08.18 20:51,V61,BLOCK,sell,4394.92,4403.67,4366.95,0.05,0.00,0.00,timing: daily rollover window
+2026.08.18 23:20,V61,POI,sell,4394.92,4403.67,4366.95,0.05,0.00,0.00,M5 close beyond the last M5 swing
+2026.08.18 23:33,V61,GO_MARKET,sell,4330.37,4338.34,4304.74,0.06,0.00,0.00,M1 engulfing in the M5 retest
+2026.08.18 23:33,V61,FILLED,sell,4330.37,4338.34,4304.74,0.06,0.00,0.00,order filled
+2026.08.19 00:02,V61,CLOSED,sell,4330.37,4338.34,4304.74,0.06,-48.36,-1.00,loss
+2026.08.19 05:55,V61,POI,sell,4330.37,4338.34,4304.74,0.06,0.00,0.00,M5 close beyond the last M5 swing
+2026.08.19 12:35,V61,POI,buy,4330.37,4338.34,4304.74,0.06,0.00,0.00,M5 close beyond the last M5 swing
+2026.08.19 14:10,V61,POI,buy,4330.37,4338.34,4304.74,0.06,0.00,0.00,M5 close beyond the last M5 swing
+2026.08.19 18:05,V61,POI,buy,4330.37,4338.34,4304.74,0.06,0.00,0.00,M5 close beyond the last M5 swing
+2026.08.19 19:05,V61,POI,buy,4330.37,4338.34,4304.74,0.06,0.00,0.00,M5 close beyond the last M5 swing
+2026.08.19 20:25,V61,POI,buy,4330.37,4338.34,4304.74,0.06,0.00,0.00,M5 close beyond the last M5 swing
+2026.08.20 03:35,V61,POI,buy,4330.37,4338.34,4304.74,0.06,0.00,0.00,M5 close beyond the last M5 swing
+2026.08.20 03:41,V61,GO_MARKET,buy,4498.55,4488.55,4530.27,0.04,0.00,0.00,M1 CHOCH in the M5 retest
+2026.08.20 03:41,V61,FILLED,buy,4498.55,4488.55,4530.27,0.04,0.00,0.00,order filled
+2026.08.20 04:32,V61,CLOSED,buy,4498.55,4488.55,4530.27,0.04,-40.04,-0.99,loss
+2026.08.20 09:40,V61,POI,sell,4498.55,4488.55,4530.27,0.04,0.00,0.00,M5 close beyond the last M5 swing
+2026.08.20 11:45,V61,POI,sell,4498.55,4488.55,4530.27,0.04,0.00,0.00,M5 close beyond the last M5 swing
+2026.08.20 17:35,V61,POI,buy,4498.55,4488.55,4530.27,0.04,0.00,0.00,M5 close beyond the last M5 swing
+2026.08.20 18:55,V61,POI,buy,4498.55,4488.55,4530.27,0.04,0.00,0.00,M5 close beyond the last M5 swing
+2026.08.20 19:55,V61,POI,buy,4498.55,4488.55,4530.27,0.04,0.00,0.00,M5 close beyond the last M5 swing
+2026.08.20 22:40,V61,POI,buy,4498.55,4488.55,4530.27,0.04,0.00,0.00,M5 close beyond the last M5 swing
+2026.08.21 05:55,V61,POI,buy,4498.55,4488.55,4530.27,0.04,0.00,0.00,M5 close beyond the last M5 swing
+2026.08.21 08:20,V61,POI,buy,4498.55,4488.55,4530.27,0.04,0.00,0.00,M5 close beyond the last M5 swing
+2026.08.21 10:35,V61,POI,buy,4498.55,4488.55,4530.27,0.04,0.00,0.00,M5 close beyond the last M5 swing
+2026.08.21 11:02,V61,GO_MARKET,buy,4589.24,4579.24,4620.96,0.04,0.00,0.00,M1 engulfing in the M5 retest
+2026.08.21 11:02,V61,FILLED,buy,4589.24,4579.24,4620.96,0.04,0.00,0.00,order filled
+2026.08.21 11:20,V61,POI,buy,4589.24,4579.24,4620.96,0.04,0.00,0.00,M5 close beyond the last M5 swing
+2026.08.21 12:32,V61,CLOSED,buy,4589.24,4579.24,4620.96,0.04,-40.28,-1.00,loss
+2026.08.21 16:40,V61,POI,buy,4589.24,4579.24,4620.96,0.04,0.00,0.00,M5 close beyond the last M5 swing
+2026.08.21 17:28,V61,GO_MARKET,buy,4619.31,4614.28,4636.12,0.09,0.00,0.00,M1 engulfing in the M5 retest
+2026.08.21 17:28,V61,FILLED,buy,4619.31,4614.28,4636.12,0.09,0.00,0.00,order filled
+2026.08.21 18:05,V61,POI,buy,4619.31,4614.28,4636.12,0.09,0.00,0.00,M5 close beyond the last M5 swing
+2026.08.21 18:14,V61,BLOCK,buy,4619.31,4614.28,4636.12,0.09,0.00,0.00,rulebook: one position at a time
+2026.08.21 20:18,V61,LOCK,buy,4619.31,4614.28,4636.12,0.09,0.00,0.00,two losses in a row: done for the day
+2026.08.21 20:18,V61,CLOSED,buy,4619.31,4614.28,4636.12,0.09,-45.99,-1.00,loss
+2026.08.23 23:55,V61,POI,buy,4619.31,4614.28,4636.12,0.09,0.00,0.00,M5 close beyond the last M5 swing
+2026.08.24 02:05,V61,POI,buy,4619.31,4614.28,4636.12,0.09,0.00,0.00,M5 close beyond the last M5 swing
+2026.08.24 05:15,V61,POI,buy,4619.31,4614.28,4636.12,0.09,0.00,0.00,M5 close beyond the last M5 swing
+2026.08.24 06:10,V61,POI,buy,4619.31,4614.28,4636.12,0.09,0.00,0.00,M5 close beyond the last M5 swing
+2026.08.24 11:35,V61,POI,buy,4619.31,4614.28,4636.12,0.09,0.00,0.00,M5 close beyond the last M5 swing
+2026.08.24 13:10,V61,POI,buy,4619.31,4614.28,4636.12,0.09,0.00,0.00,M5 close beyond the last M5 swing
+2026.08.24 13:27,V61,GO_MARKET,buy,4672.07,4666.73,4689.81,0.08,0.00,0.00,M1 engulfing in the M5 retest
+2026.08.24 13:27,V61,FILLED,buy,4672.07,4666.73,4689.81,0.08,0.00,0.00,order filled
+2026.08.24 13:40,V61,CLOSED,buy,4672.07,4666.73,4689.81,0.08,-43.68,-1.01,loss
+2026.08.24 22:45,V61,POI,buy,4672.07,4666.73,4689.81,0.08,0.00,0.00,M5 close beyond the last M5 swing
+2026.08.24 23:50,V61,POI,buy,4672.07,4666.73,4689.81,0.08,0.00,0.00,M5 close beyond the last M5 swing
+2026.08.25 00:40,V61,POI,buy,4672.07,4666.73,4689.81,0.08,0.00,0.00,M5 close beyond the last M5 swing
+2026.08.25 00:49,V61,GO_MARKET,buy,4692.90,4682.90,4724.62,0.04,0.00,0.00,M1 engulfing in the M5 retest
+2026.08.25 00:49,V61,FILLED,buy,4692.90,4682.90,4724.62,0.04,0.00,0.00,order filled
+2026.08.25 01:00,V61,CLOSED,buy,4692.90,4682.90,4724.62,0.04,-40.08,-1.00,loss
+2026.08.25 06:10,V61,POI,buy,4692.90,4682.90,4724.62,0.04,0.00,0.00,M5 close beyond the last M5 swing
+2026.08.25 06:18,V61,GO_MARKET,buy,4648.23,4638.23,4679.95,0.04,0.00,0.00,M1 engulfing in the M5 retest
+2026.08.25 06:18,V61,FILLED,buy,4648.23,4638.23,4679.95,0.04,0.00,0.00,order filled
+2026.08.25 06:59,V61,LOCK,buy,4648.23,4638.23,4679.95,0.04,0.00,0.00,two losses in a row: done for the day
+2026.08.25 06:59,V61,CLOSED,buy,4648.23,4638.23,4679.95,0.04,-40.20,-1.00,loss
+2026.08.25 08:25,V61,POI,buy,4648.23,4638.23,4679.95,0.04,0.00,0.00,M5 close beyond the last M5 swing
+2026.08.25 10:55,V61,POI,buy,4648.23,4638.23,4679.95,0.04,0.00,0.00,M5 close beyond the last M5 swing
+2026.08.25 11:02,V61,BLOCK,buy,4648.23,4638.23,4679.95,0.04,0.00,0.00,rulebook: two losses in a row, locked for the day
+2026.08.25 17:50,V61,POI,buy,4648.23,4638.23,4679.95,0.04,0.00,0.00,M5 close beyond the last M5 swing
+2026.08.25 17:56,V61,BLOCK,buy,4648.23,4638.23,4679.95,0.04,0.00,0.00,rulebook: two losses in a row, locked for the day
+2026.08.25 18:50,V61,POI,buy,4648.23,4638.23,4679.95,0.04,0.00,0.00,M5 close beyond the last M5 swing
+2026.08.25 20:10,V61,POI,buy,4648.23,4638.23,4679.95,0.04,0.00,0.00,M5 close beyond the last M5 swing
+2026.08.25 22:40,V61,POI,buy,4648.23,4638.23,4679.95,0.04,0.00,0.00,M5 close beyond the last M5 swing
+2026.08.26 09:20,V61,POI,sell,4648.23,4638.23,4679.95,0.04,0.00,0.00,M5 close beyond the last M5 swing
+2026.08.26 10:30,V61,POI,sell,4648.23,4638.23,4679.95,0.04,0.00,0.00,M5 close beyond the last M5 swing
+2026.08.26 13:05,V61,POI,sell,4648.23,4638.23,4679.95,0.04,0.00,0.00,M5 close beyond the last M5 swing
+2026.08.26 15:15,V61,POI,sell,4648.23,4638.23,4679.95,0.04,0.00,0.00,M5 close beyond the last M5 swing
+2026.08.26 16:40,V61,POI,sell,4648.23,4638.23,4679.95,0.04,0.00,0.00,M5 close beyond the last M5 swing
+2026.08.26 18:25,V61,POI,sell,4648.23,4638.23,4679.95,0.04,0.00,0.00,M5 close beyond the last M5 swing
+2026.08.26 19:05,V61,POI,sell,4648.23,4638.23,4679.95,0.04,0.00,0.00,M5 close beyond the last M5 swing
+2026.08.26 20:20,V61,POI,sell,4648.23,4638.23,4679.95,0.04,0.00,0.00,M5 close beyond the last M5 swing
+2026.08.26 20:34,V61,GO_MARKET,sell,4590.77,4600.77,4559.05,0.04,0.00,0.00,M1 engulfing in the M5 retest
+2026.08.26 20:34,V61,FILLED,sell,4590.77,4600.77,4559.05,0.04,0.00,0.00,order filled
+2026.08.26 22:00,V61,CLOSED,sell,4590.77,4600.77,4559.05,0.04,-51.49,-1.28,loss
+2026.08.27 10:05,V61,POI,sell,4590.77,4600.77,4559.05,0.04,0.00,0.00,M5 close beyond the last M5 swing
+2026.08.27 12:40,V61,POI,sell,4590.77,4600.77,4559.05,0.04,0.00,0.00,M5 close beyond the last M5 swing
+2026.08.27 13:35,V61,POI,sell,4590.77,4600.77,4559.05,0.04,0.00,0.00,M5 close beyond the last M5 swing
+2026.08.27 13:47,V61,GO_MARKET,sell,4573.09,4584.55,4536.99,0.04,0.00,0.00,M1 engulfing in the M5 retest
+2026.08.27 13:47,V61,FILLED,sell,4573.09,4584.55,4536.99,0.04,0.00,0.00,order filled
+2026.08.27 14:30,V61,CLOSED,sell,4573.09,4584.55,4536.99,0.04,-45.92,-1.00,loss
+2026.08.27 23:35,V61,POI,sell,4573.09,4584.55,4536.99,0.04,0.00,0.00,M5 close beyond the last M5 swing
+2026.08.28 01:30,V61,POI,sell,4573.09,4584.55,4536.99,0.04,0.00,0.00,M5 close beyond the last M5 swing
+2026.08.28 03:45,V61,POI,sell,4573.09,4584.55,4536.99,0.04,0.00,0.00,M5 close beyond the last M5 swing
+2026.08.28 04:24,V61,GO_MARKET,sell,4582.79,4592.79,4551.07,0.04,0.00,0.00,M1 engulfing in the M5 retest
+2026.08.28 04:24,V61,FILLED,sell,4582.79,4592.79,4551.07,0.04,0.00,0.00,order filled
+2026.08.28 05:40,V61,POI,sell,4582.79,4592.79,4551.07,0.04,0.00,0.00,M5 close beyond the last M5 swing
+2026.08.28 06:47,V61,CLOSED,sell,4582.79,4592.79,4551.07,0.04,-40.00,-0.99,loss
+2026.08.28 11:40,V61,POI,sell,4582.79,4592.79,4551.07,0.04,0.00,0.00,M5 close beyond the last M5 swing
+2026.08.28 11:53,V61,GO_MARKET,sell,4594.01,4604.01,4562.29,0.04,0.00,0.00,M1 engulfing in the M5 retest
+2026.08.28 11:53,V61,FILLED,sell,4594.01,4604.01,4562.29,0.04,0.00,0.00,order filled
+2026.08.28 12:40,V61,POI,sell,4594.01,4604.01,4562.29,0.04,0.00,0.00,M5 close beyond the last M5 swing
+2026.08.28 13:08,V61,LOCK,sell,4594.01,4604.01,4562.29,0.04,0.00,0.00,two losses in a row: done for the day
+2026.08.28 13:08,V61,CLOSED,sell,4594.01,4604.01,4562.29,0.04,-40.44,-1.00,loss
+2026.08.28 14:05,V61,POI,sell,4594.01,4604.01,4562.29,0.04,0.00,0.00,M5 close beyond the last M5 swing
+2026.08.28 15:40,V61,POI,sell,4594.01,4604.01,4562.29,0.04,0.00,0.00,M5 close beyond the last M5 swing
+2026.08.28 17:45,V61,POI,sell,4594.01,4604.01,4562.29,0.04,0.00,0.00,M5 close beyond the last M5 swing
+2026.08.28 18:05,V61,POI,sell,4594.01,4604.01,4562.29,0.04,0.00,0.00,M5 close beyond the last M5 swing
+2026.08.30 22:05,V61,POI,sell,4594.01,4604.01,4562.29,0.04,0.00,0.00,M5 close beyond the last M5 swing
+2026.08.30 23:40,V61,POI,sell,4594.01,4604.01,4562.29,0.04,0.00,0.00,M5 close beyond the last M5 swing
+2026.08.31 01:10,V61,POI,sell,4594.01,4604.01,4562.29,0.04,0.00,0.00,M5 close beyond the last M5 swing
+2026.08.31 01:47,V61,GO_MARKET,sell,4450.40,4460.40,4418.68,0.04,0.00,0.00,M1 engulfing in the M5 retest
+2026.08.31 01:47,V61,FILLED,sell,4450.40,4460.40,4418.68,0.04,0.00,0.00,order filled
+2026.08.31 02:03,V61,CLOSED,sell,4450.40,4460.40,4418.68,0.04,127.48,3.16,win
+2026.08.31 02:05,V61,POI,sell,4450.40,4460.40,4418.68,0.04,0.00,0.00,M5 close beyond the last M5 swing
+2026.08.31 04:05,V61,POI,sell,4450.40,4460.40,4418.68,0.04,0.00,0.00,M5 close beyond the last M5 swing
+2026.08.31 13:45,V61,POI,sell,4450.40,4460.40,4418.68,0.04,0.00,0.00,M5 close beyond the last M5 swing
+2026.08.31 23:15,V61,POI,sell,4450.40,4460.40,4418.68,0.04,0.00,0.00,M5 close beyond the last M5 swing
+2026.09.01 02:35,V61,POI,sell,4450.40,4460.40,4418.68,0.04,0.00,0.00,M5 close beyond the last M5 swing
+2026.09.01 04:15,V61,POI,sell,4450.40,4460.40,4418.68,0.04,0.00,0.00,M5 close beyond the last M5 swing
+2026.09.01 07:25,V61,POI,sell,4450.40,4460.40,4418.68,0.04,0.00,0.00,M5 close beyond the last M5 swing
+2026.09.01 10:00,V61,POI,sell,4450.40,4460.40,4418.68,0.04,0.00,0.00,M5 close beyond the last M5 swing
+2026.09.01 12:00,V61,POI,sell,4450.40,4460.40,4418.68,0.04,0.00,0.00,M5 close beyond the last M5 swing
+2026.09.01 13:05,V61,POI,sell,4450.40,4460.40,4418.68,0.04,0.00,0.00,M5 close beyond the last M5 swing
+2026.09.01 16:30,V61,POI,sell,4450.40,4460.40,4418.68,0.04,0.00,0.00,M5 close beyond the last M5 swing
+2026.09.01 16:43,V61,GO_MARKET,sell,4352.15,4362.15,4320.43,0.04,0.00,0.00,M1 engulfing in the M5 retest
+2026.09.01 16:43,V61,FILLED,sell,4352.15,4362.15,4320.43,0.04,0.00,0.00,order filled
+2026.09.01 17:05,V61,POI,sell,4352.15,4362.15,4320.43,0.04,0.00,0.00,M5 close beyond the last M5 swing
+2026.09.01 17:11,V61,BLOCK,sell,4352.15,4362.15,4320.43,0.04,0.00,0.00,rulebook: one position at a time
+2026.09.01 18:35,V61,POI,sell,4352.15,4362.15,4320.43,0.04,0.00,0.00,M5 close beyond the last M5 swing
+2026.09.01 19:40,V61,POI,sell,4352.15,4362.15,4320.43,0.04,0.00,0.00,M5 close beyond the last M5 swing
+2026.09.01 19:53,V61,BLOCK,sell,4352.15,4362.15,4320.43,0.04,0.00,0.00,rulebook: one position at a time
+2026.09.02 00:00,V61,POI,sell,4352.15,4362.15,4320.43,0.04,0.00,0.00,M5 close beyond the last M5 swing
+2026.09.02 00:02,V61,CLOSED,sell,4352.15,4362.15,4320.43,0.04,123.68,3.07,win
+2026.09.02 00:55,V61,POI,sell,4352.15,4362.15,4320.43,0.04,0.00,0.00,M5 close beyond the last M5 swing
+2026.09.02 01:55,V61,POI,sell,4352.15,4362.15,4320.43,0.04,0.00,0.00,M5 close beyond the last M5 swing
+2026.09.02 02:31,V61,GO_MARKET,sell,4300.56,4306.92,4279.76,0.07,0.00,0.00,M1 engulfing in the M5 retest
+2026.09.02 02:31,V61,FILLED,sell,4300.56,4306.92,4279.76,0.07,0.00,0.00,order filled
+2026.09.02 02:34,V61,CLOSED,sell,4300.56,4306.92,4279.76,0.07,-47.11,-1.05,loss
+2026.09.02 03:35,V61,POI,sell,4300.56,4306.92,4279.76,0.07,0.00,0.00,M5 close beyond the last M5 swing
+2026.09.02 09:25,V61,POI,sell,4300.56,4306.92,4279.76,0.07,0.00,0.00,M5 close beyond the last M5 swing
+2026.09.03 02:00,V61,POI,buy,4300.56,4306.92,4279.76,0.07,0.00,0.00,M5 close beyond the last M5 swing
+2026.09.03 02:31,V61,GO_MARKET,buy,4415.62,4406.72,4444.04,0.05,0.00,0.00,M1 CHOCH in the M5 retest
+2026.09.03 02:31,V61,FILLED,buy,4415.62,4406.72,4444.04,0.05,0.00,0.00,order filled
+2026.09.03 02:40,V61,POI,buy,4415.62,4406.72,4444.04,0.05,0.00,0.00,M5 close beyond the last M5 swing
+2026.09.03 04:10,V61,POI,buy,4415.62,4406.72,4444.04,0.05,0.00,0.00,M5 close beyond the last M5 swing
+2026.09.03 08:05,V61,POI,buy,4415.62,4406.72,4444.04,0.05,0.00,0.00,M5 close beyond the last M5 swing
+2026.09.03 08:16,V61,BLOCK,buy,4415.62,4406.72,4444.04,0.05,0.00,0.00,rulebook: one position at a time
+2026.09.03 09:10,V61,POI,buy,4415.62,4406.72,4444.04,0.05,0.00,0.00,M5 close beyond the last M5 swing
+2026.09.03 11:45,V61,POI,buy,4415.62,4406.72,4444.04,0.05,0.00,0.00,M5 close beyond the last M5 swing
+2026.09.03 11:57,V61,CLOSED,buy,4415.62,4406.72,4444.04,0.05,143.20,3.19,win
+2026.09.03 12:35,V61,POI,buy,4415.62,4406.72,4444.04,0.05,0.00,0.00,M5 close beyond the last M5 swing
+2026.09.03 15:00,V61,POI,buy,4415.62,4406.72,4444.04,0.05,0.00,0.00,M5 close beyond the last M5 swing
+2026.09.04 00:00,V61,POI,buy,4415.62,4406.72,4444.04,0.05,0.00,0.00,M5 close beyond the last M5 swing
+2026.09.04 01:00,V61,POI,buy,4415.62,4406.72,4444.04,0.05,0.00,0.00,M5 close beyond the last M5 swing
+2026.09.04 06:35,V61,POI,sell,4415.62,4406.72,4444.04,0.05,0.00,0.00,M5 close beyond the last M5 swing
+2026.09.04 06:43,V61,GO_MARKET,sell,4465.47,4470.75,4447.91,0.09,0.00,0.00,M1 engulfing in the M5 retest
+2026.09.04 06:43,V61,FILLED,sell,4465.47,4470.75,4447.91,0.09,0.00,0.00,order filled
+2026.09.04 07:10,V61,CLOSED,sell,4465.47,4470.75,4447.91,0.09,-48.42,-1.01,loss
+2026.09.04 17:05,V61,POI,sell,4465.47,4470.75,4447.91,0.09,0.00,0.00,M5 close beyond the last M5 swing
+2026.09.04 17:30,V61,POI,sell,4465.47,4470.75,4447.91,0.09,0.00,0.00,M5 close beyond the last M5 swing
+2026.09.06 23:55,V61,POI,sell,4465.47,4470.75,4447.91,0.09,0.00,0.00,M5 close beyond the last M5 swing
+2026.09.07 00:35,V61,POI,sell,4465.47,4470.75,4447.91,0.09,0.00,0.00,M5 close beyond the last M5 swing
+2026.09.07 01:00,V61,POI,sell,4465.47,4470.75,4447.91,0.09,0.00,0.00,M5 close beyond the last M5 swing
+2026.09.07 03:45,V61,POI,sell,4465.47,4470.75,4447.91,0.09,0.00,0.00,M5 close beyond the last M5 swing
+2026.09.07 04:02,V61,GO_MARKET,sell,4402.64,4412.64,4370.92,0.04,0.00,0.00,M1 engulfing in the M5 retest
+2026.09.07 04:02,V61,FILLED,sell,4402.64,4412.64,4370.92,0.04,0.00,0.00,order filled
+2026.09.07 04:25,V61,POI,sell,4402.64,4412.64,4370.92,0.04,0.00,0.00,M5 close beyond the last M5 swing
+2026.09.07 05:31,V61,CLOSED,sell,4402.64,4412.64,4370.92,0.04,-40.08,-1.00,loss
+2026.09.07 06:00,V61,POI,sell,4402.64,4412.64,4370.92,0.04,0.00,0.00,M5 close beyond the last M5 swing
+2026.09.08 01:25,V61,POI,buy,4402.64,4412.64,4370.92,0.04,0.00,0.00,M5 close beyond the last M5 swing
+2026.09.08 03:10,V61,POI,buy,4402.64,4412.64,4370.92,0.04,0.00,0.00,M5 close beyond the last M5 swing
+2026.09.08 04:05,V61,POI,buy,4402.64,4412.64,4370.92,0.04,0.00,0.00,M5 close beyond the last M5 swing
+2026.09.08 12:15,V61,POI,sell,4402.64,4412.64,4370.92,0.04,0.00,0.00,M5 close beyond the last M5 swing
+2026.09.08 17:40,V61,POI,sell,4402.64,4412.64,4370.92,0.04,0.00,0.00,M5 close beyond the last M5 swing
+2026.09.08 18:01,V61,GO_MARKET,sell,4388.06,4398.06,4356.34,0.04,0.00,0.00,M1 engulfing in the M5 retest
+2026.09.08 18:01,V61,FILLED,sell,4388.06,4398.06,4356.34,0.04,0.00,0.00,order filled
+2026.09.08 18:10,V61,POI,sell,4388.06,4398.06,4356.34,0.04,0.00,0.00,M5 close beyond the last M5 swing
+2026.09.08 18:50,V61,POI,sell,4388.06,4398.06,4356.34,0.04,0.00,0.00,M5 close beyond the last M5 swing
+2026.09.08 20:00,V61,POI,sell,4388.06,4398.06,4356.34,0.04,0.00,0.00,M5 close beyond the last M5 swing
+2026.09.08 20:09,V61,CLOSED,sell,4388.06,4398.06,4356.34,0.04,127.04,3.15,win
+2026.09.08 23:55,V61,POI,sell,4388.06,4398.06,4356.34,0.04,0.00,0.00,M5 close beyond the last M5 swing
+2026.09.10 02:55,V61,POI,buy,4388.06,4398.06,4356.34,0.04,0.00,0.00,M5 close beyond the last M5 swing
+2026.09.10 05:15,V61,POI,buy,4388.06,4398.06,4356.34,0.04,0.00,0.00,M5 close beyond the last M5 swing
+2026.09.10 12:00,V61,POI,sell,4388.06,4398.06,4356.34,0.04,0.00,0.00,M5 close beyond the last M5 swing
+2026.09.10 12:16,V61,GO_MARKET,sell,4372.89,4378.87,4353.23,0.08,0.00,0.00,M1 engulfing in the M5 retest
+2026.09.10 12:16,V61,FILLED,sell,4372.89,4378.87,4353.23,0.08,0.00,0.00,order filled
+2026.09.10 12:31,V61,CLOSED,sell,4372.89,4378.87,4353.23,0.08,158.24,3.27,win
+2026.09.10 15:05,V61,POI,sell,4372.89,4378.87,4353.23,0.08,0.00,0.00,M5 close beyond the last M5 swing
+2026.09.10 16:10,V61,POI,sell,4372.89,4378.87,4353.23,0.08,0.00,0.00,M5 close beyond the last M5 swing
+2026.09.10 18:00,V61,POI,sell,4372.89,4378.87,4353.23,0.08,0.00,0.00,M5 close beyond the last M5 swing
+2026.09.10 18:02,V61,GO_MARKET,sell,4350.87,4361.24,4318.04,0.04,0.00,0.00,M1 engulfing in the M5 retest
+2026.09.10 18:02,V61,FILLED,sell,4350.87,4361.24,4318.04,0.04,0.00,0.00,order filled
+2026.09.10 19:02,V61,CLOSED,sell,4350.87,4361.24,4318.04,0.04,133.56,3.20,win
+2026.09.10 20:25,V61,POI,sell,4350.87,4361.24,4318.04,0.04,0.00,0.00,M5 close beyond the last M5 swing
+2026.09.10 23:40,V61,POI,sell,4350.87,4361.24,4318.04,0.04,0.00,0.00,M5 close beyond the last M5 swing
+2026.09.10 23:47,V61,GO_MARKET,sell,4314.18,4324.18,4282.46,0.04,0.00,0.00,M1 CHOCH in the M5 retest
+2026.09.10 23:47,V61,FILLED,sell,4314.18,4324.18,4282.46,0.04,0.00,0.00,order filled
+2026.09.11 00:29,V61,CLOSED,sell,4314.18,4324.18,4282.46,0.04,-40.32,-1.00,loss
+2026.09.11 03:50,V61,POI,sell,4314.18,4324.18,4282.46,0.04,0.00,0.00,M5 close beyond the last M5 swing
+2026.09.11 13:35,V61,POI,buy,4314.18,4324.18,4282.46,0.04,0.00,0.00,M5 close beyond the last M5 swing
+2026.09.14 01:40,V61,POI,buy,4314.18,4324.18,4282.46,0.04,0.00,0.00,M5 close beyond the last M5 swing
+2026.09.14 11:55,V61,POI,sell,4314.18,4324.18,4282.46,0.04,0.00,0.00,M5 close beyond the last M5 swing
+2026.09.14 12:40,V61,POI,sell,4314.18,4324.18,4282.46,0.04,0.00,0.00,M5 close beyond the last M5 swing
+2026.09.14 14:25,V61,POI,sell,4314.18,4324.18,4282.46,0.04,0.00,0.00,M5 close beyond the last M5 swing
+2026.09.15 09:00,V61,POI,sell,4314.18,4324.18,4282.46,0.04,0.00,0.00,M5 close beyond the last M5 swing
+2026.09.15 12:10,V61,POI,sell,4314.18,4324.18,4282.46,0.04,0.00,0.00,M5 close beyond the last M5 swing
+2026.09.15 22:30,V61,POI,buy,4314.18,4324.18,4282.46,0.04,0.00,0.00,M5 close beyond the last M5 swing
+2026.09.16 01:15,V61,POI,buy,4314.18,4324.18,4282.46,0.04,0.00,0.00,M5 close beyond the last M5 swing
+2026.09.16 01:41,V61,GO_MARKET,buy,4288.77,4278.77,4320.49,0.04,0.00,0.00,M1 engulfing in the M5 retest
+2026.09.16 01:41,V61,FILLED,buy,4288.77,4278.77,4320.49,0.04,0.00,0.00,order filled
+2026.09.16 02:25,V61,POI,buy,4288.77,4278.77,4320.49,0.04,0.00,0.00,M5 close beyond the last M5 swing
+2026.09.16 02:56,V61,CLOSED,buy,4288.77,4278.77,4320.49,0.04,127.04,3.15,win
+2026.09.16 05:35,V61,POI,buy,4288.77,4278.77,4320.49,0.04,0.00,0.00,M5 close beyond the last M5 swing
+2026.09.16 07:00,V61,POI,buy,4288.77,4278.77,4320.49,0.04,0.00,0.00,M5 close beyond the last M5 swing
+2026.09.16 10:00,V61,POI,buy,4288.77,4278.77,4320.49,0.04,0.00,0.00,M5 close beyond the last M5 swing
+2026.09.16 10:02,V61,GO_MARKET,buy,4340.39,4330.34,4372.26,0.04,0.00,0.00,M1 CHOCH in the M5 retest
+2026.09.16 10:02,V61,FILLED,buy,4340.39,4330.34,4372.26,0.04,0.00,0.00,order filled
+2026.09.16 10:45,V61,POI,buy,4340.39,4330.34,4372.26,0.04,0.00,0.00,M5 close beyond the last M5 swing
+2026.09.16 13:15,V61,POI,buy,4340.39,4330.34,4372.26,0.04,0.00,0.00,M5 close beyond the last M5 swing
+2026.09.16 14:03,V61,CLOSED,buy,4340.39,4330.34,4372.26,0.04,-40.00,-0.99,loss
+2026.09.16 14:45,V61,POI,buy,4340.39,4330.34,4372.26,0.04,0.00,0.00,M5 close beyond the last M5 swing
+2026.09.16 17:35,V61,POI,buy,4340.39,4330.34,4372.26,0.04,0.00,0.00,M5 close beyond the last M5 swing
+2026.09.16 18:00,V61,POI,buy,4340.39,4330.34,4372.26,0.04,0.00,0.00,M5 close beyond the last M5 swing
+2026.09.16 19:00,V61,POI,sell,4340.39,4330.34,4372.26,0.04,0.00,0.00,M5 close beyond the last M5 swing
+2026.09.17 10:55,V61,POI,buy,4340.39,4330.34,4372.26,0.04,0.00,0.00,M5 close beyond the last M5 swing
+2026.09.17 11:55,V61,POI,buy,4340.39,4330.34,4372.26,0.04,0.00,0.00,M5 close beyond the last M5 swing
+2026.09.17 14:10,V61,POI,buy,4340.39,4330.34,4372.26,0.04,0.00,0.00,M5 close beyond the last M5 swing
+2026.09.18 00:15,V61,POI,buy,4340.39,4330.34,4372.26,0.04,0.00,0.00,M5 close beyond the last M5 swing
+2026.09.18 01:05,V61,POI,buy,4340.39,4330.34,4372.26,0.04,0.00,0.00,M5 close beyond the last M5 swing
+2026.09.18 03:45,V61,POI,buy,4340.39,4330.34,4372.26,0.04,0.00,0.00,M5 close beyond the last M5 swing
+2026.09.18 03:54,V61,GO_MARKET,buy,4359.39,4349.85,4389.73,0.05,0.00,0.00,M1 engulfing in the M5 retest
+2026.09.18 03:54,V61,FILLED,buy,4359.39,4349.85,4389.73,0.05,0.00,0.00,order filled
+2026.09.18 04:45,V61,POI,buy,4359.39,4349.85,4389.73,0.05,0.00,0.00,M5 close beyond the last M5 swing
+2026.09.18 04:57,V61,BLOCK,buy,4359.39,4349.85,4389.73,0.05,0.00,0.00,rulebook: one position at a time
+2026.09.18 05:40,V61,POI,buy,4359.39,4349.85,4389.73,0.05,0.00,0.00,M5 close beyond the last M5 swing
+2026.09.18 06:13,V61,CLOSED,buy,4359.39,4349.85,4389.73,0.05,151.85,3.16,win
+2026.09.18 07:50,V61,POI,buy,4359.39,4349.85,4389.73,0.05,0.00,0.00,M5 close beyond the last M5 swing
+2026.09.18 16:15,V61,POI,buy,4359.39,4349.85,4389.73,0.05,0.00,0.00,M5 close beyond the last M5 swing
+2026.09.21 16:45,V61,POI,sell,4359.39,4349.85,4389.73,0.05,0.00,0.00,M5 close beyond the last M5 swing
+2026.09.21 20:15,V61,POI,sell,4359.39,4349.85,4389.73,0.05,0.00,0.00,M5 close beyond the last M5 swing
+2026.09.21 20:46,V61,BLOCK,sell,4359.39,4349.85,4389.73,0.05,0.00,0.00,timing: daily rollover window
+2026.09.22 04:05,V61,POI,sell,4359.39,4349.85,4389.73,0.05,0.00,0.00,M5 close beyond the last M5 swing
+2026.09.22 04:14,V61,GO_MARKET,sell,4337.97,4347.97,4306.25,0.05,0.00,0.00,M1 engulfing in the M5 retest
+2026.09.22 04:14,V61,FILLED,sell,4337.97,4347.97,4306.25,0.05,0.00,0.00,order filled
+2026.09.22 05:25,V61,POI,sell,4337.97,4347.97,4306.25,0.05,0.00,0.00,M5 close beyond the last M5 swing
+2026.09.22 07:35,V61,POI,sell,4337.97,4347.97,4306.25,0.05,0.00,0.00,M5 close beyond the last M5 swing
+2026.09.22 07:51,V61,CLOSED,sell,4337.97,4347.97,4306.25,0.05,158.90,3.16,win
+2026.09.22 08:35,V61,POI,sell,4337.97,4347.97,4306.25,0.05,0.00,0.00,M5 close beyond the last M5 swing
+2026.09.22 19:35,V61,POI,buy,4337.97,4347.97,4306.25,0.05,0.00,0.00,M5 close beyond the last M5 swing
+2026.09.22 22:30,V61,POI,buy,4337.97,4347.97,4306.25,0.05,0.00,0.00,M5 close beyond the last M5 swing
+2026.09.23 00:05,V61,POI,buy,4337.97,4347.97,4306.25,0.05,0.00,0.00,M5 close beyond the last M5 swing
+2026.09.23 14:20,V61,POI,sell,4337.97,4347.97,4306.25,0.05,0.00,0.00,M5 close beyond the last M5 swing
+2026.09.24 03:35,V61,POI,sell,4337.97,4347.97,4306.25,0.05,0.00,0.00,M5 close beyond the last M5 swing
+2026.09.24 06:00,V61,POI,sell,4337.97,4347.97,4306.25,0.05,0.00,0.00,M5 close beyond the last M5 swing
+2026.09.24 06:50,V61,POI,sell,4337.97,4347.97,4306.25,0.05,0.00,0.00,M5 close beyond the last M5 swing
+2026.09.24 08:20,V61,POI,sell,4337.97,4347.97,4306.25,0.05,0.00,0.00,M5 close beyond the last M5 swing
+2026.09.24 09:30,V61,POI,sell,4337.97,4347.97,4306.25,0.05,0.00,0.00,M5 close beyond the last M5 swing
+2026.09.24 10:25,V61,POI,sell,4337.97,4347.97,4306.25,0.05,0.00,0.00,M5 close beyond the last M5 swing
+2026.09.24 14:25,V61,POI,sell,4337.97,4347.97,4306.25,0.05,0.00,0.00,M5 close beyond the last M5 swing
+2026.09.24 20:20,V61,POI,sell,4337.97,4347.97,4306.25,0.05,0.00,0.00,M5 close beyond the last M5 swing
+2026.09.24 23:55,V61,POI,sell,4337.97,4347.97,4306.25,0.05,0.00,0.00,M5 close beyond the last M5 swing
+2026.09.25 05:00,V61,POI,sell,4337.97,4347.97,4306.25,0.05,0.00,0.00,M5 close beyond the last M5 swing
+2026.09.25 11:00,V61,POI,buy,4337.97,4347.97,4306.25,0.05,0.00,0.00,M5 close beyond the last M5 swing
+2026.09.25 11:28,V61,GO_MARKET,buy,4308.91,4298.91,4340.63,0.05,0.00,0.00,M1 engulfing in the M5 retest
+2026.09.25 11:28,V61,FILLED,buy,4308.91,4298.91,4340.63,0.05,0.00,0.00,order filled
+2026.09.25 12:14,V61,CLOSED,buy,4308.91,4298.91,4340.63,0.05,-50.75,-1.01,loss
+2026.09.25 12:30,V61,POI,buy,4308.91,4298.91,4340.63,0.05,0.00,0.00,M5 close beyond the last M5 swing
+2026.09.25 19:15,V61,POI,buy,4308.91,4298.91,4340.63,0.05,0.00,0.00,M5 close beyond the last M5 swing
+2026.09.28 01:05,V61,POI,sell,4308.91,4298.91,4340.63,0.05,0.00,0.00,M5 close beyond the last M5 swing
+2026.09.28 02:50,V61,POI,sell,4308.91,4298.91,4340.63,0.05,0.00,0.00,M5 close beyond the last M5 swing
+2026.09.28 03:45,V61,POI,sell,4308.91,4298.91,4340.63,0.05,0.00,0.00,M5 close beyond the last M5 swing
+2026.09.28 05:00,V61,POI,sell,4308.91,4298.91,4340.63,0.05,0.00,0.00,M5 close beyond the last M5 swing
+2026.09.28 05:06,V61,GO_MARKET,sell,4192.90,4199.05,4172.73,0.08,0.00,0.00,M1 CHOCH in the M5 retest
+2026.09.28 05:06,V61,FILLED,sell,4192.90,4199.05,4172.73,0.08,0.00,0.00,order filled
+2026.09.28 06:23,V61,CLOSED,sell,4192.90,4199.05,4172.73,0.08,161.84,3.25,win
+2026.09.28 06:55,V61,POI,sell,4192.90,4199.05,4172.73,0.08,0.00,0.00,M5 close beyond the last M5 swing
+2026.09.28 08:25,V61,POI,sell,4192.90,4199.05,4172.73,0.08,0.00,0.00,M5 close beyond the last M5 swing
+2026.09.28 11:05,V61,POI,sell,4192.90,4199.05,4172.73,0.08,0.00,0.00,M5 close beyond the last M5 swing
+2026.09.28 14:40,V61,POI,sell,4192.90,4199.05,4172.73,0.08,0.00,0.00,M5 close beyond the last M5 swing
+2026.09.28 19:40,V61,POI,sell,4192.90,4199.05,4172.73,0.08,0.00,0.00,M5 close beyond the last M5 swing
+2026.09.28 20:35,V61,POI,sell,4192.90,4199.05,4172.73,0.08,0.00,0.00,M5 close beyond the last M5 swing
+2026.09.28 20:43,V61,GO_MARKET,sell,4116.03,4126.03,4084.31,0.05,0.00,0.00,M1 engulfing in the M5 retest
+2026.09.28 20:43,V61,FILLED,sell,4116.03,4126.03,4084.31,0.05,0.00,0.00,order filled
+2026.09.28 22:23,V61,CLOSED,sell,4116.03,4126.03,4084.31,0.05,-55.16,-1.10,loss
+2026.09.29 16:45,V61,POI,sell,4116.03,4126.03,4084.31,0.05,0.00,0.00,M5 close beyond the last M5 swing
+2026.09.29 17:55,V61,POI,sell,4116.03,4126.03,4084.31,0.05,0.00,0.00,M5 close beyond the last M5 swing
+2026.09.29 20:35,V61,POI,buy,4116.03,4126.03,4084.31,0.05,0.00,0.00,M5 close beyond the last M5 swing
+2026.09.29 23:50,V61,POI,buy,4116.03,4126.03,4084.31,0.05,0.00,0.00,M5 close beyond the last M5 swing
+2026.09.30 00:19,V61,GO_MARKET,buy,4183.97,4173.97,4215.69,0.05,0.00,0.00,M1 engulfing in the M5 retest
+2026.09.30 00:19,V61,FILLED,buy,4183.97,4173.97,4215.69,0.05,0.00,0.00,order filled
+2026.09.30 01:10,V61,CLOSED,buy,4183.97,4173.97,4215.69,0.05,-50.60,-1.00,loss
+2026.09.30 08:40,V61,POI,buy,4183.97,4173.97,4215.69,0.05,0.00,0.00,M5 close beyond the last M5 swing
+2026.09.30 15:10,V61,POI,sell,4183.97,4173.97,4215.69,0.05,0.00,0.00,M5 close beyond the last M5 swing
+2026.09.30 17:10,V61,POI,sell,4183.97,4173.97,4215.69,0.05,0.00,0.00,M5 close beyond the last M5 swing
+2026.09.30 17:50,V61,POI,sell,4183.97,4173.97,4215.69,0.05,0.00,0.00,M5 close beyond the last M5 swing
+2026.09.30 22:20,V61,POI,sell,4183.97,4173.97,4215.69,0.05,0.00,0.00,M5 close beyond the last M5 swing
+2026.09.30 22:32,V61,GO_MARKET,sell,4156.09,4166.09,4124.37,0.05,0.00,0.00,M1 engulfing in the M5 retest
+2026.09.30 22:32,V61,FILLED,sell,4156.09,4166.09,4124.37,0.05,0.00,0.00,order filled
+2026.09.30 22:45,V61,POI,sell,4156.09,4166.09,4124.37,0.05,0.00,0.00,M5 close beyond the last M5 swing
+2026.09.30 23:26,V61,BLOCK,sell,4156.09,4166.09,4124.37,0.05,0.00,0.00,rulebook: one position at a time
+2026.10.01 00:05,V61,POI,sell,4156.09,4166.09,4124.37,0.05,0.00,0.00,M5 close beyond the last M5 swing
+2026.10.01 03:08,V61,CLOSED,sell,4156.09,4166.09,4124.37,0.05,-50.15,-1.00,loss
+2026.10.01 08:45,V61,POI,sell,4156.09,4166.09,4124.37,0.05,0.00,0.00,M5 close beyond the last M5 swing
+2026.10.01 13:15,V61,POI,sell,4156.09,4166.09,4124.37,0.05,0.00,0.00,M5 close beyond the last M5 swing
+2026.10.01 13:24,V61,GO_MARKET,sell,4172.18,4177.24,4155.28,0.10,0.00,0.00,M1 engulfing in the M5 retest
+2026.10.01 13:24,V61,FILLED,sell,4172.18,4177.24,4155.28,0.10,0.00,0.00,order filled
+2026.10.01 14:01,V61,CLOSED,sell,4172.18,4177.24,4155.28,0.10,169.30,3.30,win
+2026.10.01 14:05,V61,POI,sell,4172.18,4177.24,4155.28,0.10,0.00,0.00,M5 close beyond the last M5 swing
+2026.10.02 06:05,V61,POI,buy,4172.18,4177.24,4155.28,0.10,0.00,0.00,M5 close beyond the last M5 swing
+2026.10.02 08:10,V61,POI,buy,4172.18,4177.24,4155.28,0.10,0.00,0.00,M5 close beyond the last M5 swing
+2026.10.02 15:55,V61,POI,sell,4172.18,4177.24,4155.28,0.10,0.00,0.00,M5 close beyond the last M5 swing
+2026.10.05 01:05,V61,POI,buy,4172.18,4177.24,4155.28,0.10,0.00,0.00,M5 close beyond the last M5 swing
+2026.10.05 10:55,V61,POI,buy,4172.18,4177.24,4155.28,0.10,0.00,0.00,M5 close beyond the last M5 swing
+2026.10.06 05:00,V61,POI,sell,4172.18,4177.24,4155.28,0.10,0.00,0.00,M5 close beyond the last M5 swing
+2026.10.06 05:07,V61,GO_MARKET,sell,4122.32,4132.32,4090.60,0.05,0.00,0.00,M1 engulfing in the M5 retest
+2026.10.06 05:07,V61,FILLED,sell,4122.32,4132.32,4090.60,0.05,0.00,0.00,order filled
+2026.10.06 06:00,V61,POI,sell,4122.32,4132.32,4090.60,0.05,0.00,0.00,M5 close beyond the last M5 swing
+2026.10.06 06:27,V61,CLOSED,sell,4122.32,4132.32,4090.60,0.05,-50.70,-1.01,loss
+2026.10.06 09:35,V61,POI,buy,4122.32,4132.32,4090.60,0.05,0.00,0.00,M5 close beyond the last M5 swing
+2026.10.06 10:45,V61,POI,buy,4122.32,4132.32,4090.60,0.05,0.00,0.00,M5 close beyond the last M5 swing
+2026.10.06 11:20,V61,POI,buy,4122.32,4132.32,4090.60,0.05,0.00,0.00,M5 close beyond the last M5 swing
+2026.10.06 19:00,V61,POI,buy,4122.32,4132.32,4090.60,0.05,0.00,0.00,M5 close beyond the last M5 swing
+2026.10.06 23:30,V61,POI,buy,4122.32,4132.32,4090.60,0.05,0.00,0.00,M5 close beyond the last M5 swing
+2026.10.07 03:15,V61,POI,sell,4122.32,4132.32,4090.60,0.05,0.00,0.00,M5 close beyond the last M5 swing
+2026.10.07 04:45,V61,POI,sell,4122.32,4132.32,4090.60,0.05,0.00,0.00,M5 close beyond the last M5 swing
+2026.10.07 06:00,V61,POI,sell,4122.32,4132.32,4090.60,0.05,0.00,0.00,M5 close beyond the last M5 swing
+2026.10.07 07:20,V61,POI,sell,4122.32,4132.32,4090.60,0.05,0.00,0.00,M5 close beyond the last M5 swing
+2026.10.07 08:25,V61,POI,sell,4122.32,4132.32,4090.60,0.05,0.00,0.00,M5 close beyond the last M5 swing
+2026.10.07 08:34,V61,GO_MARKET,sell,4127.21,4137.21,4095.49,0.05,0.00,0.00,M1 engulfing in the M5 retest
+2026.10.07 08:34,V61,FILLED,sell,4127.21,4137.21,4095.49,0.05,0.00,0.00,order filled
+2026.10.07 08:55,V61,POI,sell,4127.21,4137.21,4095.49,0.05,0.00,0.00,M5 close beyond the last M5 swing
+2026.10.07 10:10,V61,POI,sell,4127.21,4137.21,4095.49,0.05,0.00,0.00,M5 close beyond the last M5 swing
+2026.10.07 12:25,V61,POI,sell,4127.21,4137.21,4095.49,0.05,0.00,0.00,M5 close beyond the last M5 swing
+2026.10.07 12:27,V61,CLOSED,sell,4127.21,4137.21,4095.49,0.05,159.10,3.16,win
+2026.10.08 02:05,V61,POI,buy,4127.21,4137.21,4095.49,0.05,0.00,0.00,M5 close beyond the last M5 swing
+2026.10.08 04:10,V61,POI,buy,4127.21,4137.21,4095.49,0.05,0.00,0.00,M5 close beyond the last M5 swing
+2026.10.08 12:30,V61,POI,buy,4127.21,4137.21,4095.49,0.05,0.00,0.00,M5 close beyond the last M5 swing
+2026.10.08 13:50,V61,POI,buy,4127.21,4137.21,4095.49,0.05,0.00,0.00,M5 close beyond the last M5 swing
+2026.10.08 14:30,V61,POI,buy,4127.21,4137.21,4095.49,0.05,0.00,0.00,M5 close beyond the last M5 swing
+2026.10.08 23:10,V61,POI,buy,4127.21,4137.21,4095.49,0.05,0.00,0.00,M5 close beyond the last M5 swing
+2026.10.09 00:00,V61,POI,buy,4127.21,4137.21,4095.49,0.05,0.00,0.00,M5 close beyond the last M5 swing
+2026.10.09 01:10,V61,POI,buy,4127.21,4137.21,4095.49,0.05,0.00,0.00,M5 close beyond the last M5 swing
+2026.10.09 02:40,V61,POI,buy,4127.21,4137.21,4095.49,0.05,0.00,0.00,M5 close beyond the last M5 swing
+2026.10.09 04:15,V61,POI,buy,4127.21,4137.21,4095.49,0.05,0.00,0.00,M5 close beyond the last M5 swing
+2026.10.09 05:10,V61,POI,buy,4127.21,4137.21,4095.49,0.05,0.00,0.00,M5 close beyond the last M5 swing
+2026.10.09 06:55,V61,POI,buy,4127.21,4137.21,4095.49,0.05,0.00,0.00,M5 close beyond the last M5 swing
+2026.10.09 07:12,V61,GO_MARKET,buy,4195.79,4185.79,4227.51,0.05,0.00,0.00,M1 engulfing in the M5 retest
+2026.10.09 07:12,V61,FILLED,buy,4195.79,4185.79,4227.51,0.05,0.00,0.00,order filled
+2026.10.09 08:05,V61,POI,buy,4195.79,4185.79,4227.51,0.05,0.00,0.00,M5 close beyond the last M5 swing
+2026.10.09 09:01,V61,CLOSED,buy,4195.79,4185.79,4227.51,0.05,-50.15,-1.00,loss
+2026.10.09 15:55,V61,POI,buy,4195.79,4185.79,4227.51,0.05,0.00,0.00,M5 close beyond the last M5 swing
+2026.10.09 17:55,V61,POI,buy,4195.79,4185.79,4227.51,0.05,0.00,0.00,M5 close beyond the last M5 swing
+2026.10.12 00:15,V61,POI,buy,4195.79,4185.79,4227.51,0.05,0.00,0.00,M5 close beyond the last M5 swing
+2026.10.12 01:05,V61,POI,buy,4195.79,4185.79,4227.51,0.05,0.00,0.00,M5 close beyond the last M5 swing
+2026.10.12 02:15,V61,POI,buy,4195.79,4185.79,4227.51,0.05,0.00,0.00,M5 close beyond the last M5 swing
+2026.10.12 08:00,V61,POI,sell,4195.79,4185.79,4227.51,0.05,0.00,0.00,M5 close beyond the last M5 swing
+2026.10.12 08:08,V61,GO_MARKET,sell,4180.43,4190.43,4148.71,0.05,0.00,0.00,M1 engulfing in the M5 retest
+2026.10.12 08:08,V61,FILLED,sell,4180.43,4190.43,4148.71,0.05,0.00,0.00,order filled
+2026.10.12 08:50,V61,POI,sell,4180.43,4190.43,4148.71,0.05,0.00,0.00,M5 close beyond the last M5 swing
+2026.10.12 09:40,V61,POI,sell,4180.43,4190.43,4148.71,0.05,0.00,0.00,M5 close beyond the last M5 swing
+2026.10.12 11:55,V61,POI,sell,4180.43,4190.43,4148.71,0.05,0.00,0.00,M5 close beyond the last M5 swing
+2026.10.12 12:25,V61,POI,sell,4180.43,4190.43,4148.71,0.05,0.00,0.00,M5 close beyond the last M5 swing
+2026.10.12 12:47,V61,BLOCK,sell,4180.43,4190.43,4148.71,0.05,0.00,0.00,rulebook: one position at a time
+2026.10.12 14:20,V61,POI,sell,4180.43,4190.43,4148.71,0.05,0.00,0.00,M5 close beyond the last M5 swing
+2026.10.12 16:00,V61,POI,sell,4180.43,4190.43,4148.71,0.05,0.00,0.00,M5 close beyond the last M5 swing
+2026.10.12 16:08,V61,BLOCK,sell,4180.43,4190.43,4148.71,0.05,0.00,0.00,rulebook: one position at a time
+2026.10.13 00:30,V61,POI,sell,4180.43,4190.43,4148.71,0.05,0.00,0.00,M5 close beyond the last M5 swing
+2026.10.13 01:50,V61,POI,sell,4180.43,4190.43,4148.71,0.05,0.00,0.00,M5 close beyond the last M5 swing
+2026.10.13 03:30,V61,POI,buy,4180.43,4190.43,4148.71,0.05,0.00,0.00,M5 close beyond the last M5 swing
+2026.10.13 04:09,V61,CLOSED,sell,4180.43,4190.43,4148.71,0.05,-54.26,-1.08,loss
+2026.10.13 20:20,V61,POI,sell,4180.43,4190.43,4148.71,0.05,0.00,0.00,M5 close beyond the last M5 swing
+2026.10.13 23:10,V61,POI,sell,4180.43,4190.43,4148.71,0.05,0.00,0.00,M5 close beyond the last M5 swing
+2026.10.14 09:10,V61,POI,sell,4180.43,4190.43,4148.71,0.05,0.00,0.00,M5 close beyond the last M5 swing
+2026.10.14 10:05,V61,POI,sell,4180.43,4190.43,4148.71,0.05,0.00,0.00,M5 close beyond the last M5 swing
+2026.10.14 11:05,V61,POI,sell,4180.43,4190.43,4148.71,0.05,0.00,0.00,M5 close beyond the last M5 swing
+2026.10.14 11:14,V61,GO_MARKET,sell,4138.74,4148.74,4107.02,0.05,0.00,0.00,M1 engulfing in the M5 retest
+2026.10.14 11:14,V61,FILLED,sell,4138.74,4148.74,4107.02,0.05,0.00,0.00,order filled
+2026.10.14 12:06,V61,CLOSED,sell,4138.74,4148.74,4107.02,0.05,-50.30,-1.00,loss
+2026.10.14 13:20,V61,POI,sell,4138.74,4148.74,4107.02,0.05,0.00,0.00,M5 close beyond the last M5 swing
+2026.10.14 15:50,V61,POI,sell,4138.74,4148.74,4107.02,0.05,0.00,0.00,M5 close beyond the last M5 swing
+2026.10.14 20:45,V61,POI,sell,4138.74,4148.74,4107.02,0.05,0.00,0.00,M5 close beyond the last M5 swing
+2026.10.15 09:30,V61,POI,buy,4138.74,4148.74,4107.02,0.05,0.00,0.00,M5 close beyond the last M5 swing
+2026.10.15 13:20,V61,POI,buy,4138.74,4148.74,4107.02,0.05,0.00,0.00,M5 close beyond the last M5 swing
+2026.10.16 00:55,V61,POI,buy,4138.74,4148.74,4107.02,0.05,0.00,0.00,M5 close beyond the last M5 swing
+2026.10.16 01:02,V61,GO_MARKET,buy,4157.55,4151.67,4176.91,0.08,0.00,0.00,M1 engulfing in the M5 retest
+2026.10.16 01:02,V61,FILLED,buy,4157.55,4151.67,4176.91,0.08,0.00,0.00,order filled
+2026.10.16 01:26,V61,CLOSED,buy,4157.55,4151.67,4176.91,0.08,-47.12,-0.99,loss
+2026.10.16 02:30,V61,POI,buy,4157.55,4151.67,4176.91,0.08,0.00,0.00,M5 close beyond the last M5 swing
+2026.10.16 03:55,V61,POI,buy,4157.55,4151.67,4176.91,0.08,0.00,0.00,M5 close beyond the last M5 swing
+2026.10.16 06:35,V61,POI,buy,4157.55,4151.67,4176.91,0.08,0.00,0.00,M5 close beyond the last M5 swing
+2026.10.16 06:41,V61,GO_MARKET,buy,4178.24,4168.24,4209.96,0.05,0.00,0.00,M1 engulfing in the M5 retest
+2026.10.16 06:41,V61,FILLED,buy,4178.24,4168.24,4209.96,0.05,0.00,0.00,order filled
+2026.10.16 07:10,V61,POI,buy,4178.24,4168.24,4209.96,0.05,0.00,0.00,M5 close beyond the last M5 swing
+2026.10.16 08:55,V61,POI,buy,4178.24,4168.24,4209.96,0.05,0.00,0.00,M5 close beyond the last M5 swing
+2026.10.16 12:55,V61,LOCK,buy,4178.24,4168.24,4209.96,0.05,0.00,0.00,two losses in a row: done for the day
+2026.10.16 12:55,V61,CLOSED,buy,4178.24,4168.24,4209.96,0.05,-51.60,-1.02,loss
+2026.10.16 19:30,V61,POI,buy,4178.24,4168.24,4209.96,0.05,0.00,0.00,M5 close beyond the last M5 swing
+2026.10.18 22:10,V61,POI,buy,4178.24,4168.24,4209.96,0.05,0.00,0.00,M5 close beyond the last M5 swing
+2026.10.18 23:05,V61,POI,buy,4178.24,4168.24,4209.96,0.05,0.00,0.00,M5 close beyond the last M5 swing
+2026.10.18 23:30,V61,POI,buy,4178.24,4168.24,4209.96,0.05,0.00,0.00,M5 close beyond the last M5 swing
+2026.10.19 02:05,V61,POI,buy,4178.24,4168.24,4209.96,0.05,0.00,0.00,M5 close beyond the last M5 swing
+2026.10.19 03:10,V61,POI,buy,4178.24,4168.24,4209.96,0.05,0.00,0.00,M5 close beyond the last M5 swing
+2026.10.19 03:28,V61,GO_MARKET,buy,4179.64,4169.64,4211.36,0.05,0.00,0.00,M1 engulfing in the M5 retest
+2026.10.19 03:28,V61,FILLED,buy,4179.64,4169.64,4211.36,0.05,0.00,0.00,order filled
+2026.10.19 04:35,V61,POI,buy,4179.64,4169.64,4211.36,0.05,0.00,0.00,M5 close beyond the last M5 swing
+2026.10.19 07:10,V61,POI,buy,4179.64,4169.64,4211.36,0.05,0.00,0.00,M5 close beyond the last M5 swing
+2026.10.19 09:00,V61,CLOSED,buy,4179.64,4169.64,4211.36,0.05,-50.10,-1.00,loss
+2026.10.19 15:50,V61,POI,sell,4179.64,4169.64,4211.36,0.05,0.00,0.00,M5 close beyond the last M5 swing
+2026.10.19 16:50,V61,POI,sell,4179.64,4169.64,4211.36,0.05,0.00,0.00,M5 close beyond the last M5 swing
+2026.10.19 17:10,V61,POI,sell,4179.64,4169.64,4211.36,0.05,0.00,0.00,M5 close beyond the last M5 swing
+2026.10.19 17:14,V61,GO_MARKET,sell,4137.80,4147.80,4106.08,0.05,0.00,0.00,M1 engulfing in the M5 retest
+2026.10.19 17:14,V61,FILLED,sell,4137.80,4147.80,4106.08,0.05,0.00,0.00,order filled
+2026.10.19 18:04,V61,LOCK,sell,4137.80,4147.80,4106.08,0.05,0.00,0.00,two losses in a row: done for the day
+2026.10.19 18:04,V61,CLOSED,sell,4137.80,4147.80,4106.08,0.05,-50.10,-1.00,loss
+2026.10.19 19:25,V61,POI,sell,4137.80,4147.80,4106.08,0.05,0.00,0.00,M5 close beyond the last M5 swing
+2026.10.19 22:45,V61,POI,sell,4137.80,4147.80,4106.08,0.05,0.00,0.00,M5 close beyond the last M5 swing
+2026.10.19 23:50,V61,POI,sell,4137.80,4147.80,4106.08,0.05,0.00,0.00,M5 close beyond the last M5 swing
+2026.10.20 01:05,V61,POI,sell,4137.80,4147.80,4106.08,0.05,0.00,0.00,M5 close beyond the last M5 swing
+2026.10.20 23:45,V61,POI,sell,4137.80,4147.80,4106.08,0.05,0.00,0.00,M5 close beyond the last M5 swing
+2026.10.20 23:53,V61,GO_MARKET,sell,4114.84,4124.84,4083.12,0.05,0.00,0.00,M1 engulfing in the M5 retest
+2026.10.20 23:53,V61,FILLED,sell,4114.84,4124.84,4083.12,0.05,0.00,0.00,order filled
+2026.10.21 01:10,V61,POI,sell,4114.84,4124.84,4083.12,0.05,0.00,0.00,M5 close beyond the last M5 swing
+2026.10.21 03:31,V61,CLOSED,sell,4114.84,4124.84,4083.12,0.05,-50.05,-0.99,loss
+2026.10.21 04:30,V61,POI,sell,4114.84,4124.84,4083.12,0.05,0.00,0.00,M5 close beyond the last M5 swing
+2026.10.21 04:55,V61,POI,sell,4114.84,4124.84,4083.12,0.05,0.00,0.00,M5 close beyond the last M5 swing
+2026.10.21 10:00,V61,POI,sell,4114.84,4124.84,4083.12,0.05,0.00,0.00,M5 close beyond the last M5 swing
+2026.10.21 10:28,V61,GO_MARKET,sell,4118.42,4128.42,4086.70,0.05,0.00,0.00,M1 engulfing in the M5 retest
+2026.10.21 10:28,V61,FILLED,sell,4118.42,4128.42,4086.70,0.05,0.00,0.00,order filled
+2026.10.21 10:41,V61,LOCK,sell,4118.42,4128.42,4086.70,0.05,0.00,0.00,two losses in a row: done for the day
+2026.10.21 10:41,V61,CLOSED,sell,4118.42,4128.42,4086.70,0.05,-50.95,-1.01,loss
+2026.10.21 15:25,V61,POI,buy,4118.42,4128.42,4086.70,0.05,0.00,0.00,M5 close beyond the last M5 swing
+2026.10.21 17:40,V61,POI,buy,4118.42,4128.42,4086.70,0.05,0.00,0.00,M5 close beyond the last M5 swing
+2026.10.21 17:49,V61,BLOCK,buy,4118.42,4128.42,4086.70,0.05,0.00,0.00,rulebook: two losses in a row, locked for the day
+2026.10.21 22:50,V61,POI,sell,4118.42,4128.42,4086.70,0.05,0.00,0.00,M5 close beyond the last M5 swing
+2026.10.22 00:15,V61,POI,sell,4118.42,4128.42,4086.70,0.05,0.00,0.00,M5 close beyond the last M5 swing
+2026.10.22 03:20,V61,POI,sell,4118.42,4128.42,4086.70,0.05,0.00,0.00,M5 close beyond the last M5 swing
+2026.10.22 05:15,V61,POI,sell,4118.42,4128.42,4086.70,0.05,0.00,0.00,M5 close beyond the last M5 swing
+2026.10.22 07:50,V61,POI,sell,4118.42,4128.42,4086.70,0.05,0.00,0.00,M5 close beyond the last M5 swing
+2026.10.22 09:10,V61,POI,sell,4118.42,4128.42,4086.70,0.05,0.00,0.00,M5 close beyond the last M5 swing
+2026.10.22 10:55,V61,POI,sell,4118.42,4128.42,4086.70,0.05,0.00,0.00,M5 close beyond the last M5 swing
+2026.10.22 13:55,V61,POI,sell,4118.42,4128.42,4086.70,0.05,0.00,0.00,M5 close beyond the last M5 swing
+2026.10.22 16:05,V61,POI,sell,4118.42,4128.42,4086.70,0.05,0.00,0.00,M5 close beyond the last M5 swing
+2026.10.22 16:17,V61,GO_MARKET,sell,4047.50,4054.03,4026.19,0.07,0.00,0.00,M1 engulfing in the M5 retest
+2026.10.22 16:17,V61,FILLED,sell,4047.50,4054.03,4026.19,0.07,0.00,0.00,order filled
+2026.10.22 16:45,V61,POI,sell,4047.50,4054.03,4026.19,0.07,0.00,0.00,M5 close beyond the last M5 swing
+2026.10.22 18:10,V61,POI,sell,4047.50,4054.03,4026.19,0.07,0.00,0.00,M5 close beyond the last M5 swing
+2026.10.22 18:24,V61,BLOCK,sell,4047.50,4054.03,4026.19,0.07,0.00,0.00,rulebook: one position at a time
+2026.10.22 18:40,V61,POI,sell,4047.50,4054.03,4026.19,0.07,0.00,0.00,M5 close beyond the last M5 swing
+2026.10.22 19:03,V61,CLOSED,sell,4047.50,4054.03,4026.19,0.07,149.03,3.23,win
+2026.10.22 19:35,V61,POI,sell,4047.50,4054.03,4026.19,0.07,0.00,0.00,M5 close beyond the last M5 swing
+2026.10.22 23:35,V61,POI,sell,4047.50,4054.03,4026.19,0.07,0.00,0.00,M5 close beyond the last M5 swing
+2026.10.23 01:10,V61,POI,sell,4047.50,4054.03,4026.19,0.07,0.00,0.00,M5 close beyond the last M5 swing
+2026.10.23 01:40,V61,POI,sell,4047.50,4054.03,4026.19,0.07,0.00,0.00,M5 close beyond the last M5 swing
+2026.10.23 01:49,V61,GO_MARKET,sell,4011.80,4021.80,3980.08,0.05,0.00,0.00,M1 engulfing in the M5 retest
+2026.10.23 01:49,V61,FILLED,sell,4011.80,4021.80,3980.08,0.05,0.00,0.00,order filled
+2026.10.23 02:36,V61,CLOSED,sell,4011.80,4021.80,3980.08,0.05,-50.45,-1.00,loss
+2026.10.23 04:05,V61,POI,sell,4011.80,4021.80,3980.08,0.05,0.00,0.00,M5 close beyond the last M5 swing
+2026.10.23 07:00,V61,POI,sell,4011.80,4021.80,3980.08,0.05,0.00,0.00,M5 close beyond the last M5 swing
+2026.10.23 08:00,V61,POI,sell,4011.80,4021.80,3980.08,0.05,0.00,0.00,M5 close beyond the last M5 swing
+2026.10.23 17:10,V61,POI,sell,4011.80,4021.80,3980.08,0.05,0.00,0.00,M5 close beyond the last M5 swing
+2026.10.23 20:35,V61,POI,sell,4011.80,4021.80,3980.08,0.05,0.00,0.00,M5 close beyond the last M5 swing
+2026.10.23 20:41,V61,GO_MARKET,sell,3994.33,4004.33,3962.61,0.05,0.00,0.00,M1 engulfing in the M5 retest
+2026.10.23 20:41,V61,FILLED,sell,3994.33,4004.33,3962.61,0.05,0.00,0.00,order filled
+2026.10.26 00:05,V61,POI,sell,3994.33,4004.33,3962.61,0.05,0.00,0.00,M5 close beyond the last M5 swing
+2026.10.26 02:01,V61,CLOSED,sell,3994.33,4004.33,3962.61,0.05,-54.81,-1.09,loss
+2026.10.26 04:05,V61,POI,buy,3994.33,4004.33,3962.61,0.05,0.00,0.00,M5 close beyond the last M5 swing
+2026.10.27 03:10,V61,POI,buy,3994.33,4004.33,3962.61,0.05,0.00,0.00,M5 close beyond the last M5 swing
+2026.10.27 07:10,V61,POI,sell,3994.33,4004.33,3962.61,0.05,0.00,0.00,M5 close beyond the last M5 swing
+2026.10.27 13:05,V61,POI,buy,3994.33,4004.33,3962.61,0.05,0.00,0.00,M5 close beyond the last M5 swing
+2026.10.27 14:45,V61,POI,buy,3994.33,4004.33,3962.61,0.05,0.00,0.00,M5 close beyond the last M5 swing
+2026.10.27 16:35,V61,POI,buy,3994.33,4004.33,3962.61,0.05,0.00,0.00,M5 close beyond the last M5 swing
+2026.10.27 21:45,V61,POI,buy,3994.33,4004.33,3962.61,0.05,0.00,0.00,M5 close beyond the last M5 swing
+2026.10.27 23:05,V61,POI,buy,3994.33,4004.33,3962.61,0.05,0.00,0.00,M5 close beyond the last M5 swing
+2026.10.28 07:45,V61,POI,buy,3994.33,4004.33,3962.61,0.05,0.00,0.00,M5 close beyond the last M5 swing
+2026.10.28 10:40,V61,POI,buy,3994.33,4004.33,3962.61,0.05,0.00,0.00,M5 close beyond the last M5 swing
+2026.10.28 11:15,V61,POI,buy,3994.33,4004.33,3962.61,0.05,0.00,0.00,M5 close beyond the last M5 swing
+2026.10.28 19:00,V61,POI,buy,3994.33,4004.33,3962.61,0.05,0.00,0.00,M5 close beyond the last M5 swing
+2026.10.29 04:15,V61,POI,buy,3994.33,4004.33,3962.61,0.05,0.00,0.00,M5 close beyond the last M5 swing
+2026.10.29 06:50,V61,POI,sell,3994.33,4004.33,3962.61,0.05,0.00,0.00,M5 close beyond the last M5 swing
+2026.10.29 06:56,V61,GO_MARKET,sell,4023.36,4031.48,3997.28,0.06,0.00,0.00,M1 CHOCH in the M5 retest
+2026.10.29 06:56,V61,FILLED,sell,4023.36,4031.48,3997.28,0.06,0.00,0.00,order filled
+2026.10.29 07:04,V61,CLOSED,sell,4023.36,4031.48,3997.28,0.06,-49.98,-1.02,loss
+2026.10.29 07:50,V61,POI,sell,4023.36,4031.48,3997.28,0.06,0.00,0.00,M5 close beyond the last M5 swing
+2026.10.29 15:10,V61,POI,sell,4023.36,4031.48,3997.28,0.06,0.00,0.00,M5 close beyond the last M5 swing
+2026.10.29 16:55,V61,POI,sell,4023.36,4031.48,3997.28,0.06,0.00,0.00,M5 close beyond the last M5 swing
+2026.10.29 17:16,V61,GO_MARKET,sell,4008.27,4018.27,3976.55,0.05,0.00,0.00,M1 engulfing in the M5 retest
+2026.10.29 17:16,V61,FILLED,sell,4008.27,4018.27,3976.55,0.05,0.00,0.00,order filled
+2026.10.29 17:30,V61,POI,sell,4008.27,4018.27,3976.55,0.05,0.00,0.00,M5 close beyond the last M5 swing
+2026.10.29 18:30,V61,LOCK,sell,4008.27,4018.27,3976.55,0.05,0.00,0.00,two losses in a row: done for the day
+2026.10.29 18:30,V61,CLOSED,sell,4008.27,4018.27,3976.55,0.05,-50.40,-1.00,loss
+2026.10.30 00:00,V61,POI,sell,4008.27,4018.27,3976.55,0.05,0.00,0.00,M5 close beyond the last M5 swing
+2026.10.30 02:10,V61,POI,sell,4008.27,4018.27,3976.55,0.05,0.00,0.00,M5 close beyond the last M5 swing
+2026.10.30 02:50,V61,POI,sell,4008.27,4018.27,3976.55,0.05,0.00,0.00,M5 close beyond the last M5 swing
+2026.10.30 05:05,V61,POI,sell,4008.27,4018.27,3976.55,0.05,0.00,0.00,M5 close beyond the last M5 swing
+2026.10.30 06:50,V61,POI,sell,4008.27,4018.27,3976.55,0.05,0.00,0.00,M5 close beyond the last M5 swing
+2026.10.30 10:20,V61,POI,sell,4008.27,4018.27,3976.55,0.05,0.00,0.00,M5 close beyond the last M5 swing
+2026.10.30 10:31,V61,GO_MARKET,sell,3972.93,3983.36,3939.92,0.04,0.00,0.00,M1 engulfing in the M5 retest
+2026.10.30 10:31,V61,FILLED,sell,3972.93,3983.36,3939.92,0.04,0.00,0.00,order filled
+2026.10.30 11:00,V61,POI,sell,3972.93,3983.36,3939.92,0.04,0.00,0.00,M5 close beyond the last M5 swing
+2026.10.30 11:45,V61,POI,sell,3972.93,3983.36,3939.92,0.04,0.00,0.00,M5 close beyond the last M5 swing
+2026.10.30 12:07,V61,CLOSED,sell,3972.93,3983.36,3939.92,0.04,132.08,3.14,win
+2026.10.30 12:35,V61,POI,sell,3972.93,3983.36,3939.92,0.04,0.00,0.00,M5 close beyond the last M5 swing
+2026.10.30 15:15,V61,POI,sell,3972.93,3983.36,3939.92,0.04,0.00,0.00,M5 close beyond the last M5 swing
+2026.10.30 15:55,V61,POI,sell,3972.93,3983.36,3939.92,0.04,0.00,0.00,M5 close beyond the last M5 swing
+2026.10.30 18:30,V61,POI,sell,3972.93,3983.36,3939.92,0.04,0.00,0.00,M5 close beyond the last M5 swing
+2026.10.30 18:39,V61,GO_MARKET,sell,3876.25,3881.85,3857.73,0.09,0.00,0.00,M1 engulfing in the M5 retest
+2026.10.30 18:39,V61,FILLED,sell,3876.25,3881.85,3857.73,0.09,0.00,0.00,order filled
+2026.10.30 18:51,V61,CLOSED,sell,3876.25,3881.85,3857.73,0.09,-50.22,-0.98,loss
+2026.11.02 08:20,V61,POI,sell,3876.25,3881.85,3857.73,0.09,0.00,0.00,M5 close beyond the last M5 swing
+2026.11.02 08:24,V61,GO_MARKET,sell,3894.87,3904.87,3863.15,0.05,0.00,0.00,M1 engulfing in the M5 retest
+2026.11.02 08:24,V61,FILLED,sell,3894.87,3904.87,3863.15,0.05,0.00,0.00,order filled
+2026.11.02 08:50,V61,CLOSED,sell,3894.87,3904.87,3863.15,0.05,-50.05,-0.99,loss
+2026.11.02 10:25,V61,POI,sell,3894.87,3904.87,3863.15,0.05,0.00,0.00,M5 close beyond the last M5 swing
+2026.11.02 10:32,V61,GO_MARKET,sell,3896.10,3906.10,3864.38,0.05,0.00,0.00,M1 CHOCH in the M5 retest
+2026.11.02 10:32,V61,FILLED,sell,3896.10,3906.10,3864.38,0.05,0.00,0.00,order filled
+2026.11.02 11:31,V61,LOCK,sell,3896.10,3906.10,3864.38,0.05,0.00,0.00,two losses in a row: done for the day
+2026.11.02 11:31,V61,CLOSED,sell,3896.10,3906.10,3864.38,0.05,-49.85,-0.99,loss
+2026.11.02 16:20,V61,POI,buy,3896.10,3906.10,3864.38,0.05,0.00,0.00,M5 close beyond the last M5 swing
+2026.11.03 00:50,V61,POI,buy,3896.10,3906.10,3864.38,0.05,0.00,0.00,M5 close beyond the last M5 swing
+2026.11.03 04:40,V61,POI,sell,3896.10,3906.10,3864.38,0.05,0.00,0.00,M5 close beyond the last M5 swing
+2026.11.03 05:01,V61,GO_MARKET,sell,3922.46,3932.46,3890.74,0.05,0.00,0.00,M1 CHOCH in the M5 retest
+2026.11.03 05:01,V61,FILLED,sell,3922.46,3932.46,3890.74,0.05,0.00,0.00,order filled
+2026.11.03 05:35,V61,POI,sell,3922.46,3932.46,3890.74,0.05,0.00,0.00,M5 close beyond the last M5 swing
+2026.11.03 06:55,V61,POI,sell,3922.46,3932.46,3890.74,0.05,0.00,0.00,M5 close beyond the last M5 swing
+2026.11.03 08:45,V61,POI,sell,3922.46,3932.46,3890.74,0.05,0.00,0.00,M5 close beyond the last M5 swing
+2026.11.03 12:05,V61,POI,sell,3922.46,3932.46,3890.74,0.05,0.00,0.00,M5 close beyond the last M5 swing
+2026.11.03 12:58,V61,CLOSED,sell,3922.46,3932.46,3890.74,0.05,-50.00,-0.99,loss
+2026.11.03 19:55,V61,POI,sell,3922.46,3932.46,3890.74,0.05,0.00,0.00,M5 close beyond the last M5 swing
+2026.11.03 20:31,V61,GO_MARKET,sell,3921.72,3931.72,3890.00,0.04,0.00,0.00,M1 engulfing in the M5 retest
+2026.11.03 20:31,V61,FILLED,sell,3921.72,3931.72,3890.00,0.04,0.00,0.00,order filled
+2026.11.03 23:00,V61,LOCK,sell,3921.72,3931.72,3890.00,0.04,0.00,0.00,two losses in a row: done for the day
+2026.11.03 23:00,V61,CLOSED,sell,3921.72,3931.72,3890.00,0.04,-44.84,-1.11,loss
+2026.11.04 08:10,V61,POI,buy,3921.72,3931.72,3890.00,0.04,0.00,0.00,M5 close beyond the last M5 swing
+2026.11.04 08:18,V61,GO_MARKET,buy,4029.67,4019.28,4062.56,0.04,0.00,0.00,M1 engulfing in the M5 retest
+2026.11.04 08:18,V61,FILLED,buy,4029.67,4019.28,4062.56,0.04,0.00,0.00,order filled
+2026.11.04 09:10,V61,POI,buy,4029.67,4019.28,4062.56,0.04,0.00,0.00,M5 close beyond the last M5 swing
+2026.11.04 16:45,V61,CLOSED,buy,4029.67,4019.28,4062.56,0.04,131.64,3.15,win
+2026.11.04 17:35,V61,POI,buy,4029.67,4019.28,4062.56,0.04,0.00,0.00,M5 close beyond the last M5 swing
+2026.11.04 17:47,V61,GO_MARKET,buy,4069.62,4059.62,4101.34,0.05,0.00,0.00,M1 engulfing in the M5 retest
+2026.11.04 17:47,V61,FILLED,buy,4069.62,4059.62,4101.34,0.05,0.00,0.00,order filled
+2026.11.04 18:41,V61,CLOSED,buy,4069.62,4059.62,4101.34,0.05,-50.00,-0.99,loss
+2026.11.04 20:10,V61,POI,buy,4069.62,4059.62,4101.34,0.05,0.00,0.00,M5 close beyond the last M5 swing
+2026.11.04 23:50,V61,POI,buy,4069.62,4059.62,4101.34,0.05,0.00,0.00,M5 close beyond the last M5 swing
+2026.11.05 00:20,V61,POI,buy,4069.62,4059.62,4101.34,0.05,0.00,0.00,M5 close beyond the last M5 swing
+2026.11.05 03:55,V61,POI,buy,4069.62,4059.62,4101.34,0.05,0.00,0.00,M5 close beyond the last M5 swing
+2026.11.05 20:45,V61,POI,sell,4069.62,4059.62,4101.34,0.05,0.00,0.00,M5 close beyond the last M5 swing
+2026.11.05 23:20,V61,POI,sell,4069.62,4059.62,4101.34,0.05,0.00,0.00,M5 close beyond the last M5 swing
+2026.11.06 01:25,V61,POI,sell,4069.62,4059.62,4101.34,0.05,0.00,0.00,M5 close beyond the last M5 swing
+2026.11.06 03:10,V61,POI,sell,4069.62,4059.62,4101.34,0.05,0.00,0.00,M5 close beyond the last M5 swing
+2026.11.06 04:05,V61,POI,sell,4069.62,4059.62,4101.34,0.05,0.00,0.00,M5 close beyond the last M5 swing
+2026.11.06 07:35,V61,POI,sell,4069.62,4059.62,4101.34,0.05,0.00,0.00,M5 close beyond the last M5 swing
+2026.11.06 13:25,V61,POI,sell,4069.62,4059.62,4101.34,0.05,0.00,0.00,M5 close beyond the last M5 swing
+2026.11.06 13:31,V61,GO_MARKET,sell,4038.40,4048.40,4006.12,0.05,0.00,0.00,M1 CHOCH in the M5 retest
+2026.11.06 13:31,V61,FILLED,sell,4038.40,4048.40,4006.12,0.05,0.00,0.00,order filled
+2026.11.06 13:33,V61,CLOSED,sell,4038.40,4048.40,4006.12,0.05,-51.95,-1.03,loss
+2026.11.06 17:45,V61,POI,sell,4038.40,4048.40,4006.12,0.05,0.00,0.00,M5 close beyond the last M5 swing
+2026.11.06 17:49,V61,GO_MARKET,sell,4056.44,4063.63,4033.15,0.06,0.00,0.00,M1 engulfing in the M5 retest
+2026.11.06 17:49,V61,FILLED,sell,4056.44,4063.63,4033.15,0.06,0.00,0.00,order filled
+2026.11.06 18:02,V61,LOCK,sell,4056.44,4063.63,4033.15,0.06,0.00,0.00,two losses in a row: done for the day
+2026.11.06 18:02,V61,CLOSED,sell,4056.44,4063.63,4033.15,0.06,-43.14,-0.99,loss
+2026.11.09 00:00,V61,POI,sell,4056.44,4063.63,4033.15,0.06,0.00,0.00,M5 close beyond the last M5 swing
+2026.11.09 11:15,V61,POI,buy,4056.44,4063.63,4033.15,0.06,0.00,0.00,M5 close beyond the last M5 swing
+2026.11.09 12:30,V61,POI,buy,4056.44,4063.63,4033.15,0.06,0.00,0.00,M5 close beyond the last M5 swing
+2026.11.09 14:20,V61,POI,buy,4056.44,4063.63,4033.15,0.06,0.00,0.00,M5 close beyond the last M5 swing
+2026.11.09 16:05,V61,POI,buy,4056.44,4063.63,4033.15,0.06,0.00,0.00,M5 close beyond the last M5 swing
+2026.11.09 20:15,V61,POI,buy,4056.44,4063.63,4033.15,0.06,0.00,0.00,M5 close beyond the last M5 swing
+2026.11.09 21:30,V61,POI,buy,4056.44,4063.63,4033.15,0.06,0.00,0.00,M5 close beyond the last M5 swing
+2026.11.09 23:15,V61,POI,buy,4056.44,4063.63,4033.15,0.06,0.00,0.00,M5 close beyond the last M5 swing
+2026.11.10 05:40,V61,POI,buy,4056.44,4063.63,4033.15,0.06,0.00,0.00,M5 close beyond the last M5 swing
+2026.11.10 06:35,V61,POI,buy,4056.44,4063.63,4033.15,0.06,0.00,0.00,M5 close beyond the last M5 swing
+2026.11.10 10:20,V61,POI,sell,4056.44,4063.63,4033.15,0.06,0.00,0.00,M5 close beyond the last M5 swing
+2026.11.10 11:10,V61,POI,sell,4056.44,4063.63,4033.15,0.06,0.00,0.00,M5 close beyond the last M5 swing
+2026.11.10 13:25,V61,POI,sell,4056.44,4063.63,4033.15,0.06,0.00,0.00,M5 close beyond the last M5 swing
+2026.11.10 13:31,V61,GO_MARKET,sell,4049.85,4059.85,4017.57,0.04,0.00,0.00,M1 engulfing in the M5 retest
+2026.11.10 13:31,V61,FILLED,sell,4049.85,4059.85,4017.57,0.04,0.00,0.00,order filled
+2026.11.10 13:46,V61,CLOSED,sell,4049.85,4059.85,4017.57,0.04,-40.28,-1.00,loss
+2026.11.10 14:35,V61,POI,sell,4049.85,4059.85,4017.57,0.04,0.00,0.00,M5 close beyond the last M5 swing
+2026.11.10 16:25,V61,POI,sell,4049.85,4059.85,4017.57,0.04,0.00,0.00,M5 close beyond the last M5 swing
+2026.11.10 19:40,V61,POI,sell,4049.85,4059.85,4017.57,0.04,0.00,0.00,M5 close beyond the last M5 swing
+2026.11.10 19:43,V61,GO_MARKET,sell,4026.86,4033.33,4005.73,0.07,0.00,0.00,M1 engulfing in the M5 retest
+2026.11.10 19:43,V61,FILLED,sell,4026.86,4033.33,4005.73,0.07,0.00,0.00,order filled
+2026.11.10 20:22,V61,LOCK,sell,4026.86,4033.33,4005.73,0.07,0.00,0.00,two losses in a row: done for the day
+2026.11.10 20:22,V61,CLOSED,sell,4026.86,4033.33,4005.73,0.07,-45.85,-1.00,loss
+2026.11.11 07:00,V61,POI,buy,4026.86,4033.33,4005.73,0.07,0.00,0.00,M5 close beyond the last M5 swing
+2026.11.11 15:25,V61,POI,sell,4026.86,4033.33,4005.73,0.07,0.00,0.00,M5 close beyond the last M5 swing
+2026.11.11 16:40,V61,POI,sell,4026.86,4033.33,4005.73,0.07,0.00,0.00,M5 close beyond the last M5 swing
+2026.11.11 16:51,V61,GO_MARKET,sell,3999.42,4009.42,3967.70,0.04,0.00,0.00,M1 engulfing in the M5 retest
+2026.11.11 16:51,V61,FILLED,sell,3999.42,4009.42,3967.70,0.04,0.00,0.00,order filled
+2026.11.11 19:00,V61,POI,sell,3999.42,4009.42,3967.70,0.04,0.00,0.00,M5 close beyond the last M5 swing
+2026.11.11 23:20,V61,POI,sell,3999.42,4009.42,3967.70,0.04,0.00,0.00,M5 close beyond the last M5 swing
+2026.11.12 05:45,V61,POI,sell,3999.42,4009.42,3967.70,0.04,0.00,0.00,M5 close beyond the last M5 swing
+2026.11.12 06:35,V61,POI,sell,3999.42,4009.42,3967.70,0.04,0.00,0.00,M5 close beyond the last M5 swing
+2026.11.12 06:47,V61,CLOSED,sell,3999.42,4009.42,3967.70,0.04,117.31,2.91,win
+2026.11.12 07:25,V61,POI,sell,3999.42,4009.42,3967.70,0.04,0.00,0.00,M5 close beyond the last M5 swing
+2026.11.12 08:25,V61,POI,sell,3999.42,4009.42,3967.70,0.04,0.00,0.00,M5 close beyond the last M5 swing
+2026.11.12 12:30,V61,POI,sell,3999.42,4009.42,3967.70,0.04,0.00,0.00,M5 close beyond the last M5 swing
+2026.11.12 14:55,V61,POI,sell,3999.42,4009.42,3967.70,0.04,0.00,0.00,M5 close beyond the last M5 swing
+2026.11.12 20:45,V61,POI,sell,3999.42,4009.42,3967.70,0.04,0.00,0.00,M5 close beyond the last M5 swing
+2026.11.13 03:00,V61,POI,buy,3999.42,4009.42,3967.70,0.04,0.00,0.00,M5 close beyond the last M5 swing
+2026.11.13 03:40,V61,POI,buy,3999.42,4009.42,3967.70,0.04,0.00,0.00,M5 close beyond the last M5 swing
+2026.11.13 16:05,V61,POI,sell,3999.42,4009.42,3967.70,0.04,0.00,0.00,M5 close beyond the last M5 swing
+2026.11.16 05:00,V61,POI,sell,3999.42,4009.42,3967.70,0.04,0.00,0.00,M5 close beyond the last M5 swing
+2026.11.16 05:07,V61,GO_MARKET,sell,3867.34,3875.10,3842.34,0.06,0.00,0.00,M1 engulfing in the M5 retest
+2026.11.16 05:07,V61,FILLED,sell,3867.34,3875.10,3842.34,0.06,0.00,0.00,order filled
+2026.11.16 05:21,V61,CLOSED,sell,3867.34,3875.10,3842.34,0.06,-46.86,-1.00,loss
+2026.11.16 05:50,V61,POI,sell,3867.34,3875.10,3842.34,0.06,0.00,0.00,M5 close beyond the last M5 swing
+2026.11.16 09:30,V61,POI,sell,3867.34,3875.10,3842.34,0.06,0.00,0.00,M5 close beyond the last M5 swing
+2026.11.16 16:00,V61,POI,sell,3867.34,3875.10,3842.34,0.06,0.00,0.00,M5 close beyond the last M5 swing
+2026.11.16 17:55,V61,POI,sell,3867.34,3875.10,3842.34,0.06,0.00,0.00,M5 close beyond the last M5 swing
+2026.11.16 18:01,V61,GO_MARKET,sell,3854.46,3864.46,3822.74,0.04,0.00,0.00,M1 CHOCH in the M5 retest
+2026.11.16 18:01,V61,FILLED,sell,3854.46,3864.46,3822.74,0.04,0.00,0.00,order filled
+2026.11.16 19:24,V61,LOCK,sell,3854.46,3864.46,3822.74,0.04,0.00,0.00,two losses in a row: done for the day
+2026.11.16 19:24,V61,CLOSED,sell,3854.46,3864.46,3822.74,0.04,-40.32,-1.00,loss
+2026.11.16 20:20,V61,POI,sell,3854.46,3864.46,3822.74,0.04,0.00,0.00,M5 close beyond the last M5 swing
+2026.11.17 01:00,V61,POI,sell,3854.46,3864.46,3822.74,0.04,0.00,0.00,M5 close beyond the last M5 swing
+2026.11.17 01:04,V61,GO_MARKET,sell,3849.30,3859.85,3815.93,0.04,0.00,0.00,M1 CHOCH in the M5 retest
+2026.11.17 01:04,V61,FILLED,sell,3849.30,3859.85,3815.93,0.04,0.00,0.00,order filled
+2026.11.17 01:40,V61,CLOSED,sell,3849.30,3859.85,3815.93,0.04,-42.40,-1.00,loss
+2026.11.17 09:20,V61,POI,sell,3849.30,3859.85,3815.93,0.04,0.00,0.00,M5 close beyond the last M5 swing
+2026.11.17 10:10,V61,POI,sell,3849.30,3859.85,3815.93,0.04,0.00,0.00,M5 close beyond the last M5 swing
+2026.11.17 13:35,V61,POI,sell,3849.30,3859.85,3815.93,0.04,0.00,0.00,M5 close beyond the last M5 swing
+2026.11.17 18:40,V61,POI,sell,3849.30,3859.85,3815.93,0.04,0.00,0.00,M5 close beyond the last M5 swing
+2026.11.17 19:40,V61,POI,sell,3849.30,3859.85,3815.93,0.04,0.00,0.00,M5 close beyond the last M5 swing
+2026.11.18 02:05,V61,POI,sell,3849.30,3859.85,3815.93,0.04,0.00,0.00,M5 close beyond the last M5 swing
+2026.11.18 03:25,V61,POI,sell,3849.30,3859.85,3815.93,0.04,0.00,0.00,M5 close beyond the last M5 swing
+2026.11.18 04:10,V61,POI,sell,3849.30,3859.85,3815.93,0.04,0.00,0.00,M5 close beyond the last M5 swing
+2026.11.18 05:10,V61,POI,sell,3849.30,3859.85,3815.93,0.04,0.00,0.00,M5 close beyond the last M5 swing
+2026.11.18 06:10,V61,POI,sell,3849.30,3859.85,3815.93,0.04,0.00,0.00,M5 close beyond the last M5 swing
+2026.11.18 06:16,V61,GO_MARKET,sell,3782.42,3790.35,3756.91,0.06,0.00,0.00,M1 CHOCH in the M5 retest
+2026.11.18 06:16,V61,FILLED,sell,3782.42,3790.35,3756.91,0.06,0.00,0.00,order filled
+2026.11.18 07:05,V61,POI,sell,3782.42,3790.35,3756.91,0.06,0.00,0.00,M5 close beyond the last M5 swing
+2026.11.18 08:15,V61,POI,sell,3782.42,3790.35,3756.91,0.06,0.00,0.00,M5 close beyond the last M5 swing
+2026.11.18 11:10,V61,POI,sell,3782.42,3790.35,3756.91,0.06,0.00,0.00,M5 close beyond the last M5 swing
+2026.11.18 11:32,V61,BLOCK,sell,3782.42,3790.35,3756.91,0.06,0.00,0.00,rulebook: one position at a time
+2026.11.18 12:37,V61,CLOSED,sell,3782.42,3790.35,3756.91,0.06,158.64,3.31,win
+2026.11.18 12:40,V61,POI,sell,3782.42,3790.35,3756.91,0.06,0.00,0.00,M5 close beyond the last M5 swing
+2026.11.18 17:55,V61,POI,sell,3782.42,3790.35,3756.91,0.06,0.00,0.00,M5 close beyond the last M5 swing
+2026.11.18 19:10,V61,POI,sell,3782.42,3790.35,3756.91,0.06,0.00,0.00,M5 close beyond the last M5 swing
+2026.11.19 06:40,V61,POI,sell,3782.42,3790.35,3756.91,0.06,0.00,0.00,M5 close beyond the last M5 swing
+2026.11.19 09:25,V61,POI,sell,3782.42,3790.35,3756.91,0.06,0.00,0.00,M5 close beyond the last M5 swing
+2026.11.19 10:00,V61,POI,sell,3782.42,3790.35,3756.91,0.06,0.00,0.00,M5 close beyond the last M5 swing
+2026.11.19 11:55,V61,POI,sell,3782.42,3790.35,3756.91,0.06,0.00,0.00,M5 close beyond the last M5 swing
+2026.11.19 14:15,V61,POI,sell,3782.42,3790.35,3756.91,0.06,0.00,0.00,M5 close beyond the last M5 swing
+2026.11.19 14:55,V61,POI,sell,3782.42,3790.35,3756.91,0.06,0.00,0.00,M5 close beyond the last M5 swing
+2026.11.19 15:15,V61,POI,sell,3782.42,3790.35,3756.91,0.06,0.00,0.00,M5 close beyond the last M5 swing
+2026.11.19 17:05,V61,POI,sell,3782.42,3790.35,3756.91,0.06,0.00,0.00,M5 close beyond the last M5 swing
+2026.11.19 19:10,V61,POI,sell,3782.42,3790.35,3756.91,0.06,0.00,0.00,M5 close beyond the last M5 swing
+2026.11.19 19:50,V61,POI,sell,3782.42,3790.35,3756.91,0.06,0.00,0.00,M5 close beyond the last M5 swing
+2026.11.19 20:21,V61,GO_MARKET,sell,3670.01,3680.01,3638.29,0.04,0.00,0.00,M1 engulfing in the M5 retest
+2026.11.19 20:21,V61,FILLED,sell,3670.01,3680.01,3638.29,0.04,0.00,0.00,order filled
+2026.11.19 21:00,V61,POI,sell,3670.01,3680.01,3638.29,0.04,0.00,0.00,M5 close beyond the last M5 swing
+2026.11.19 21:26,V61,CLOSED,sell,3670.01,3680.01,3638.29,0.04,129.44,3.21,win
+2026.11.19 23:40,V61,POI,sell,3670.01,3680.01,3638.29,0.04,0.00,0.00,M5 close beyond the last M5 swing
+2026.11.20 00:14,V61,GO_MARKET,sell,3618.73,3628.73,3587.01,0.05,0.00,0.00,M1 engulfing in the M5 retest
+2026.11.20 00:14,V61,FILLED,sell,3618.73,3628.73,3587.01,0.05,0.00,0.00,order filled
+2026.11.20 00:51,V61,CLOSED,sell,3618.73,3628.73,3587.01,0.05,159.05,3.16,win
+2026.11.20 00:55,V61,POI,sell,3618.73,3628.73,3587.01,0.05,0.00,0.00,M5 close beyond the last M5 swing
+2026.11.20 03:15,V61,POI,sell,3618.73,3628.73,3587.01,0.05,0.00,0.00,M5 close beyond the last M5 swing
+2026.11.20 03:18,V61,GO_MARKET,sell,3522.54,3532.54,3490.82,0.05,0.00,0.00,M1 engulfing in the M5 retest
+2026.11.20 03:18,V61,FILLED,sell,3522.54,3532.54,3490.82,0.05,0.00,0.00,order filled
+2026.11.20 03:19,V61,CLOSED,sell,3522.54,3532.54,3490.82,0.05,-49.80,-0.99,loss
+2026.11.20 05:15,V61,POI,sell,3522.54,3532.54,3490.82,0.05,0.00,0.00,M5 close beyond the last M5 swing
+2026.11.20 15:15,V61,POI,sell,3522.54,3532.54,3490.82,0.05,0.00,0.00,M5 close beyond the last M5 swing
+2026.11.20 17:05,V61,POI,sell,3522.54,3532.54,3490.82,0.05,0.00,0.00,M5 close beyond the last M5 swing
+2026.11.20 18:30,V61,POI,sell,3522.54,3532.54,3490.82,0.05,0.00,0.00,M5 close beyond the last M5 swing
+2026.11.20 20:35,V61,POI,sell,3522.54,3532.54,3490.82,0.05,0.00,0.00,M5 close beyond the last M5 swing
+2026.11.23 04:50,V61,POI,buy,3522.54,3532.54,3490.82,0.05,0.00,0.00,M5 close beyond the last M5 swing
+2026.11.23 05:25,V61,POI,buy,3522.54,3532.54,3490.82,0.05,0.00,0.00,M5 close beyond the last M5 swing
+2026.11.23 07:05,V61,POI,buy,3522.54,3532.54,3490.82,0.05,0.00,0.00,M5 close beyond the last M5 swing
+2026.11.23 07:11,V61,GO_MARKET,buy,3628.79,3618.79,3660.51,0.05,0.00,0.00,M1 engulfing in the M5 retest
+2026.11.23 07:11,V61,FILLED,buy,3628.79,3618.79,3660.51,0.05,0.00,0.00,order filled
+2026.11.23 07:58,V61,CLOSED,buy,3628.79,3618.79,3660.51,0.05,-50.10,-1.00,loss
+2026.11.23 14:00,V61,POI,buy,3628.79,3618.79,3660.51,0.05,0.00,0.00,M5 close beyond the last M5 swing
+2026.11.24 01:35,V61,POI,buy,3628.79,3618.79,3660.51,0.05,0.00,0.00,M5 close beyond the last M5 swing
+2026.11.24 04:50,V61,POI,buy,3628.79,3618.79,3660.51,0.05,0.00,0.00,M5 close beyond the last M5 swing
+2026.11.24 15:10,V61,POI,sell,3628.79,3618.79,3660.51,0.05,0.00,0.00,M5 close beyond the last M5 swing
+2026.11.24 18:25,V61,POI,sell,3628.79,3618.79,3660.51,0.05,0.00,0.00,M5 close beyond the last M5 swing
+2026.11.24 20:10,V61,POI,sell,3628.79,3618.79,3660.51,0.05,0.00,0.00,M5 close beyond the last M5 swing
+2026.11.24 20:30,V61,POI,sell,3628.79,3618.79,3660.51,0.05,0.00,0.00,M5 close beyond the last M5 swing
+2026.11.24 23:55,V61,POI,sell,3628.79,3618.79,3660.51,0.05,0.00,0.00,M5 close beyond the last M5 swing
+2026.11.25 01:10,V61,POI,sell,3628.79,3618.79,3660.51,0.05,0.00,0.00,M5 close beyond the last M5 swing
+2026.11.25 05:30,V61,POI,sell,3628.79,3618.79,3660.51,0.05,0.00,0.00,M5 close beyond the last M5 swing
+2026.11.25 11:15,V61,POI,sell,3628.79,3618.79,3660.51,0.05,0.00,0.00,M5 close beyond the last M5 swing
+2026.11.25 13:40,V61,POI,sell,3628.79,3618.79,3660.51,0.05,0.00,0.00,M5 close beyond the last M5 swing
+2026.11.25 14:35,V61,POI,sell,3628.79,3618.79,3660.51,0.05,0.00,0.00,M5 close beyond the last M5 swing
+2026.11.25 15:20,V61,POI,sell,3628.79,3618.79,3660.51,0.05,0.00,0.00,M5 close beyond the last M5 swing
+2026.11.26 04:15,V61,POI,buy,3628.79,3618.79,3660.51,0.05,0.00,0.00,M5 close beyond the last M5 swing
+2026.11.26 05:35,V61,POI,buy,3628.79,3618.79,3660.51,0.05,0.00,0.00,M5 close beyond the last M5 swing
+2026.11.26 09:45,V61,POI,buy,3628.79,3618.79,3660.51,0.05,0.00,0.00,M5 close beyond the last M5 swing
+2026.11.26 17:30,V61,POI,sell,3628.79,3618.79,3660.51,0.05,0.00,0.00,M5 close beyond the last M5 swing
+2026.11.27 00:50,V61,POI,sell,3628.79,3618.79,3660.51,0.05,0.00,0.00,M5 close beyond the last M5 swing
+2026.11.27 02:35,V61,POI,buy,3628.79,3618.79,3660.51,0.05,0.00,0.00,M5 close beyond the last M5 swing
+2026.11.27 04:20,V61,POI,buy,3628.79,3618.79,3660.51,0.05,0.00,0.00,M5 close beyond the last M5 swing
+2026.11.27 07:05,V61,POI,buy,3628.79,3618.79,3660.51,0.05,0.00,0.00,M5 close beyond the last M5 swing
+2026.11.27 07:47,V61,GO_MARKET,buy,3659.90,3652.99,3682.35,0.07,0.00,0.00,M1 CHOCH in the M5 retest
+2026.11.27 07:47,V61,FILLED,buy,3659.90,3652.99,3682.35,0.07,0.00,0.00,order filled
+2026.11.27 07:55,V61,POI,buy,3659.90,3652.99,3682.35,0.07,0.00,0.00,M5 close beyond the last M5 swing
+2026.11.27 08:50,V61,POI,buy,3659.90,3652.99,3682.35,0.07,0.00,0.00,M5 close beyond the last M5 swing
+2026.11.27 09:02,V61,CLOSED,buy,3659.90,3652.99,3682.35,0.07,157.43,3.22,win

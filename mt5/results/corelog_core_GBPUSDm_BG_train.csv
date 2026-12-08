@@ -1,0 +1,339 @@
+time_utc,strategy,event,dir,entry,sl,tp,lots,result_money,result_R,reason
+2025.01.06 11:45,BG,TAP,sell,0.00000,0.00000,0.00000,0.00,0.00,0.00,price touched an extreme 4H zone in the right half
+2025.01.07 08:30,BG,BLOCK,sell,0.00000,0.00000,0.00000,0.00,0.00,0.00,net R below minimum
+2025.01.17 06:00,BG,TAP,buy,0.00000,0.00000,0.00000,0.00,0.00,0.00,price touched an extreme 4H zone in the right half
+2025.01.17 07:30,BG,CANCEL,buy,0.00000,0.00000,0.00000,0.00,0.00,0.00,a candle closed through the zone
+2025.01.17 08:15,BG,TAP,buy,0.00000,0.00000,0.00000,0.00,0.00,0.00,price touched an extreme 4H zone in the right half
+2025.01.17 14:15,BG,CANCEL,buy,0.00000,0.00000,0.00000,0.00,0.00,0.00,a candle closed through the zone
+2025.01.17 14:30,BG,TAP,buy,0.00000,0.00000,0.00000,0.00,0.00,0.00,price touched an extreme 4H zone in the right half
+2025.01.17 17:30,BG,CANCEL,buy,0.00000,0.00000,0.00000,0.00,0.00,0.00,a candle closed through the zone
+2025.01.20 10:15,BG,TAP,sell,0.00000,0.00000,0.00000,0.00,0.00,0.00,price touched an extreme 4H zone in the right half
+2025.01.20 13:45,BG,CANCEL,sell,0.00000,0.00000,0.00000,0.00,0.00,0.00,a candle closed through the zone
+2025.01.28 04:30,BG,TAP,buy,0.00000,0.00000,0.00000,0.00,0.00,0.00,price touched an extreme 4H zone in the right half
+2025.01.29 04:45,BG,CANCEL,buy,0.00000,0.00000,0.00000,0.00,0.00,0.00,no entry trigger in time
+2025.01.29 22:02,BG,TAP,sell,0.00000,0.00000,0.00000,0.00,0.00,0.00,price touched an extreme 4H zone in the right half
+2025.01.29 23:45,BG,CANCEL,sell,0.00000,0.00000,0.00000,0.00,0.00,0.00,a candle closed through the zone
+2025.01.30 00:00,BG,TAP,sell,0.00000,0.00000,0.00000,0.00,0.00,0.00,price touched an extreme 4H zone in the right half
+2025.01.30 00:15,BG,CANCEL,sell,0.00000,0.00000,0.00000,0.00,0.00,0.00,a candle closed through the zone
+2025.01.30 01:00,BG,TAP,sell,0.00000,0.00000,0.00000,0.00,0.00,0.00,price touched an extreme 4H zone in the right half
+2025.01.30 02:15,BG,CANCEL,sell,0.00000,0.00000,0.00000,0.00,0.00,0.00,a candle closed through the zone
+2025.01.30 02:30,BG,TAP,sell,0.00000,0.00000,0.00000,0.00,0.00,0.00,price touched an extreme 4H zone in the right half
+2025.01.30 08:15,BG,CANCEL,sell,0.00000,0.00000,0.00000,0.00,0.00,0.00,a candle closed through the zone
+2025.01.30 08:30,BG,TAP,sell,0.00000,0.00000,0.00000,0.00,0.00,0.00,price touched an extreme 4H zone in the right half
+2025.01.30 09:00,BG,CANCEL,sell,0.00000,0.00000,0.00000,0.00,0.00,0.00,a candle closed through the zone
+2025.01.30 09:15,BG,TAP,sell,0.00000,0.00000,0.00000,0.00,0.00,0.00,price touched an extreme 4H zone in the right half
+2025.01.30 14:00,BG,CANCEL,sell,0.00000,0.00000,0.00000,0.00,0.00,0.00,a candle closed through the zone
+2025.01.30 20:45,BG,TAP,buy,0.00000,0.00000,0.00000,0.00,0.00,0.00,price touched an extreme 4H zone in the right half
+2025.01.31 21:00,BG,CANCEL,buy,0.00000,0.00000,0.00000,0.00,0.00,0.00,no entry trigger in time
+2025.01.31 21:30,BG,TAP,buy,0.00000,0.00000,0.00000,0.00,0.00,0.00,price touched an extreme 4H zone in the right half
+2025.02.02 22:00,BG,CANCEL,buy,0.00000,0.00000,0.00000,0.00,0.00,0.00,a candle closed through the zone
+2025.02.03 15:30,BG,TAP,sell,0.00000,0.00000,0.00000,0.00,0.00,0.00,price touched an extreme 4H zone in the right half
+2025.02.04 15:45,BG,CANCEL,sell,0.00000,0.00000,0.00000,0.00,0.00,0.00,a candle closed through the zone
+2025.02.06 22:15,BG,TAP,buy,0.00000,0.00000,0.00000,0.00,0.00,0.00,price touched an extreme 4H zone in the right half
+2025.02.09 22:15,BG,CANCEL,buy,0.00000,0.00000,0.00000,0.00,0.00,0.00,no entry trigger in time
+2025.02.09 22:30,BG,TAP,buy,0.00000,0.00000,0.00000,0.00,0.00,0.00,price touched an extreme 4H zone in the right half
+2025.02.10 22:45,BG,CANCEL,buy,0.00000,0.00000,0.00000,0.00,0.00,0.00,no entry trigger in time
+2025.02.13 02:00,BG,TAP,buy,0.00000,0.00000,0.00000,0.00,0.00,0.00,price touched an extreme 4H zone in the right half
+2025.02.14 02:15,BG,CANCEL,buy,0.00000,0.00000,0.00000,0.00,0.00,0.00,no entry trigger in time
+2025.02.20 08:15,BG,TAP,sell,0.00000,0.00000,0.00000,0.00,0.00,0.00,price touched an extreme 4H zone in the right half
+2025.02.20 15:15,BG,CANCEL,sell,0.00000,0.00000,0.00000,0.00,0.00,0.00,a candle closed through the zone
+2025.02.24 10:00,BG,TAP,buy,0.00000,0.00000,0.00000,0.00,0.00,0.00,price touched an extreme 4H zone in the right half
+2025.02.24 14:45,BG,CANCEL,buy,0.00000,0.00000,0.00000,0.00,0.00,0.00,a candle closed through the zone
+2025.02.24 15:15,BG,TAP,buy,0.00000,0.00000,0.00000,0.00,0.00,0.00,price touched an extreme 4H zone in the right half
+2025.02.24 15:45,BG,CANCEL,buy,0.00000,0.00000,0.00000,0.00,0.00,0.00,a candle closed through the zone
+2025.02.24 16:15,BG,TAP,buy,0.00000,0.00000,0.00000,0.00,0.00,0.00,price touched an extreme 4H zone in the right half
+2025.02.24 21:00,BG,CANCEL,buy,0.00000,0.00000,0.00000,0.00,0.00,0.00,a candle closed through the zone
+2025.02.27 14:00,BG,TAP,sell,0.00000,0.00000,0.00000,0.00,0.00,0.00,price touched an extreme 4H zone in the right half
+2025.02.28 14:15,BG,CANCEL,sell,0.00000,0.00000,0.00000,0.00,0.00,0.00,no entry trigger in time
+2025.03.19 01:00,BG,TAP,buy,0.00000,0.00000,0.00000,0.00,0.00,0.00,price touched an extreme 4H zone in the right half
+2025.03.20 01:15,BG,CANCEL,buy,0.00000,0.00000,0.00000,0.00,0.00,0.00,no entry trigger in time
+2025.03.20 03:45,BG,TAP,buy,0.00000,0.00000,0.00000,0.00,0.00,0.00,price touched an extreme 4H zone in the right half
+2025.03.20 08:30,BG,CANCEL,buy,0.00000,0.00000,0.00000,0.00,0.00,0.00,a candle closed through the zone
+2025.03.20 08:45,BG,TAP,buy,0.00000,0.00000,0.00000,0.00,0.00,0.00,price touched an extreme 4H zone in the right half
+2025.03.20 09:15,BG,CANCEL,buy,0.00000,0.00000,0.00000,0.00,0.00,0.00,a candle closed through the zone
+2025.03.20 10:00,BG,TAP,buy,0.00000,0.00000,0.00000,0.00,0.00,0.00,price touched an extreme 4H zone in the right half
+2025.03.20 10:15,BG,CANCEL,buy,0.00000,0.00000,0.00000,0.00,0.00,0.00,a candle closed through the zone
+2025.03.20 10:30,BG,TAP,buy,0.00000,0.00000,0.00000,0.00,0.00,0.00,price touched an extreme 4H zone in the right half
+2025.03.20 12:00,BG,CANCEL,buy,0.00000,0.00000,0.00000,0.00,0.00,0.00,a candle closed through the zone
+2025.03.24 13:00,BG,TAP,sell,0.00000,0.00000,0.00000,0.00,0.00,0.00,price touched an extreme 4H zone in the right half
+2025.03.25 13:15,BG,CANCEL,sell,0.00000,0.00000,0.00000,0.00,0.00,0.00,no entry trigger in time
+2025.03.25 13:30,BG,TAP,sell,0.00000,0.00000,0.00000,0.00,0.00,0.00,price touched an extreme 4H zone in the right half
+2025.03.26 13:45,BG,CANCEL,sell,0.00000,0.00000,0.00000,0.00,0.00,0.00,no entry trigger in time
+2025.04.04 14:30,BG,TAP,buy,0.00000,0.00000,0.00000,0.00,0.00,0.00,price touched an extreme 4H zone in the right half
+2025.04.04 17:15,BG,CANCEL,buy,0.00000,0.00000,0.00000,0.00,0.00,0.00,a candle closed through the zone
+2025.04.25 04:00,BG,TAP,buy,0.00000,0.00000,0.00000,0.00,0.00,0.00,price touched an extreme 4H zone in the right half
+2025.04.27 21:15,BG,CANCEL,buy,0.00000,0.00000,0.00000,0.00,0.00,0.00,no entry trigger in time
+2025.04.28 02:00,BG,TAP,buy,0.00000,0.00000,0.00000,0.00,0.00,0.00,price touched an extreme 4H zone in the right half
+2025.04.29 02:15,BG,CANCEL,buy,0.00000,0.00000,0.00000,0.00,0.00,0.00,no entry trigger in time
+2025.05.05 17:30,BG,TAP,sell,0.00000,0.00000,0.00000,0.00,0.00,0.00,price touched an extreme 4H zone in the right half
+2025.05.06 10:45,BG,CANCEL,sell,0.00000,0.00000,0.00000,0.00,0.00,0.00,a candle closed through the zone
+2025.05.07 19:15,BG,TAP,buy,0.00000,0.00000,0.00000,0.00,0.00,0.00,price touched an extreme 4H zone in the right half
+2025.05.08 09:00,BG,CANCEL,buy,0.00000,0.00000,0.00000,0.00,0.00,0.00,a candle closed through the zone
+2025.05.08 13:00,BG,TAP,buy,0.00000,0.00000,0.00000,0.00,0.00,0.00,price touched an extreme 4H zone in the right half
+2025.05.08 17:15,BG,CANCEL,buy,0.00000,0.00000,0.00000,0.00,0.00,0.00,a candle closed through the zone
+2025.05.08 18:15,BG,TAP,buy,0.00000,0.00000,0.00000,0.00,0.00,0.00,price touched an extreme 4H zone in the right half
+2025.05.08 18:30,BG,CANCEL,buy,0.00000,0.00000,0.00000,0.00,0.00,0.00,a candle closed through the zone
+2025.05.09 13:30,BG,TAP,sell,0.00000,0.00000,0.00000,0.00,0.00,0.00,price touched an extreme 4H zone in the right half
+2025.05.11 21:15,BG,CANCEL,sell,0.00000,0.00000,0.00000,0.00,0.00,0.00,no entry trigger in time
+2025.05.11 23:15,BG,TAP,sell,0.00000,0.00000,0.00000,0.00,0.00,0.00,price touched an extreme 4H zone in the right half
+2025.05.12 23:30,BG,CANCEL,sell,0.00000,0.00000,0.00000,0.00,0.00,0.00,no entry trigger in time
+2025.05.28 09:00,BG,TAP,buy,0.00000,0.00000,0.00000,0.00,0.00,0.00,price touched an extreme 4H zone in the right half
+2025.05.28 12:15,BG,CANCEL,buy,0.00000,0.00000,0.00000,0.00,0.00,0.00,a candle closed through the zone
+2025.05.28 12:30,BG,TAP,buy,0.00000,0.00000,0.00000,0.00,0.00,0.00,price touched an extreme 4H zone in the right half
+2025.05.28 12:45,BG,CANCEL,buy,0.00000,0.00000,0.00000,0.00,0.00,0.00,a candle closed through the zone
+2025.05.30 13:15,BG,TAP,buy,0.00000,0.00000,0.00000,0.00,0.00,0.00,price touched an extreme 4H zone in the right half
+2025.05.30 14:00,BG,CANCEL,buy,0.00000,0.00000,0.00000,0.00,0.00,0.00,a candle closed through the zone
+2025.05.30 14:15,BG,TAP,buy,0.00000,0.00000,0.00000,0.00,0.00,0.00,price touched an extreme 4H zone in the right half
+2025.06.01 21:00,BG,CANCEL,buy,0.00000,0.00000,0.00000,0.00,0.00,0.00,a candle closed through the zone
+2025.06.04 09:00,BG,TAP,buy,0.00000,0.00000,0.00000,0.00,0.00,0.00,price touched an extreme 4H zone in the right half
+2025.06.05 09:15,BG,CANCEL,buy,0.00000,0.00000,0.00000,0.00,0.00,0.00,no entry trigger in time
+2025.06.06 06:45,BG,TAP,buy,0.00000,0.00000,0.00000,0.00,0.00,0.00,price touched an extreme 4H zone in the right half
+2025.06.06 13:30,BG,CANCEL,buy,0.00000,0.00000,0.00000,0.00,0.00,0.00,a candle closed through the zone
+2025.06.06 13:45,BG,TAP,buy,0.00000,0.00000,0.00000,0.00,0.00,0.00,price touched an extreme 4H zone in the right half
+2025.06.08 21:15,BG,CANCEL,buy,0.00000,0.00000,0.00000,0.00,0.00,0.00,no entry trigger in time
+2025.06.08 21:30,BG,TAP,buy,0.00000,0.00000,0.00000,0.00,0.00,0.00,price touched an extreme 4H zone in the right half
+2025.06.09 21:45,BG,CANCEL,buy,0.00000,0.00000,0.00000,0.00,0.00,0.00,no entry trigger in time
+2025.06.10 01:45,BG,TAP,buy,0.00000,0.00000,0.00000,0.00,0.00,0.00,price touched an extreme 4H zone in the right half
+2025.06.10 06:45,BG,CANCEL,buy,0.00000,0.00000,0.00000,0.00,0.00,0.00,a candle closed through the zone
+2025.06.11 12:45,BG,TAP,sell,0.00000,0.00000,0.00000,0.00,0.00,0.00,price touched an extreme 4H zone in the right half
+2025.06.12 00:45,BG,CANCEL,sell,0.00000,0.00000,0.00000,0.00,0.00,0.00,a candle closed through the zone
+2025.06.12 14:00,BG,TAP,buy,0.00000,0.00000,0.00000,0.00,0.00,0.00,price touched an extreme 4H zone in the right half
+2025.06.13 13:15,BG,CANCEL,buy,0.00000,0.00000,0.00000,0.00,0.00,0.00,a candle closed through the zone
+2025.06.13 13:30,BG,TAP,buy,0.00000,0.00000,0.00000,0.00,0.00,0.00,price touched an extreme 4H zone in the right half
+2025.06.15 21:15,BG,CANCEL,buy,0.00000,0.00000,0.00000,0.00,0.00,0.00,no entry trigger in time
+2025.06.15 21:30,BG,TAP,buy,0.00000,0.00000,0.00000,0.00,0.00,0.00,price touched an extreme 4H zone in the right half
+2025.06.16 21:45,BG,CANCEL,buy,0.00000,0.00000,0.00000,0.00,0.00,0.00,no entry trigger in time
+2025.06.17 00:15,BG,TAP,buy,0.00000,0.00000,0.00000,0.00,0.00,0.00,price touched an extreme 4H zone in the right half
+2025.06.17 14:30,BG,CANCEL,buy,0.00000,0.00000,0.00000,0.00,0.00,0.00,a candle closed through the zone
+2025.06.19 10:30,BG,TAP,sell,0.00000,0.00000,0.00000,0.00,0.00,0.00,price touched an extreme 4H zone in the right half
+2025.06.19 23:45,BG,CANCEL,sell,0.00000,0.00000,0.00000,0.00,0.00,0.00,a candle closed through the zone
+2025.06.20 20:15,BG,TAP,buy,0.00000,0.00000,0.00000,0.00,0.00,0.00,price touched an extreme 4H zone in the right half
+2025.06.22 21:15,BG,CANCEL,buy,0.00000,0.00000,0.00000,0.00,0.00,0.00,a candle closed through the zone
+2025.06.22 22:15,BG,TAP,buy,0.00000,0.00000,0.00000,0.00,0.00,0.00,price touched an extreme 4H zone in the right half
+2025.06.23 00:45,BG,CANCEL,buy,0.00000,0.00000,0.00000,0.00,0.00,0.00,a candle closed through the zone
+2025.06.23 01:00,BG,TAP,buy,0.00000,0.00000,0.00000,0.00,0.00,0.00,price touched an extreme 4H zone in the right half
+2025.06.23 01:15,BG,CANCEL,buy,0.00000,0.00000,0.00000,0.00,0.00,0.00,a candle closed through the zone
+2025.06.23 01:45,BG,TAP,buy,0.00000,0.00000,0.00000,0.00,0.00,0.00,price touched an extreme 4H zone in the right half
+2025.06.23 04:15,BG,CANCEL,buy,0.00000,0.00000,0.00000,0.00,0.00,0.00,a candle closed through the zone
+2025.07.03 21:00,BG,TAP,sell,0.00000,0.00000,0.00000,0.00,0.00,0.00,price touched an extreme 4H zone in the right half
+2025.07.04 05:15,BG,CANCEL,sell,0.00000,0.00000,0.00000,0.00,0.00,0.00,a candle closed through the zone
+2025.07.04 06:15,BG,TAP,sell,0.00000,0.00000,0.00000,0.00,0.00,0.00,price touched an extreme 4H zone in the right half
+2025.07.04 06:30,BG,CANCEL,sell,0.00000,0.00000,0.00000,0.00,0.00,0.00,a candle closed through the zone
+2025.07.04 07:15,BG,TAP,sell,0.00000,0.00000,0.00000,0.00,0.00,0.00,price touched an extreme 4H zone in the right half
+2025.07.06 21:15,BG,CANCEL,sell,0.00000,0.00000,0.00000,0.00,0.00,0.00,no entry trigger in time
+2025.07.06 21:30,BG,TAP,sell,0.00000,0.00000,0.00000,0.00,0.00,0.00,price touched an extreme 4H zone in the right half
+2025.07.07 21:45,BG,CANCEL,sell,0.00000,0.00000,0.00000,0.00,0.00,0.00,no entry trigger in time
+2025.07.09 17:00,BG,TAP,sell,0.00000,0.00000,0.00000,0.00,0.00,0.00,price touched an extreme 4H zone in the right half
+2025.07.10 06:30,BG,CANCEL,sell,0.00000,0.00000,0.00000,0.00,0.00,0.00,a candle closed through the zone
+2025.07.10 06:45,BG,TAP,sell,0.00000,0.00000,0.00000,0.00,0.00,0.00,price touched an extreme 4H zone in the right half
+2025.07.10 07:15,BG,CANCEL,sell,0.00000,0.00000,0.00000,0.00,0.00,0.00,a candle closed through the zone
+2025.07.10 07:45,BG,TAP,sell,0.00000,0.00000,0.00000,0.00,0.00,0.00,price touched an extreme 4H zone in the right half
+2025.07.10 09:45,BG,CANCEL,sell,0.00000,0.00000,0.00000,0.00,0.00,0.00,a candle closed through the zone
+2025.07.10 10:00,BG,TAP,sell,0.00000,0.00000,0.00000,0.00,0.00,0.00,price touched an extreme 4H zone in the right half
+2025.07.11 10:15,BG,CANCEL,sell,0.00000,0.00000,0.00000,0.00,0.00,0.00,no entry trigger in time
+2025.07.16 15:30,BG,TAP,sell,0.00000,0.00000,0.00000,0.00,0.00,0.00,price touched an extreme 4H zone in the right half
+2025.07.17 15:45,BG,CANCEL,sell,0.00000,0.00000,0.00000,0.00,0.00,0.00,no entry trigger in time
+2025.07.21 06:45,BG,TAP,sell,0.00000,0.00000,0.00000,0.00,0.00,0.00,price touched an extreme 4H zone in the right half
+2025.07.21 12:00,BG,CANCEL,sell,0.00000,0.00000,0.00000,0.00,0.00,0.00,a candle closed through the zone
+2025.08.06 09:45,BG,TAP,sell,0.00000,0.00000,0.00000,0.00,0.00,0.00,price touched an extreme 4H zone in the right half
+2025.08.06 10:45,BG,CANCEL,sell,0.00000,0.00000,0.00000,0.00,0.00,0.00,a candle closed through the zone
+2025.08.06 12:15,BG,TAP,sell,0.00000,0.00000,0.00000,0.00,0.00,0.00,price touched an extreme 4H zone in the right half
+2025.08.06 13:00,BG,CANCEL,sell,0.00000,0.00000,0.00000,0.00,0.00,0.00,a candle closed through the zone
+2025.08.11 21:00,BG,TAP,buy,0.00000,0.00000,0.00000,0.00,0.00,0.00,price touched an extreme 4H zone in the right half
+2025.08.12 07:15,BG,BLOCK,buy,0.00000,0.00000,0.00000,0.00,0.00,0.00,net R below minimum
+2025.08.12 07:30,BG,TAP,buy,0.00000,0.00000,0.00000,0.00,0.00,0.00,price touched an extreme 4H zone in the right half
+2025.08.13 07:45,BG,CANCEL,buy,0.00000,0.00000,0.00000,0.00,0.00,0.00,no entry trigger in time
+2025.09.02 07:15,BG,TAP,buy,0.00000,0.00000,0.00000,0.00,0.00,0.00,price touched an extreme 4H zone in the right half
+2025.09.02 07:30,BG,CANCEL,buy,0.00000,0.00000,0.00000,0.00,0.00,0.00,a candle closed through the zone
+2025.09.11 13:00,BG,TAP,buy,0.00000,0.00000,0.00000,0.00,0.00,0.00,price touched an extreme 4H zone in the right half
+2025.09.12 13:15,BG,CANCEL,buy,0.00000,0.00000,0.00000,0.00,0.00,0.00,no entry trigger in time
+2025.09.18 11:15,BG,TAP,buy,0.00000,0.00000,0.00000,0.00,0.00,0.00,price touched an extreme 4H zone in the right half
+2025.09.18 12:45,BG,CANCEL,buy,0.00000,0.00000,0.00000,0.00,0.00,0.00,a candle closed through the zone
+2025.09.29 17:00,BG,TAP,sell,0.00000,0.00000,0.00000,0.00,0.00,0.00,price touched an extreme 4H zone in the right half
+2025.09.30 15:00,BG,CANCEL,sell,0.00000,0.00000,0.00000,0.00,0.00,0.00,a candle closed through the zone
+2025.09.30 15:15,BG,TAP,sell,0.00000,0.00000,0.00000,0.00,0.00,0.00,price touched an extreme 4H zone in the right half
+2025.09.30 17:00,BG,CANCEL,sell,0.00000,0.00000,0.00000,0.00,0.00,0.00,a candle closed through the zone
+2025.10.02 13:45,BG,TAP,buy,0.00000,0.00000,0.00000,0.00,0.00,0.00,price touched an extreme 4H zone in the right half
+2025.10.02 14:00,BG,CANCEL,buy,0.00000,0.00000,0.00000,0.00,0.00,0.00,a candle closed through the zone
+2025.10.02 16:45,BG,TAP,buy,0.00000,0.00000,0.00000,0.00,0.00,0.00,price touched an extreme 4H zone in the right half
+2025.10.02 21:30,BG,CANCEL,buy,0.00000,0.00000,0.00000,0.00,0.00,0.00,a candle closed through the zone
+2025.10.02 21:45,BG,TAP,buy,0.00000,0.00000,0.00000,0.00,0.00,0.00,price touched an extreme 4H zone in the right half
+2025.10.03 01:30,BG,CANCEL,buy,0.00000,0.00000,0.00000,0.00,0.00,0.00,a candle closed through the zone
+2025.10.03 01:45,BG,TAP,buy,0.00000,0.00000,0.00000,0.00,0.00,0.00,price touched an extreme 4H zone in the right half
+2025.10.03 03:30,BG,CANCEL,buy,0.00000,0.00000,0.00000,0.00,0.00,0.00,a candle closed through the zone
+2025.10.03 03:45,BG,TAP,buy,0.00000,0.00000,0.00000,0.00,0.00,0.00,price touched an extreme 4H zone in the right half
+2025.10.03 05:00,BG,CANCEL,buy,0.00000,0.00000,0.00000,0.00,0.00,0.00,a candle closed through the zone
+2025.10.09 05:00,BG,TAP,sell,0.00000,0.00000,0.00000,0.00,0.00,0.00,price touched an extreme 4H zone in the right half
+2025.10.10 05:15,BG,CANCEL,sell,0.00000,0.00000,0.00000,0.00,0.00,0.00,no entry trigger in time
+2025.10.15 01:30,BG,TAP,sell,0.00000,0.00000,0.00000,0.00,0.00,0.00,price touched an extreme 4H zone in the right half
+2025.10.15 05:30,BG,CANCEL,sell,0.00000,0.00000,0.00000,0.00,0.00,0.00,a candle closed through the zone
+2025.10.15 07:30,BG,TAP,sell,0.00000,0.00000,0.00000,0.00,0.00,0.00,price touched an extreme 4H zone in the right half
+2025.10.15 07:45,BG,CANCEL,sell,0.00000,0.00000,0.00000,0.00,0.00,0.00,a candle closed through the zone
+2025.10.15 08:00,BG,TAP,sell,0.00000,0.00000,0.00000,0.00,0.00,0.00,price touched an extreme 4H zone in the right half
+2025.10.15 08:15,BG,CANCEL,sell,0.00000,0.00000,0.00000,0.00,0.00,0.00,a candle closed through the zone
+2025.10.15 08:45,BG,TAP,sell,0.00000,0.00000,0.00000,0.00,0.00,0.00,price touched an extreme 4H zone in the right half
+2025.10.15 10:15,BG,CANCEL,sell,0.00000,0.00000,0.00000,0.00,0.00,0.00,a candle closed through the zone
+2025.10.15 10:30,BG,TAP,sell,0.00000,0.00000,0.00000,0.00,0.00,0.00,price touched an extreme 4H zone in the right half
+2025.10.15 10:45,BG,CANCEL,sell,0.00000,0.00000,0.00000,0.00,0.00,0.00,a candle closed through the zone
+2025.10.15 12:00,BG,TAP,sell,0.00000,0.00000,0.00000,0.00,0.00,0.00,price touched an extreme 4H zone in the right half
+2025.10.15 12:15,BG,CANCEL,sell,0.00000,0.00000,0.00000,0.00,0.00,0.00,a candle closed through the zone
+2025.10.15 12:45,BG,TAP,sell,0.00000,0.00000,0.00000,0.00,0.00,0.00,price touched an extreme 4H zone in the right half
+2025.10.15 14:15,BG,CANCEL,sell,0.00000,0.00000,0.00000,0.00,0.00,0.00,a candle closed through the zone
+2025.10.21 01:00,BG,TAP,buy,0.00000,0.00000,0.00000,0.00,0.00,0.00,price touched an extreme 4H zone in the right half
+2025.10.21 02:15,BG,CANCEL,buy,0.00000,0.00000,0.00000,0.00,0.00,0.00,a candle closed through the zone
+2025.10.26 21:00,BG,TAP,sell,0.00000,0.00000,0.00000,0.00,0.00,0.00,price touched an extreme 4H zone in the right half
+2025.10.27 21:15,BG,CANCEL,sell,0.00000,0.00000,0.00000,0.00,0.00,0.00,no entry trigger in time
+2025.10.27 21:30,BG,TAP,sell,0.00000,0.00000,0.00000,0.00,0.00,0.00,price touched an extreme 4H zone in the right half
+2025.10.28 04:00,BG,CANCEL,sell,0.00000,0.00000,0.00000,0.00,0.00,0.00,a candle closed through the zone
+2025.10.28 04:45,BG,TAP,sell,0.00000,0.00000,0.00000,0.00,0.00,0.00,price touched an extreme 4H zone in the right half
+2025.10.29 05:00,BG,CANCEL,sell,0.00000,0.00000,0.00000,0.00,0.00,0.00,no entry trigger in time
+2025.11.04 07:30,BG,TAP,sell,0.00000,0.00000,0.00000,0.00,0.00,0.00,price touched an extreme 4H zone in the right half
+2025.11.04 08:15,BG,BLOCK,sell,0.00000,0.00000,0.00000,0.00,0.00,0.00,net R below minimum
+2025.11.06 18:15,BG,TAP,sell,0.00000,0.00000,0.00000,0.00,0.00,0.00,price touched an extreme 4H zone in the right half
+2025.11.07 15:00,BG,CANCEL,sell,0.00000,0.00000,0.00000,0.00,0.00,0.00,a candle closed through the zone
+2025.11.11 07:15,BG,TAP,buy,0.00000,0.00000,0.00000,0.00,0.00,0.00,price touched an extreme 4H zone in the right half
+2025.11.12 07:30,BG,CANCEL,buy,0.00000,0.00000,0.00000,0.00,0.00,0.00,no entry trigger in time
+2025.11.12 07:45,BG,TAP,buy,0.00000,0.00000,0.00000,0.00,0.00,0.00,price touched an extreme 4H zone in the right half
+2025.11.12 09:15,BG,CANCEL,buy,0.00000,0.00000,0.00000,0.00,0.00,0.00,a candle closed through the zone
+2025.11.12 09:30,BG,TAP,buy,0.00000,0.00000,0.00000,0.00,0.00,0.00,price touched an extreme 4H zone in the right half
+2025.11.12 10:00,BG,CANCEL,buy,0.00000,0.00000,0.00000,0.00,0.00,0.00,a candle closed through the zone
+2025.11.13 09:00,BG,TAP,sell,0.00000,0.00000,0.00000,0.00,0.00,0.00,price touched an extreme 4H zone in the right half
+2025.11.13 15:30,BG,CANCEL,sell,0.00000,0.00000,0.00000,0.00,0.00,0.00,a candle closed through the zone
+2025.11.13 23:30,BG,TAP,buy,0.00000,0.00000,0.00000,0.00,0.00,0.00,price touched an extreme 4H zone in the right half
+2025.11.16 22:15,BG,CANCEL,buy,0.00000,0.00000,0.00000,0.00,0.00,0.00,no entry trigger in time
+2025.11.19 02:00,BG,TAP,sell,0.00000,0.00000,0.00000,0.00,0.00,0.00,price touched an extreme 4H zone in the right half
+2025.11.19 08:45,BG,BLOCK,sell,0.00000,0.00000,0.00000,0.00,0.00,0.00,net R below minimum
+2025.11.19 09:15,BG,TAP,sell,0.00000,0.00000,0.00000,0.00,0.00,0.00,price touched an extreme 4H zone in the right half
+2025.11.20 09:30,BG,CANCEL,sell,0.00000,0.00000,0.00000,0.00,0.00,0.00,no entry trigger in time
+2025.11.21 06:00,BG,TAP,sell,0.00000,0.00000,0.00000,0.00,0.00,0.00,price touched an extreme 4H zone in the right half
+2025.11.21 17:15,BG,CANCEL,sell,0.00000,0.00000,0.00000,0.00,0.00,0.00,a candle closed through the zone
+2025.11.21 17:30,BG,TAP,sell,0.00000,0.00000,0.00000,0.00,0.00,0.00,price touched an extreme 4H zone in the right half
+2025.11.21 18:00,BG,CANCEL,sell,0.00000,0.00000,0.00000,0.00,0.00,0.00,a candle closed through the zone
+2025.11.25 11:30,BG,TAP,buy,0.00000,0.00000,0.00000,0.00,0.00,0.00,price touched an extreme 4H zone in the right half
+2025.11.26 11:45,BG,CANCEL,buy,0.00000,0.00000,0.00000,0.00,0.00,0.00,no entry trigger in time
+2025.11.28 16:00,BG,TAP,sell,0.00000,0.00000,0.00000,0.00,0.00,0.00,price touched an extreme 4H zone in the right half
+2025.11.30 22:15,BG,CANCEL,sell,0.00000,0.00000,0.00000,0.00,0.00,0.00,no entry trigger in time
+2025.12.02 23:45,BG,TAP,sell,0.00000,0.00000,0.00000,0.00,0.00,0.00,price touched an extreme 4H zone in the right half
+2025.12.03 09:45,BG,CANCEL,sell,0.00000,0.00000,0.00000,0.00,0.00,0.00,a candle closed through the zone
+2025.12.09 02:00,BG,TAP,buy,0.00000,0.00000,0.00000,0.00,0.00,0.00,price touched an extreme 4H zone in the right half
+2025.12.09 12:45,BG,CANCEL,buy,0.00000,0.00000,0.00000,0.00,0.00,0.00,a candle closed through the zone
+2025.12.09 13:00,BG,TAP,buy,0.00000,0.00000,0.00000,0.00,0.00,0.00,price touched an extreme 4H zone in the right half
+2025.12.09 13:30,BG,CANCEL,buy,0.00000,0.00000,0.00000,0.00,0.00,0.00,a candle closed through the zone
+2025.12.10 07:30,BG,TAP,sell,0.00000,0.00000,0.00000,0.00,0.00,0.00,price touched an extreme 4H zone in the right half
+2025.12.10 20:00,BG,CANCEL,sell,0.00000,0.00000,0.00000,0.00,0.00,0.00,a candle closed through the zone
+2025.12.15 16:45,BG,TAP,buy,0.00000,0.00000,0.00000,0.00,0.00,0.00,price touched an extreme 4H zone in the right half
+2025.12.16 17:00,BG,CANCEL,buy,0.00000,0.00000,0.00000,0.00,0.00,0.00,no entry trigger in time
+2025.12.17 07:00,BG,TAP,buy,0.00000,0.00000,0.00000,0.00,0.00,0.00,price touched an extreme 4H zone in the right half
+2025.12.17 07:15,BG,CANCEL,buy,0.00000,0.00000,0.00000,0.00,0.00,0.00,a candle closed through the zone
+2025.12.18 13:45,BG,TAP,sell,0.00000,0.00000,0.00000,0.00,0.00,0.00,price touched an extreme 4H zone in the right half
+2025.12.18 14:00,BG,CANCEL,sell,0.00000,0.00000,0.00000,0.00,0.00,0.00,a candle closed through the zone
+2025.12.18 18:00,BG,TAP,sell,0.00000,0.00000,0.00000,0.00,0.00,0.00,price touched an extreme 4H zone in the right half
+2025.12.19 18:15,BG,CANCEL,sell,0.00000,0.00000,0.00000,0.00,0.00,0.00,no entry trigger in time
+2025.12.19 18:30,BG,TAP,sell,0.00000,0.00000,0.00000,0.00,0.00,0.00,price touched an extreme 4H zone in the right half
+2025.12.21 22:15,BG,CANCEL,sell,0.00000,0.00000,0.00000,0.00,0.00,0.00,no entry trigger in time
+2025.12.21 22:30,BG,TAP,sell,0.00000,0.00000,0.00000,0.00,0.00,0.00,price touched an extreme 4H zone in the right half
+2025.12.22 13:45,BG,CANCEL,sell,0.00000,0.00000,0.00000,0.00,0.00,0.00,a candle closed through the zone
+2025.12.22 14:00,BG,TAP,sell,0.00000,0.00000,0.00000,0.00,0.00,0.00,price touched an extreme 4H zone in the right half
+2025.12.22 14:30,BG,CANCEL,sell,0.00000,0.00000,0.00000,0.00,0.00,0.00,a candle closed through the zone
+2025.12.28 22:05,BG,TAP,buy,0.00000,0.00000,0.00000,0.00,0.00,0.00,price touched an extreme 4H zone in the right half
+2025.12.28 22:15,BG,CANCEL,buy,0.00000,0.00000,0.00000,0.00,0.00,0.00,no entry trigger in time
+2025.12.28 22:30,BG,TAP,buy,0.00000,0.00000,0.00000,0.00,0.00,0.00,price touched an extreme 4H zone in the right half
+2025.12.29 22:45,BG,CANCEL,buy,0.00000,0.00000,0.00000,0.00,0.00,0.00,no entry trigger in time
+2025.12.30 01:00,BG,TAP,buy,0.00000,0.00000,0.00000,0.00,0.00,0.00,price touched an extreme 4H zone in the right half
+2025.12.30 14:45,BG,CANCEL,buy,0.00000,0.00000,0.00000,0.00,0.00,0.00,a candle closed through the zone
+2025.12.30 16:45,BG,TAP,buy,0.00000,0.00000,0.00000,0.00,0.00,0.00,price touched an extreme 4H zone in the right half
+2025.12.30 17:00,BG,CANCEL,buy,0.00000,0.00000,0.00000,0.00,0.00,0.00,a candle closed through the zone
+2026.01.12 08:15,BG,TAP,sell,0.00000,0.00000,0.00000,0.00,0.00,0.00,price touched an extreme 4H zone in the right half
+2026.01.12 09:30,BG,CANCEL,sell,0.00000,0.00000,0.00000,0.00,0.00,0.00,a candle closed through the zone
+2026.01.12 09:45,BG,TAP,sell,0.00000,0.00000,0.00000,0.00,0.00,0.00,price touched an extreme 4H zone in the right half
+2026.01.12 11:00,BG,CANCEL,sell,0.00000,0.00000,0.00000,0.00,0.00,0.00,a candle closed through the zone
+2026.01.13 22:15,BG,TAP,buy,0.00000,0.00000,0.00000,0.00,0.00,0.00,price touched an extreme 4H zone in the right half
+2026.01.14 07:00,BG,BLOCK,buy,0.00000,0.00000,0.00000,0.00,0.00,0.00,net R below minimum
+2026.01.19 02:00,BG,TAP,sell,0.00000,0.00000,0.00000,0.00,0.00,0.00,price touched an extreme 4H zone in the right half
+2026.01.19 12:45,BG,CANCEL,sell,0.00000,0.00000,0.00000,0.00,0.00,0.00,a candle closed through the zone
+2026.01.19 13:00,BG,TAP,sell,0.00000,0.00000,0.00000,0.00,0.00,0.00,price touched an extreme 4H zone in the right half
+2026.01.19 13:30,BG,CANCEL,sell,0.00000,0.00000,0.00000,0.00,0.00,0.00,a candle closed through the zone
+2026.01.22 02:00,BG,TAP,buy,0.00000,0.00000,0.00000,0.00,0.00,0.00,price touched an extreme 4H zone in the right half
+2026.01.22 07:30,BG,BLOCK,buy,0.00000,0.00000,0.00000,0.00,0.00,0.00,net R below minimum
+2026.01.22 07:45,BG,TAP,buy,0.00000,0.00000,0.00000,0.00,0.00,0.00,price touched an extreme 4H zone in the right half
+2026.01.22 09:30,BG,BLOCK,buy,0.00000,0.00000,0.00000,0.00,0.00,0.00,net R below minimum
+2026.01.22 09:45,BG,TAP,buy,0.00000,0.00000,0.00000,0.00,0.00,0.00,price touched an extreme 4H zone in the right half
+2026.01.23 10:00,BG,CANCEL,buy,0.00000,0.00000,0.00000,0.00,0.00,0.00,no entry trigger in time
+2026.01.30 12:00,BG,TAP,sell,0.00000,0.00000,0.00000,0.00,0.00,0.00,price touched an extreme 4H zone in the right half
+2026.02.01 22:15,BG,CANCEL,sell,0.00000,0.00000,0.00000,0.00,0.00,0.00,no entry trigger in time
+2026.02.03 06:00,BG,TAP,sell,0.00000,0.00000,0.00000,0.00,0.00,0.00,price touched an extreme 4H zone in the right half
+2026.02.03 09:15,BG,BLOCK,sell,0.00000,0.00000,0.00000,0.00,0.00,0.00,net R below minimum
+2026.02.03 09:30,BG,TAP,sell,0.00000,0.00000,0.00000,0.00,0.00,0.00,price touched an extreme 4H zone in the right half
+2026.02.04 05:00,BG,CANCEL,sell,0.00000,0.00000,0.00000,0.00,0.00,0.00,a candle closed through the zone
+2026.02.11 13:45,BG,TAP,buy,0.00000,0.00000,0.00000,0.00,0.00,0.00,price touched an extreme 4H zone in the right half
+2026.02.12 07:30,BG,BLOCK,buy,0.00000,0.00000,0.00000,0.00,0.00,0.00,net R below minimum
+2026.02.13 09:00,BG,TAP,sell,0.00000,0.00000,0.00000,0.00,0.00,0.00,price touched an extreme 4H zone in the right half
+2026.02.15 22:15,BG,CANCEL,sell,0.00000,0.00000,0.00000,0.00,0.00,0.00,no entry trigger in time
+2026.02.20 13:30,BG,TAP,sell,0.00000,0.00000,0.00000,0.00,0.00,0.00,price touched an extreme 4H zone in the right half
+2026.02.22 22:15,BG,CANCEL,sell,0.00000,0.00000,0.00000,0.00,0.00,0.00,no entry trigger in time
+2026.02.22 22:30,BG,TAP,sell,0.00000,0.00000,0.00000,0.00,0.00,0.00,price touched an extreme 4H zone in the right half
+2026.02.22 23:45,BG,CANCEL,sell,0.00000,0.00000,0.00000,0.00,0.00,0.00,a candle closed through the zone
+2026.02.23 01:30,BG,TAP,sell,0.00000,0.00000,0.00000,0.00,0.00,0.00,price touched an extreme 4H zone in the right half
+2026.02.23 01:45,BG,CANCEL,sell,0.00000,0.00000,0.00000,0.00,0.00,0.00,a candle closed through the zone
+2026.02.24 14:00,BG,TAP,sell,0.00000,0.00000,0.00000,0.00,0.00,0.00,price touched an extreme 4H zone in the right half
+2026.02.24 15:15,BG,CANCEL,sell,0.00000,0.00000,0.00000,0.00,0.00,0.00,a candle closed through the zone
+2026.02.24 22:04,BG,TAP,sell,0.00000,0.00000,0.00000,0.00,0.00,0.00,price touched an extreme 4H zone in the right half
+2026.02.25 08:30,BG,BLOCK,sell,0.00000,0.00000,0.00000,0.00,0.00,0.00,net R below minimum
+2026.02.25 08:45,BG,TAP,sell,0.00000,0.00000,0.00000,0.00,0.00,0.00,price touched an extreme 4H zone in the right half
+2026.02.25 16:15,BG,CANCEL,sell,0.00000,0.00000,0.00000,0.00,0.00,0.00,a candle closed through the zone
+2026.02.26 15:30,BG,TAP,buy,0.00000,0.00000,0.00000,0.00,0.00,0.00,price touched an extreme 4H zone in the right half
+2026.02.26 17:30,BG,CANCEL,buy,0.00000,0.00000,0.00000,0.00,0.00,0.00,a candle closed through the zone
+2026.03.04 10:15,BG,TAP,sell,0.00000,0.00000,0.00000,0.00,0.00,0.00,price touched an extreme 4H zone in the right half
+2026.03.05 09:30,BG,BLOCK,sell,0.00000,0.00000,0.00000,0.00,0.00,0.00,net R below minimum
+2026.03.08 20:15,BG,TAP,buy,0.00000,0.00000,0.00000,0.00,0.00,0.00,price touched an extreme 4H zone in the right half
+2026.03.08 22:45,BG,CANCEL,buy,0.00000,0.00000,0.00000,0.00,0.00,0.00,a candle closed through the zone
+2026.03.12 14:15,BG,TAP,buy,0.00000,0.00000,0.00000,0.00,0.00,0.00,price touched an extreme 4H zone in the right half
+2026.03.13 07:00,BG,CANCEL,buy,0.00000,0.00000,0.00000,0.00,0.00,0.00,a candle closed through the zone
+2026.03.17 10:30,BG,TAP,sell,0.00000,0.00000,0.00000,0.00,0.00,0.00,price touched an extreme 4H zone in the right half
+2026.03.18 05:00,BG,CANCEL,sell,0.00000,0.00000,0.00000,0.00,0.00,0.00,a candle closed through the zone
+2026.03.18 12:00,BG,TAP,buy,0.00000,0.00000,0.00000,0.00,0.00,0.00,price touched an extreme 4H zone in the right half
+2026.03.18 18:30,BG,CANCEL,buy,0.00000,0.00000,0.00000,0.00,0.00,0.00,a candle closed through the zone
+2026.03.19 11:15,BG,TAP,sell,0.00000,0.00000,0.00000,0.00,0.00,0.00,price touched an extreme 4H zone in the right half
+2026.03.19 13:00,BG,CANCEL,sell,0.00000,0.00000,0.00000,0.00,0.00,0.00,a candle closed through the zone
+2026.03.27 05:00,BG,TAP,sell,0.00000,0.00000,0.00000,0.00,0.00,0.00,price touched an extreme 4H zone in the right half
+2026.03.29 21:15,BG,CANCEL,sell,0.00000,0.00000,0.00000,0.00,0.00,0.00,no entry trigger in time
+2026.03.31 13:00,BG,TAP,sell,0.00000,0.00000,0.00000,0.00,0.00,0.00,price touched an extreme 4H zone in the right half
+2026.04.01 06:30,BG,CANCEL,sell,0.00000,0.00000,0.00000,0.00,0.00,0.00,a candle closed through the zone
+2026.04.17 13:00,BG,TAP,sell,0.00000,0.00000,0.00000,0.00,0.00,0.00,price touched an extreme 4H zone in the right half
+2026.04.19 21:15,BG,CANCEL,sell,0.00000,0.00000,0.00000,0.00,0.00,0.00,no entry trigger in time
+2026.04.20 11:00,BG,TAP,sell,0.00000,0.00000,0.00000,0.00,0.00,0.00,price touched an extreme 4H zone in the right half
+2026.04.21 08:15,BG,BLOCK,sell,0.00000,0.00000,0.00000,0.00,0.00,0.00,net R below minimum
+2026.04.21 11:45,BG,TAP,sell,0.00000,0.00000,0.00000,0.00,0.00,0.00,price touched an extreme 4H zone in the right half
+2026.04.22 12:00,BG,CANCEL,sell,0.00000,0.00000,0.00000,0.00,0.00,0.00,no entry trigger in time
+2026.04.22 13:30,BG,TAP,sell,0.00000,0.00000,0.00000,0.00,0.00,0.00,price touched an extreme 4H zone in the right half
+2026.04.23 06:15,BG,BLOCK,sell,0.00000,0.00000,0.00000,0.00,0.00,0.00,net R below minimum
+2026.04.23 09:00,BG,TAP,sell,0.00000,0.00000,0.00000,0.00,0.00,0.00,price touched an extreme 4H zone in the right half
+2026.04.24 09:15,BG,CANCEL,sell,0.00000,0.00000,0.00000,0.00,0.00,0.00,no entry trigger in time
+2026.04.24 09:30,BG,TAP,sell,0.00000,0.00000,0.00000,0.00,0.00,0.00,price touched an extreme 4H zone in the right half
+2026.04.24 17:00,BG,CANCEL,sell,0.00000,0.00000,0.00000,0.00,0.00,0.00,a candle closed through the zone
+2026.04.29 05:45,BG,TAP,buy,0.00000,0.00000,0.00000,0.00,0.00,0.00,price touched an extreme 4H zone in the right half
+2026.04.29 18:45,BG,CANCEL,buy,0.00000,0.00000,0.00000,0.00,0.00,0.00,a candle closed through the zone
+2026.04.29 19:00,BG,TAP,buy,0.00000,0.00000,0.00000,0.00,0.00,0.00,price touched an extreme 4H zone in the right half
+2026.04.30 04:45,BG,CANCEL,buy,0.00000,0.00000,0.00000,0.00,0.00,0.00,a candle closed through the zone
+2026.04.30 08:15,BG,TAP,sell,0.00000,0.00000,0.00000,0.00,0.00,0.00,price touched an extreme 4H zone in the right half
+2026.04.30 10:45,BG,CANCEL,sell,0.00000,0.00000,0.00000,0.00,0.00,0.00,a candle closed through the zone
+2026.04.30 12:15,BG,TAP,sell,0.00000,0.00000,0.00000,0.00,0.00,0.00,price touched an extreme 4H zone in the right half
+2026.04.30 13:30,BG,CANCEL,sell,0.00000,0.00000,0.00000,0.00,0.00,0.00,a candle closed through the zone
+2026.04.30 13:45,BG,TAP,sell,0.00000,0.00000,0.00000,0.00,0.00,0.00,price touched an extreme 4H zone in the right half
+2026.04.30 14:00,BG,CANCEL,sell,0.00000,0.00000,0.00000,0.00,0.00,0.00,a candle closed through the zone
+2026.05.05 11:30,BG,TAP,buy,0.00000,0.00000,0.00000,0.00,0.00,0.00,price touched an extreme 4H zone in the right half
+2026.05.06 11:45,BG,CANCEL,buy,0.00000,0.00000,0.00000,0.00,0.00,0.00,no entry trigger in time
+2026.05.21 13:00,BG,TAP,sell,0.00000,0.00000,0.00000,0.00,0.00,0.00,price touched an extreme 4H zone in the right half
+2026.05.22 13:15,BG,CANCEL,sell,0.00000,0.00000,0.00000,0.00,0.00,0.00,no entry trigger in time
+2026.05.22 13:30,BG,TAP,sell,0.00000,0.00000,0.00000,0.00,0.00,0.00,price touched an extreme 4H zone in the right half
+2026.05.24 21:15,BG,CANCEL,sell,0.00000,0.00000,0.00000,0.00,0.00,0.00,no entry trigger in time
+2026.05.24 21:30,BG,TAP,sell,0.00000,0.00000,0.00000,0.00,0.00,0.00,price touched an extreme 4H zone in the right half
+2026.05.24 22:15,BG,CANCEL,sell,0.00000,0.00000,0.00000,0.00,0.00,0.00,a candle closed through the zone
+2026.06.04 15:00,BG,TAP,buy,0.00000,0.00000,0.00000,0.00,0.00,0.00,price touched an extreme 4H zone in the right half
+2026.06.05 13:00,BG,CANCEL,buy,0.00000,0.00000,0.00000,0.00,0.00,0.00,a candle closed through the zone
+2026.06.17 06:15,BG,TAP,buy,0.00000,0.00000,0.00000,0.00,0.00,0.00,price touched an extreme 4H zone in the right half
+2026.06.17 16:15,BG,CANCEL,buy,0.00000,0.00000,0.00000,0.00,0.00,0.00,a candle closed through the zone
+2026.06.17 16:30,BG,TAP,buy,0.00000,0.00000,0.00000,0.00,0.00,0.00,price touched an extreme 4H zone in the right half
+2026.06.17 18:15,BG,CANCEL,buy,0.00000,0.00000,0.00000,0.00,0.00,0.00,a candle closed through the zone
+2026.06.23 11:00,BG,TAP,buy,0.00000,0.00000,0.00000,0.00,0.00,0.00,price touched an extreme 4H zone in the right half
+2026.06.24 10:15,BG,CANCEL,buy,0.00000,0.00000,0.00000,0.00,0.00,0.00,a candle closed through the zone

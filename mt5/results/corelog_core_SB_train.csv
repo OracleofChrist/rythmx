@@ -1,0 +1,662 @@
+time_utc,strategy,event,dir,entry,sl,tp,lots,result_money,result_R,reason
+2025.01.02 15:00,SB,CANCEL,sell,0.00,0.00,0.00,0.00,0.00,0.00,sweep against the H4 bias
+2025.01.03 15:00,SB,SWEEP,buy,0.00,0.00,0.00,0.00,0.00,0.00,London range swept before the window
+2025.01.06 15:00,SB,SWEEP,buy,0.00,0.00,0.00,0.00,0.00,0.00,London range swept before the window
+2025.01.06 15:00,SB,GO_LIMIT,buy,2630.76,2623.00,2647.34,0.06,0.00,0.00,Silver Bullet: first M5 FVG after the London sweep
+2025.01.06 15:01,SB,FILLED,buy,2630.76,2623.00,2647.34,0.06,0.00,0.00,order filled
+2025.01.06 20:55,SB,CLOSED,buy,2630.76,2623.00,2647.34,0.06,21.96,0.47,win
+2025.01.07 15:00,SB,CANCEL,sell,2630.76,2623.00,2647.34,0.06,0.00,0.00,sweep against the H4 bias
+2025.01.08 15:00,SB,CANCEL,sell,2630.76,2623.00,2647.34,0.06,0.00,0.00,sweep against the H4 bias
+2025.01.09 15:00,SB,CANCEL,sell,2630.76,2623.00,2647.34,0.06,0.00,0.00,sweep against the H4 bias
+2025.01.10 15:00,SB,CANCEL,sell,2630.76,2623.00,2647.34,0.06,0.00,0.00,sweep against the H4 bias
+2025.01.13 15:00,SB,SWEEP,buy,2630.76,2623.00,2647.34,0.06,0.00,0.00,London range swept before the window
+2025.01.14 15:00,SB,CANCEL,buy,2630.76,2623.00,2647.34,0.06,0.00,0.00,sweep against the H4 bias
+2025.01.15 15:00,SB,SWEEP,buy,2630.76,2623.00,2647.34,0.06,0.00,0.00,London range swept before the window
+2025.01.16 15:00,SB,CANCEL,sell,2630.76,2623.00,2647.34,0.06,0.00,0.00,sweep against the H4 bias
+2025.01.17 15:00,SB,SWEEP,buy,2630.76,2623.00,2647.34,0.06,0.00,0.00,London range swept before the window
+2025.01.17 15:10,SB,GO_LIMIT,buy,2712.83,2710.52,2718.50,0.21,0.00,0.00,Silver Bullet: first M5 FVG after the London sweep
+2025.01.17 15:13,SB,FILLED,buy,2712.83,2710.52,2718.50,0.21,0.00,0.00,order filled
+2025.01.17 15:17,SB,CLOSED,buy,2712.83,2710.52,2718.50,0.21,-48.51,-0.97,loss
+2025.01.20 15:00,SB,CANCEL,sell,2712.83,2710.52,2718.50,0.21,0.00,0.00,sweep against the H4 bias
+2025.01.21 15:00,SB,CANCEL,sell,2712.83,2710.52,2718.50,0.21,0.00,0.00,sweep against the H4 bias
+2025.01.22 15:00,SB,CANCEL,sell,2712.83,2710.52,2718.50,0.21,0.00,0.00,sweep against the H4 bias
+2025.01.23 15:00,SB,SWEEP,buy,2712.83,2710.52,2718.50,0.21,0.00,0.00,London range swept before the window
+2025.01.23 15:00,SB,GO_LIMIT,buy,2744.54,2739.84,2754.99,0.10,0.00,0.00,Silver Bullet: first M5 FVG after the London sweep
+2025.01.23 15:02,SB,FILLED,buy,2744.54,2739.84,2754.99,0.10,0.00,0.00,order filled
+2025.01.23 16:45,SB,CLOSED,buy,2744.54,2739.84,2754.99,0.10,104.50,2.19,win
+2025.01.24 15:00,SB,CANCEL,sell,2744.54,2739.84,2754.99,0.10,0.00,0.00,sweep against the H4 bias
+2025.01.28 15:00,SB,SWEEP,sell,2744.54,2739.84,2754.99,0.10,0.00,0.00,London range swept before the window
+2025.01.29 15:00,SB,CANCEL,buy,2744.54,2739.84,2754.99,0.10,0.00,0.00,sweep against the H4 bias
+2025.01.30 15:00,SB,CANCEL,sell,2744.54,2739.84,2754.99,0.10,0.00,0.00,sweep against the H4 bias
+2025.01.31 15:00,SB,CANCEL,sell,2744.54,2739.84,2754.99,0.10,0.00,0.00,sweep against the H4 bias
+2025.02.03 15:00,SB,CANCEL,sell,2744.54,2739.84,2754.99,0.10,0.00,0.00,sweep against the H4 bias
+2025.02.04 15:00,SB,CANCEL,sell,2744.54,2739.84,2754.99,0.10,0.00,0.00,sweep against the H4 bias
+2025.02.05 15:00,SB,CANCEL,sell,2744.54,2739.84,2754.99,0.10,0.00,0.00,sweep against the H4 bias
+2025.02.06 15:00,SB,SWEEP,buy,2744.54,2739.84,2754.99,0.10,0.00,0.00,London range swept before the window
+2025.02.06 15:20,SB,GO_LIMIT,buy,2843.51,2833.04,2865.49,0.04,0.00,0.00,Silver Bullet: first M5 FVG after the London sweep
+2025.02.06 16:00,SB,CANCEL,buy,2843.51,2833.04,2865.49,0.04,0.00,0.00,limit not filled in time
+2025.02.07 15:00,SB,CANCEL,sell,2843.51,2833.04,2865.49,0.04,0.00,0.00,sweep against the H4 bias
+2025.02.10 15:00,SB,CANCEL,sell,2843.51,2833.04,2865.49,0.04,0.00,0.00,sweep against the H4 bias
+2025.02.11 15:00,SB,SWEEP,buy,2843.51,2833.04,2865.49,0.04,0.00,0.00,London range swept before the window
+2025.02.11 15:45,SB,GO_LIMIT,buy,2901.16,2895.77,2912.98,0.09,0.00,0.00,Silver Bullet: first M5 FVG after the London sweep
+2025.02.11 16:00,SB,CANCEL,buy,2901.16,2895.77,2912.98,0.09,0.00,0.00,limit not filled in time
+2025.02.12 15:00,SB,CANCEL,sell,2901.16,2895.77,2912.98,0.09,0.00,0.00,sweep against the H4 bias
+2025.02.13 15:00,SB,SWEEP,buy,2901.16,2895.77,2912.98,0.09,0.00,0.00,London range swept before the window
+2025.02.13 15:10,SB,GO_LIMIT,buy,2916.95,2913.16,2925.58,0.13,0.00,0.00,Silver Bullet: first M5 FVG after the London sweep
+2025.02.13 15:29,SB,FILLED,buy,2916.95,2913.16,2925.58,0.13,0.00,0.00,order filled
+2025.02.13 16:55,SB,CLOSED,buy,2916.95,2913.16,2925.58,0.13,-49.27,-0.98,loss
+2025.02.14 15:00,SB,SWEEP,buy,2916.95,2913.16,2925.58,0.13,0.00,0.00,London range swept before the window
+2025.02.14 15:45,SB,GO_LIMIT,buy,2902.24,2891.65,2924.47,0.04,0.00,0.00,Silver Bullet: first M5 FVG after the London sweep
+2025.02.14 15:50,SB,FILLED,buy,2902.24,2891.65,2924.47,0.04,0.00,0.00,order filled
+2025.02.14 16:30,SB,CLOSED,buy,2902.24,2891.65,2924.47,0.04,-42.36,-0.99,loss
+2025.02.18 15:00,SB,CANCEL,sell,2902.24,2891.65,2924.47,0.04,0.00,0.00,sweep against the H4 bias
+2025.02.20 15:00,SB,SWEEP,buy,2902.24,2891.65,2924.47,0.04,0.00,0.00,London range swept before the window
+2025.02.21 15:00,SB,CANCEL,sell,2902.24,2891.65,2924.47,0.04,0.00,0.00,sweep against the H4 bias
+2025.02.24 15:00,SB,SWEEP,buy,2902.24,2891.65,2924.47,0.04,0.00,0.00,London range swept before the window
+2025.02.24 15:20,SB,GO_LIMIT,buy,2935.84,2930.45,2947.66,0.09,0.00,0.00,Silver Bullet: first M5 FVG after the London sweep
+2025.02.24 15:22,SB,FILLED,buy,2935.84,2930.45,2947.66,0.09,0.00,0.00,order filled
+2025.02.24 18:29,SB,CLOSED,buy,2935.84,2930.45,2947.66,0.09,106.38,2.17,win
+2025.02.25 15:00,SB,CANCEL,sell,2935.84,2930.45,2947.66,0.09,0.00,0.00,sweep against the H4 bias
+2025.02.26 15:00,SB,CANCEL,buy,2935.84,2930.45,2947.66,0.09,0.00,0.00,sweep against the H4 bias
+2025.02.27 15:00,SB,CANCEL,buy,2935.84,2930.45,2947.66,0.09,0.00,0.00,sweep against the H4 bias
+2025.02.28 15:00,SB,CANCEL,buy,2935.84,2930.45,2947.66,0.09,0.00,0.00,sweep against the H4 bias
+2025.03.03 15:00,SB,SWEEP,sell,2935.84,2930.45,2947.66,0.09,0.00,0.00,London range swept before the window
+2025.03.04 15:00,SB,CANCEL,sell,2935.84,2930.45,2947.66,0.09,0.00,0.00,sweep against the H4 bias
+2025.03.05 15:00,SB,SWEEP,buy,2935.84,2930.45,2947.66,0.09,0.00,0.00,London range swept before the window
+2025.03.05 15:40,SB,GO_LIMIT,buy,2919.94,2916.31,2928.25,0.13,0.00,0.00,Silver Bullet: first M5 FVG after the London sweep
+2025.03.05 15:42,SB,FILLED,buy,2919.94,2916.31,2928.25,0.13,0.00,0.00,order filled
+2025.03.05 15:55,SB,CLOSED,buy,2919.94,2916.31,2928.25,0.13,-47.19,-0.98,loss
+2025.03.07 15:00,SB,SWEEP,sell,2919.94,2916.31,2928.25,0.13,0.00,0.00,London range swept before the window
+2025.03.07 15:45,SB,GO_LIMIT,sell,2920.02,2927.28,2904.46,0.06,0.00,0.00,Silver Bullet: first M5 FVG after the London sweep
+2025.03.07 16:00,SB,CANCEL,sell,2920.02,2927.28,2904.46,0.06,0.00,0.00,limit not filled in time
+2025.03.10 14:00,SB,CANCEL,buy,2920.02,2927.28,2904.46,0.06,0.00,0.00,sweep against the H4 bias
+2025.03.11 14:00,SB,SWEEP,sell,2920.02,2927.28,2904.46,0.06,0.00,0.00,London range swept before the window
+2025.03.11 14:30,SB,GO_LIMIT,sell,2916.00,2920.22,2906.52,0.11,0.00,0.00,Silver Bullet: first M5 FVG after the London sweep
+2025.03.11 14:30,SB,FILLED,sell,2916.00,2920.22,2906.52,0.11,0.00,0.00,order filled
+2025.03.11 16:13,SB,CLOSED,sell,2916.00,2920.22,2906.52,0.11,-46.42,-0.98,loss
+2025.03.12 14:00,SB,CANCEL,buy,2916.00,2920.22,2906.52,0.11,0.00,0.00,sweep against the H4 bias
+2025.03.13 14:00,SB,CANCEL,sell,2916.00,2920.22,2906.52,0.11,0.00,0.00,sweep against the H4 bias
+2025.03.14 14:00,SB,CANCEL,sell,2916.00,2920.22,2906.52,0.11,0.00,0.00,sweep against the H4 bias
+2025.03.17 14:00,SB,CANCEL,sell,2916.00,2920.22,2906.52,0.11,0.00,0.00,sweep against the H4 bias
+2025.03.18 14:00,SB,CANCEL,sell,2916.00,2920.22,2906.52,0.11,0.00,0.00,sweep against the H4 bias
+2025.03.20 14:00,SB,SWEEP,buy,2916.00,2920.22,2906.52,0.11,0.00,0.00,London range swept before the window
+2025.03.21 14:00,SB,CANCEL,buy,2916.00,2920.22,2906.52,0.11,0.00,0.00,sweep against the H4 bias
+2025.03.24 14:00,SB,CANCEL,buy,2916.00,2920.22,2906.52,0.11,0.00,0.00,sweep against the H4 bias
+2025.03.25 14:00,SB,SWEEP,sell,2916.00,2920.22,2906.52,0.11,0.00,0.00,London range swept before the window
+2025.03.25 14:20,SB,GO_LIMIT,sell,3023.58,3027.37,3014.96,0.12,0.00,0.00,Silver Bullet: first M5 FVG after the London sweep
+2025.03.25 14:33,SB,FILLED,sell,3023.58,3027.37,3014.96,0.12,0.00,0.00,order filled
+2025.03.25 19:55,SB,CLOSED,sell,3023.58,3027.37,3014.96,0.12,41.76,0.90,win
+2025.03.26 14:00,SB,CANCEL,buy,3023.58,3027.37,3014.96,0.12,0.00,0.00,sweep against the H4 bias
+2025.03.27 14:00,SB,CANCEL,sell,3023.58,3027.37,3014.96,0.12,0.00,0.00,sweep against the H4 bias
+2025.03.28 14:00,SB,CANCEL,sell,3023.58,3027.37,3014.96,0.12,0.00,0.00,sweep against the H4 bias
+2025.03.31 14:00,SB,SWEEP,buy,3023.58,3027.37,3014.96,0.12,0.00,0.00,London range swept before the window
+2025.03.31 14:00,SB,GO_LIMIT,buy,3110.19,3098.61,3134.40,0.04,0.00,0.00,Silver Bullet: first M5 FVG after the London sweep
+2025.03.31 15:00,SB,CANCEL,buy,3110.19,3098.61,3134.40,0.04,0.00,0.00,limit not filled in time
+2025.04.01 14:00,SB,CANCEL,sell,3110.19,3098.61,3134.40,0.04,0.00,0.00,sweep against the H4 bias
+2025.04.02 14:00,SB,SWEEP,buy,3110.19,3098.61,3134.40,0.04,0.00,0.00,London range swept before the window
+2025.04.02 14:20,SB,GO_LIMIT,buy,3123.57,3118.29,3135.18,0.09,0.00,0.00,Silver Bullet: first M5 FVG after the London sweep
+2025.04.02 15:00,SB,CANCEL,buy,3123.57,3118.29,3135.18,0.09,0.00,0.00,limit not filled in time
+2025.04.03 14:00,SB,CANCEL,buy,3123.57,3118.29,3135.18,0.09,0.00,0.00,sweep against the H4 bias
+2025.04.04 14:00,SB,CANCEL,buy,3123.57,3118.29,3135.18,0.09,0.00,0.00,sweep against the H4 bias
+2025.04.07 14:00,SB,CANCEL,buy,3123.57,3118.29,3135.18,0.09,0.00,0.00,sweep against the H4 bias
+2025.04.08 14:00,SB,SWEEP,sell,3123.57,3118.29,3135.18,0.09,0.00,0.00,London range swept before the window
+2025.04.08 14:20,SB,GO_LIMIT,sell,3012.80,3019.34,2998.67,0.07,0.00,0.00,Silver Bullet: first M5 FVG after the London sweep
+2025.04.08 14:20,SB,FILLED,sell,3012.80,3019.34,2998.67,0.07,0.00,0.00,order filled
+2025.04.08 16:04,SB,CLOSED,sell,3012.80,3019.34,2998.67,0.07,98.91,2.14,win
+2025.04.09 14:00,SB,CANCEL,sell,3012.80,3019.34,2998.67,0.07,0.00,0.00,sweep against the H4 bias
+2025.04.10 14:00,SB,CANCEL,sell,3012.80,3019.34,2998.67,0.07,0.00,0.00,sweep against the H4 bias
+2025.04.11 14:00,SB,CANCEL,sell,3012.80,3019.34,2998.67,0.07,0.00,0.00,sweep against the H4 bias
+2025.04.14 14:00,SB,SWEEP,buy,3012.80,3019.34,2998.67,0.07,0.00,0.00,London range swept before the window
+2025.04.14 14:35,SB,GO_LIMIT,buy,3204.48,3198.69,3217.12,0.08,0.00,0.00,Silver Bullet: first M5 FVG after the London sweep
+2025.04.14 15:00,SB,CANCEL,buy,3204.48,3198.69,3217.12,0.08,0.00,0.00,limit not filled in time
+2025.04.15 14:00,SB,SWEEP,buy,3204.48,3198.69,3217.12,0.08,0.00,0.00,London range swept before the window
+2025.04.15 14:10,SB,GO_LIMIT,buy,3218.10,3210.62,3234.12,0.06,0.00,0.00,Silver Bullet: first M5 FVG after the London sweep
+2025.04.15 15:00,SB,CANCEL,buy,3218.10,3210.62,3234.12,0.06,0.00,0.00,limit not filled in time
+2025.04.21 14:00,SB,CANCEL,sell,3218.10,3210.62,3234.12,0.06,0.00,0.00,sweep against the H4 bias
+2025.04.22 14:00,SB,SWEEP,buy,3218.10,3210.62,3234.12,0.06,0.00,0.00,London range swept before the window
+2025.04.22 14:35,SB,GO_LIMIT,buy,3431.80,3420.87,3454.71,0.04,0.00,0.00,Silver Bullet: first M5 FVG after the London sweep
+2025.04.22 14:43,SB,FILLED,buy,3431.80,3420.87,3454.71,0.04,0.00,0.00,order filled
+2025.04.22 15:09,SB,CLOSED,buy,3431.80,3420.87,3454.71,0.04,-43.72,-0.99,loss
+2025.04.23 14:00,SB,SWEEP,buy,3431.80,3420.87,3454.71,0.04,0.00,0.00,London range swept before the window
+2025.04.23 14:25,SB,GO_LIMIT,buy,3276.29,3257.26,3315.40,0.02,0.00,0.00,Silver Bullet: first M5 FVG after the London sweep
+2025.04.23 14:25,SB,FILLED,buy,3276.29,3257.26,3315.40,0.02,0.00,0.00,order filled
+2025.04.23 19:55,SB,CLOSED,buy,3276.29,3257.26,3315.40,0.02,34.08,0.89,win
+2025.04.24 14:00,SB,SWEEP,buy,3276.29,3257.26,3315.40,0.02,0.00,0.00,London range swept before the window
+2025.04.24 14:35,SB,GO_LIMIT,buy,3318.08,3307.85,3339.60,0.04,0.00,0.00,Silver Bullet: first M5 FVG after the London sweep
+2025.04.24 14:37,SB,FILLED,buy,3318.08,3307.85,3339.60,0.04,0.00,0.00,order filled
+2025.04.24 18:26,SB,CLOSED,buy,3318.08,3307.85,3339.60,0.04,86.08,2.09,win
+2025.04.25 14:00,SB,CANCEL,buy,3318.08,3307.85,3339.60,0.04,0.00,0.00,sweep against the H4 bias
+2025.04.28 14:00,SB,SWEEP,sell,3318.08,3307.85,3339.60,0.04,0.00,0.00,London range swept before the window
+2025.04.29 14:00,SB,SWEEP,buy,3318.08,3307.85,3339.60,0.04,0.00,0.00,London range swept before the window
+2025.04.29 14:35,SB,GO_LIMIT,buy,3311.34,3305.33,3324.41,0.08,0.00,0.00,Silver Bullet: first M5 FVG after the London sweep
+2025.04.29 15:00,SB,CANCEL,buy,3311.34,3305.33,3324.41,0.08,0.00,0.00,limit not filled in time
+2025.04.30 14:00,SB,SWEEP,sell,3311.34,3305.33,3324.41,0.08,0.00,0.00,London range swept before the window
+2025.04.30 14:00,SB,GO_LIMIT,sell,3310.11,3320.71,3287.50,0.04,0.00,0.00,Silver Bullet: first M5 FVG after the London sweep
+2025.04.30 14:00,SB,FILLED,sell,3310.11,3320.71,3287.50,0.04,0.00,0.00,order filled
+2025.04.30 19:55,SB,CLOSED,sell,3310.11,3320.71,3287.50,0.04,64.24,1.51,win
+2025.05.01 14:00,SB,CANCEL,buy,3310.11,3320.71,3287.50,0.04,0.00,0.00,sweep against the H4 bias
+2025.05.02 14:00,SB,CANCEL,buy,3310.11,3320.71,3287.50,0.04,0.00,0.00,sweep against the H4 bias
+2025.05.05 14:00,SB,CANCEL,sell,3310.11,3320.71,3287.50,0.04,0.00,0.00,sweep against the H4 bias
+2025.05.06 14:00,SB,CANCEL,sell,3310.11,3320.71,3287.50,0.04,0.00,0.00,sweep against the H4 bias
+2025.05.07 14:00,SB,CANCEL,sell,3310.11,3320.71,3287.50,0.04,0.00,0.00,sweep against the H4 bias
+2025.05.08 14:00,SB,SWEEP,sell,3310.11,3320.71,3287.50,0.04,0.00,0.00,London range swept before the window
+2025.05.08 14:05,SB,GO_LIMIT,sell,3356.69,3366.14,3336.75,0.05,0.00,0.00,Silver Bullet: first M5 FVG after the London sweep
+2025.05.08 14:05,SB,FILLED,sell,3356.69,3366.14,3336.75,0.05,0.00,0.00,order filled
+2025.05.08 15:42,SB,CLOSED,sell,3356.69,3366.14,3336.75,0.05,99.70,2.10,win
+2025.05.09 14:00,SB,SWEEP,sell,3356.69,3366.14,3336.75,0.05,0.00,0.00,London range swept before the window
+2025.05.09 14:05,SB,GO_LIMIT,sell,3331.01,3337.51,3316.97,0.07,0.00,0.00,Silver Bullet: first M5 FVG after the London sweep
+2025.05.09 14:21,SB,FILLED,sell,3331.01,3337.51,3316.97,0.07,0.00,0.00,order filled
+2025.05.09 14:27,SB,CLOSED,sell,3331.01,3337.51,3316.97,0.07,-45.50,-0.99,loss
+2025.05.12 14:00,SB,CANCEL,buy,3331.01,3337.51,3316.97,0.07,0.00,0.00,sweep against the H4 bias
+2025.05.13 14:00,SB,CANCEL,buy,3331.01,3337.51,3316.97,0.07,0.00,0.00,sweep against the H4 bias
+2025.05.14 14:00,SB,CANCEL,buy,3331.01,3337.51,3316.97,0.07,0.00,0.00,sweep against the H4 bias
+2025.05.15 14:00,SB,SWEEP,sell,3331.01,3337.51,3316.97,0.07,0.00,0.00,London range swept before the window
+2025.05.16 14:00,SB,CANCEL,buy,3331.01,3337.51,3316.97,0.07,0.00,0.00,sweep against the H4 bias
+2025.05.19 14:00,SB,SWEEP,sell,3331.01,3337.51,3316.97,0.07,0.00,0.00,London range swept before the window
+2025.05.19 14:10,SB,GO_LIMIT,sell,3224.58,3232.72,3207.25,0.06,0.00,0.00,Silver Bullet: first M5 FVG after the London sweep
+2025.05.19 14:15,SB,FILLED,sell,3224.58,3232.72,3207.25,0.06,0.00,0.00,order filled
+2025.05.19 14:27,SB,CLOSED,sell,3224.58,3232.72,3207.25,0.06,-48.84,-0.99,loss
+2025.05.20 14:00,SB,SWEEP,sell,3224.58,3232.72,3207.25,0.06,0.00,0.00,London range swept before the window
+2025.05.21 14:00,SB,SWEEP,buy,3224.58,3232.72,3207.25,0.06,0.00,0.00,London range swept before the window
+2025.05.21 14:30,SB,GO_LIMIT,buy,3304.13,3296.88,3319.68,0.07,0.00,0.00,Silver Bullet: first M5 FVG after the London sweep
+2025.05.21 14:31,SB,FILLED,buy,3304.13,3296.88,3319.68,0.07,0.00,0.00,order filled
+2025.05.21 19:06,SB,CLOSED,buy,3304.13,3296.88,3319.68,0.07,108.85,2.12,win
+2025.05.22 14:00,SB,SWEEP,buy,3304.13,3296.88,3319.68,0.07,0.00,0.00,London range swept before the window
+2025.05.22 14:30,SB,GO_LIMIT,buy,3294.35,3285.59,3312.92,0.05,0.00,0.00,Silver Bullet: first M5 FVG after the London sweep
+2025.05.22 15:00,SB,CANCEL,buy,3294.35,3285.59,3312.92,0.05,0.00,0.00,limit not filled in time
+2025.05.23 14:00,SB,CANCEL,sell,3294.35,3285.59,3312.92,0.05,0.00,0.00,sweep against the H4 bias
+2025.05.26 14:00,SB,SWEEP,buy,3294.35,3285.59,3312.92,0.05,0.00,0.00,London range swept before the window
+2025.05.27 14:00,SB,CANCEL,buy,3294.35,3285.59,3312.92,0.05,0.00,0.00,sweep against the H4 bias
+2025.05.29 14:00,SB,SWEEP,sell,3294.35,3285.59,3312.92,0.05,0.00,0.00,London range swept before the window
+2025.05.29 14:30,SB,GO_LIMIT,sell,3314.92,3319.15,3305.41,0.12,0.00,0.00,Silver Bullet: first M5 FVG after the London sweep
+2025.05.29 15:00,SB,CANCEL,sell,3314.92,3319.15,3305.41,0.12,0.00,0.00,limit not filled in time
+2025.05.30 14:00,SB,CANCEL,buy,3314.92,3319.15,3305.41,0.12,0.00,0.00,sweep against the H4 bias
+2025.06.02 14:00,SB,CANCEL,sell,3314.92,3319.15,3305.41,0.12,0.00,0.00,sweep against the H4 bias
+2025.06.03 14:00,SB,SWEEP,buy,3314.92,3319.15,3305.41,0.12,0.00,0.00,London range swept before the window
+2025.06.03 14:30,SB,GO_LIMIT,buy,3342.73,3335.80,3357.65,0.07,0.00,0.00,Silver Bullet: first M5 FVG after the London sweep
+2025.06.03 15:00,SB,CANCEL,buy,3342.73,3335.80,3357.65,0.07,0.00,0.00,limit not filled in time
+2025.06.04 14:00,SB,SWEEP,buy,3342.73,3335.80,3357.65,0.07,0.00,0.00,London range swept before the window
+2025.06.04 14:10,SB,GO_LIMIT,buy,3356.34,3350.52,3369.02,0.08,0.00,0.00,Silver Bullet: first M5 FVG after the London sweep
+2025.06.04 15:00,SB,CANCEL,buy,3356.34,3350.52,3369.02,0.08,0.00,0.00,limit not filled in time
+2025.06.05 14:00,SB,CANCEL,sell,3356.34,3350.52,3369.02,0.08,0.00,0.00,sweep against the H4 bias
+2025.06.06 14:00,SB,SWEEP,buy,3356.34,3350.52,3369.02,0.08,0.00,0.00,London range swept before the window
+2025.06.06 14:40,SB,GO_LIMIT,buy,3327.89,3316.66,3351.41,0.04,0.00,0.00,Silver Bullet: first M5 FVG after the London sweep
+2025.06.06 14:52,SB,FILLED,buy,3327.89,3316.66,3351.41,0.04,0.00,0.00,order filled
+2025.06.06 18:12,SB,CLOSED,buy,3327.89,3316.66,3351.41,0.04,-44.92,-0.99,loss
+2025.06.09 14:00,SB,CANCEL,buy,3327.89,3316.66,3351.41,0.04,0.00,0.00,sweep against the H4 bias
+2025.06.10 14:00,SB,SWEEP,sell,3327.89,3316.66,3351.41,0.04,0.00,0.00,London range swept before the window
+2025.06.10 14:05,SB,GO_LIMIT,sell,3343.73,3348.17,3333.79,0.11,0.00,0.00,Silver Bullet: first M5 FVG after the London sweep
+2025.06.10 15:00,SB,CANCEL,sell,3343.73,3348.17,3333.79,0.11,0.00,0.00,limit not filled in time
+2025.06.11 14:00,SB,SWEEP,buy,3343.73,3348.17,3333.79,0.11,0.00,0.00,London range swept before the window
+2025.06.11 14:50,SB,GO_LIMIT,buy,3337.81,3332.84,3348.81,0.10,0.00,0.00,Silver Bullet: first M5 FVG after the London sweep
+2025.06.11 14:50,SB,FILLED,buy,3337.81,3332.84,3348.81,0.10,0.00,0.00,order filled
+2025.06.11 15:45,SB,CLOSED,buy,3337.81,3332.84,3348.81,0.10,-49.70,-0.99,loss
+2025.06.12 14:00,SB,CANCEL,sell,3337.81,3332.84,3348.81,0.10,0.00,0.00,sweep against the H4 bias
+2025.06.13 14:00,SB,CANCEL,sell,3337.81,3332.84,3348.81,0.10,0.00,0.00,sweep against the H4 bias
+2025.06.16 14:00,SB,SWEEP,buy,3337.81,3332.84,3348.81,0.10,0.00,0.00,London range swept before the window
+2025.06.16 14:55,SB,GO_LIMIT,buy,3395.80,3390.07,3408.32,0.08,0.00,0.00,Silver Bullet: first M5 FVG after the London sweep
+2025.06.16 15:00,SB,CANCEL,buy,3395.80,3390.07,3408.32,0.08,0.00,0.00,limit not filled in time
+2025.06.17 14:00,SB,CANCEL,sell,3395.80,3390.07,3408.32,0.08,0.00,0.00,sweep against the H4 bias
+2025.06.18 14:00,SB,CANCEL,sell,3395.80,3390.07,3408.32,0.08,0.00,0.00,sweep against the H4 bias
+2025.06.19 14:00,SB,CANCEL,sell,3395.80,3390.07,3408.32,0.08,0.00,0.00,sweep against the H4 bias
+2025.06.20 14:00,SB,SWEEP,sell,3395.80,3390.07,3408.32,0.08,0.00,0.00,London range swept before the window
+2025.06.20 14:25,SB,GO_LIMIT,sell,3369.27,3375.48,3355.81,0.08,0.00,0.00,Silver Bullet: first M5 FVG after the London sweep
+2025.06.20 14:29,SB,FILLED,sell,3369.27,3375.48,3355.81,0.08,0.00,0.00,order filled
+2025.06.20 19:55,SB,CLOSED,sell,3369.27,3375.48,3355.81,0.08,31.44,0.63,win
+2025.06.23 14:00,SB,SWEEP,sell,3369.27,3375.48,3355.81,0.08,0.00,0.00,London range swept before the window
+2025.06.23 14:10,SB,GO_LIMIT,sell,3376.28,3387.60,3352.59,0.04,0.00,0.00,Silver Bullet: first M5 FVG after the London sweep
+2025.06.23 14:15,SB,FILLED,sell,3376.28,3387.60,3352.59,0.04,0.00,0.00,order filled
+2025.06.23 15:02,SB,CLOSED,sell,3376.28,3387.60,3352.59,0.04,-45.28,-0.99,loss
+2025.06.24 14:00,SB,CANCEL,buy,3376.28,3387.60,3352.59,0.04,0.00,0.00,sweep against the H4 bias
+2025.06.25 14:00,SB,CANCEL,buy,3376.28,3387.60,3352.59,0.04,0.00,0.00,sweep against the H4 bias
+2025.06.26 14:00,SB,SWEEP,buy,3376.28,3387.60,3352.59,0.04,0.00,0.00,London range swept before the window
+2025.06.26 14:50,SB,GO_LIMIT,buy,3317.14,3310.59,3331.29,0.07,0.00,0.00,Silver Bullet: first M5 FVG after the London sweep
+2025.06.26 14:57,SB,FILLED,buy,3317.14,3310.59,3331.29,0.07,0.00,0.00,order filled
+2025.06.26 16:33,SB,CLOSED,buy,3317.14,3310.59,3331.29,0.07,99.05,2.14,win
+2025.06.27 14:00,SB,CANCEL,buy,3317.14,3310.59,3331.29,0.07,0.00,0.00,sweep against the H4 bias
+2025.06.30 14:00,SB,CANCEL,buy,3317.14,3310.59,3331.29,0.07,0.00,0.00,sweep against the H4 bias
+2025.07.01 14:00,SB,CANCEL,sell,3317.14,3310.59,3331.29,0.07,0.00,0.00,sweep against the H4 bias
+2025.07.02 14:00,SB,CANCEL,sell,3317.14,3310.59,3331.29,0.07,0.00,0.00,sweep against the H4 bias
+2025.07.03 14:00,SB,CANCEL,buy,3317.14,3310.59,3331.29,0.07,0.00,0.00,sweep against the H4 bias
+2025.07.04 14:00,SB,CANCEL,buy,3317.14,3310.59,3331.29,0.07,0.00,0.00,sweep against the H4 bias
+2025.07.07 14:00,SB,SWEEP,sell,3317.14,3310.59,3331.29,0.07,0.00,0.00,London range swept before the window
+2025.07.07 14:30,SB,GO_LIMIT,sell,3316.76,3319.96,3309.32,0.15,0.00,0.00,Silver Bullet: first M5 FVG after the London sweep
+2025.07.07 14:32,SB,FILLED,sell,3316.76,3319.96,3309.32,0.15,0.00,0.00,order filled
+2025.07.07 14:41,SB,CLOSED,sell,3316.76,3319.96,3309.32,0.15,-48.00,-0.98,loss
+2025.07.08 14:00,SB,CANCEL,buy,3316.76,3319.96,3309.32,0.15,0.00,0.00,sweep against the H4 bias
+2025.07.09 14:00,SB,SWEEP,sell,3316.76,3319.96,3309.32,0.15,0.00,0.00,London range swept before the window
+2025.07.10 14:00,SB,CANCEL,buy,3316.76,3319.96,3309.32,0.15,0.00,0.00,sweep against the H4 bias
+2025.07.11 14:00,SB,CANCEL,sell,3316.76,3319.96,3309.32,0.15,0.00,0.00,sweep against the H4 bias
+2025.07.14 14:00,SB,SWEEP,buy,3316.76,3319.96,3309.32,0.15,0.00,0.00,London range swept before the window
+2025.07.15 14:00,SB,SWEEP,buy,3316.76,3319.96,3309.32,0.15,0.00,0.00,London range swept before the window
+2025.07.15 14:00,SB,GO_LIMIT,buy,3343.13,3334.14,3362.17,0.05,0.00,0.00,Silver Bullet: first M5 FVG after the London sweep
+2025.07.15 14:05,SB,FILLED,buy,3343.13,3334.14,3362.17,0.05,0.00,0.00,order filled
+2025.07.15 15:29,SB,CLOSED,buy,3343.13,3334.14,3362.17,0.05,-44.95,-0.99,loss
+2025.07.16 14:00,SB,CANCEL,buy,3343.13,3334.14,3362.17,0.05,0.00,0.00,sweep against the H4 bias
+2025.07.17 14:00,SB,CANCEL,buy,3343.13,3334.14,3362.17,0.05,0.00,0.00,sweep against the H4 bias
+2025.07.18 14:00,SB,SWEEP,sell,3343.13,3334.14,3362.17,0.05,0.00,0.00,London range swept before the window
+2025.07.18 14:20,SB,GO_LIMIT,sell,3355.26,3359.80,3345.12,0.11,0.00,0.00,Silver Bullet: first M5 FVG after the London sweep
+2025.07.18 14:22,SB,FILLED,sell,3355.26,3359.80,3345.12,0.11,0.00,0.00,order filled
+2025.07.18 19:55,SB,CLOSED,sell,3355.26,3359.80,3345.12,0.11,75.90,1.50,win
+2025.07.21 14:00,SB,CANCEL,sell,3355.26,3359.80,3345.12,0.11,0.00,0.00,sweep against the H4 bias
+2025.07.22 14:00,SB,CANCEL,sell,3355.26,3359.80,3345.12,0.11,0.00,0.00,sweep against the H4 bias
+2025.07.23 14:00,SB,SWEEP,buy,3355.26,3359.80,3345.12,0.11,0.00,0.00,London range swept before the window
+2025.07.23 14:10,SB,GO_LIMIT,buy,3416.65,3411.28,3428.45,0.09,0.00,0.00,Silver Bullet: first M5 FVG after the London sweep
+2025.07.23 14:11,SB,FILLED,buy,3416.65,3411.28,3428.45,0.09,0.00,0.00,order filled
+2025.07.23 14:27,SB,CLOSED,buy,3416.65,3411.28,3428.45,0.09,-48.33,-0.99,loss
+2025.07.24 14:00,SB,CANCEL,buy,3416.65,3411.28,3428.45,0.09,0.00,0.00,sweep against the H4 bias
+2025.07.25 14:00,SB,CANCEL,buy,3416.65,3411.28,3428.45,0.09,0.00,0.00,sweep against the H4 bias
+2025.07.28 14:00,SB,CANCEL,buy,3416.65,3411.28,3428.45,0.09,0.00,0.00,sweep against the H4 bias
+2025.07.30 14:00,SB,CANCEL,buy,3416.65,3411.28,3428.45,0.09,0.00,0.00,sweep against the H4 bias
+2025.07.31 14:00,SB,CANCEL,buy,3416.65,3411.28,3428.45,0.09,0.00,0.00,sweep against the H4 bias
+2025.08.01 14:00,SB,CANCEL,sell,3416.65,3411.28,3428.45,0.09,0.00,0.00,sweep against the H4 bias
+2025.08.04 14:00,SB,CANCEL,sell,3416.65,3411.28,3428.45,0.09,0.00,0.00,sweep against the H4 bias
+2025.08.05 14:00,SB,CANCEL,sell,3416.65,3411.28,3428.45,0.09,0.00,0.00,sweep against the H4 bias
+2025.08.06 14:00,SB,SWEEP,buy,3416.65,3411.28,3428.45,0.09,0.00,0.00,London range swept before the window
+2025.08.06 14:00,SB,GO_LIMIT,buy,3371.08,3364.83,3384.63,0.08,0.00,0.00,Silver Bullet: first M5 FVG after the London sweep
+2025.08.06 14:00,SB,FILLED,buy,3371.08,3364.83,3384.63,0.08,0.00,0.00,order filled
+2025.08.06 19:55,SB,CLOSED,buy,3371.08,3364.83,3384.63,0.08,-0.48,-0.01,loss
+2025.08.07 14:00,SB,SWEEP,buy,3371.08,3364.83,3384.63,0.08,0.00,0.00,London range swept before the window
+2025.08.07 14:45,SB,GO_LIMIT,buy,3386.57,3379.07,3402.61,0.06,0.00,0.00,Silver Bullet: first M5 FVG after the London sweep
+2025.08.07 14:47,SB,FILLED,buy,3386.57,3379.07,3402.61,0.06,0.00,0.00,order filled
+2025.08.07 19:55,SB,CLOSED,buy,3386.57,3379.07,3402.61,0.06,75.66,1.67,win
+2025.08.08 14:00,SB,SWEEP,buy,3386.57,3379.07,3402.61,0.06,0.00,0.00,London range swept before the window
+2025.08.08 14:00,SB,GO_LIMIT,buy,3398.90,3394.85,3408.06,0.12,0.00,0.00,Silver Bullet: first M5 FVG after the London sweep
+2025.08.08 14:01,SB,FILLED,buy,3398.90,3394.85,3408.06,0.12,0.00,0.00,order filled
+2025.08.08 14:03,SB,CLOSED,buy,3398.90,3394.85,3408.06,0.12,-48.60,-0.98,loss
+2025.08.11 14:00,SB,CANCEL,buy,3398.90,3394.85,3408.06,0.12,0.00,0.00,sweep against the H4 bias
+2025.08.12 14:00,SB,CANCEL,buy,3398.90,3394.85,3408.06,0.12,0.00,0.00,sweep against the H4 bias
+2025.08.13 14:00,SB,CANCEL,sell,3398.90,3394.85,3408.06,0.12,0.00,0.00,sweep against the H4 bias
+2025.08.15 14:00,SB,SWEEP,buy,3398.90,3394.85,3408.06,0.12,0.00,0.00,London range swept before the window
+2025.08.15 14:10,SB,GO_LIMIT,buy,3337.28,3332.81,3347.28,0.11,0.00,0.00,Silver Bullet: first M5 FVG after the London sweep
+2025.08.15 15:00,SB,CANCEL,buy,3337.28,3332.81,3347.28,0.11,0.00,0.00,limit not filled in time
+2025.08.18 14:00,SB,SWEEP,buy,3337.28,3332.81,3347.28,0.11,0.00,0.00,London range swept before the window
+2025.08.19 14:00,SB,SWEEP,buy,3337.28,3332.81,3347.28,0.11,0.00,0.00,London range swept before the window
+2025.08.20 14:00,SB,SWEEP,sell,3337.28,3332.81,3347.28,0.11,0.00,0.00,London range swept before the window
+2025.08.21 14:00,SB,CANCEL,sell,3337.28,3332.81,3347.28,0.11,0.00,0.00,sweep against the H4 bias
+2025.08.22 14:00,SB,SWEEP,sell,3337.28,3332.81,3347.28,0.11,0.00,0.00,London range swept before the window
+2025.08.25 14:00,SB,CANCEL,sell,3337.28,3332.81,3347.28,0.11,0.00,0.00,sweep against the H4 bias
+2025.08.26 14:00,SB,CANCEL,sell,3337.28,3332.81,3347.28,0.11,0.00,0.00,sweep against the H4 bias
+2025.08.28 14:00,SB,CANCEL,sell,3337.28,3332.81,3347.28,0.11,0.00,0.00,sweep against the H4 bias
+2025.08.29 14:00,SB,CANCEL,sell,3337.28,3332.81,3347.28,0.11,0.00,0.00,sweep against the H4 bias
+2025.09.01 14:00,SB,SWEEP,buy,3337.28,3332.81,3347.28,0.11,0.00,0.00,London range swept before the window
+2025.09.01 14:20,SB,GO_LIMIT,buy,3477.30,3474.32,3484.31,0.16,0.00,0.00,Silver Bullet: first M5 FVG after the London sweep
+2025.09.01 14:26,SB,FILLED,buy,3477.30,3474.32,3484.31,0.16,0.00,0.00,order filled
+2025.09.01 14:43,SB,CLOSED,buy,3477.30,3474.32,3484.31,0.16,-47.68,-0.98,loss
+2025.09.03 14:00,SB,CANCEL,sell,3477.30,3474.32,3484.31,0.16,0.00,0.00,sweep against the H4 bias
+2025.09.04 14:00,SB,CANCEL,sell,3477.30,3474.32,3484.31,0.16,0.00,0.00,sweep against the H4 bias
+2025.09.05 14:00,SB,CANCEL,sell,3477.30,3474.32,3484.31,0.16,0.00,0.00,sweep against the H4 bias
+2025.09.08 14:00,SB,CANCEL,sell,3477.30,3474.32,3484.31,0.16,0.00,0.00,sweep against the H4 bias
+2025.09.09 14:00,SB,CANCEL,sell,3477.30,3474.32,3484.31,0.16,0.00,0.00,sweep against the H4 bias
+2025.09.10 14:00,SB,CANCEL,sell,3477.30,3474.32,3484.31,0.16,0.00,0.00,sweep against the H4 bias
+2025.09.11 14:00,SB,SWEEP,buy,3477.30,3474.32,3484.31,0.16,0.00,0.00,London range swept before the window
+2025.09.11 14:15,SB,GO_LIMIT,buy,3631.72,3624.58,3647.06,0.07,0.00,0.00,Silver Bullet: first M5 FVG after the London sweep
+2025.09.11 14:35,SB,FILLED,buy,3631.72,3624.58,3647.06,0.07,0.00,0.00,order filled
+2025.09.11 19:55,SB,CLOSED,buy,3631.72,3624.58,3647.06,0.07,30.17,0.60,win
+2025.09.12 14:00,SB,SWEEP,buy,3631.72,3624.58,3647.06,0.07,0.00,0.00,London range swept before the window
+2025.09.15 14:00,SB,CANCEL,sell,3631.72,3624.58,3647.06,0.07,0.00,0.00,sweep against the H4 bias
+2025.09.16 14:00,SB,CANCEL,sell,3631.72,3624.58,3647.06,0.07,0.00,0.00,sweep against the H4 bias
+2025.09.17 14:00,SB,CANCEL,sell,3631.72,3624.58,3647.06,0.07,0.00,0.00,sweep against the H4 bias
+2025.09.18 14:00,SB,SWEEP,buy,3631.72,3624.58,3647.06,0.07,0.00,0.00,London range swept before the window
+2025.09.18 14:45,SB,GO_LIMIT,buy,3641.09,3633.61,3657.11,0.06,0.00,0.00,Silver Bullet: first M5 FVG after the London sweep
+2025.09.18 14:45,SB,FILLED,buy,3641.09,3633.61,3657.11,0.06,0.00,0.00,order filled
+2025.09.18 19:55,SB,CLOSED,buy,3641.09,3633.61,3657.11,0.06,25.44,0.56,win
+2025.09.19 14:00,SB,CANCEL,sell,3641.09,3633.61,3657.11,0.06,0.00,0.00,sweep against the H4 bias
+2025.09.22 14:00,SB,CANCEL,sell,3641.09,3633.61,3657.11,0.06,0.00,0.00,sweep against the H4 bias
+2025.09.23 14:00,SB,CANCEL,sell,3641.09,3633.61,3657.11,0.06,0.00,0.00,sweep against the H4 bias
+2025.09.24 14:00,SB,SWEEP,buy,3641.09,3633.61,3657.11,0.06,0.00,0.00,London range swept before the window
+2025.09.25 14:00,SB,SWEEP,buy,3641.09,3633.61,3657.11,0.06,0.00,0.00,London range swept before the window
+2025.09.25 14:25,SB,GO_LIMIT,buy,3731.78,3724.92,3746.55,0.07,0.00,0.00,Silver Bullet: first M5 FVG after the London sweep
+2025.09.25 14:27,SB,FILLED,buy,3731.78,3724.92,3746.55,0.07,0.00,0.00,order filled
+2025.09.25 14:41,SB,CLOSED,buy,3731.78,3724.92,3746.55,0.07,-48.02,-0.99,loss
+2025.09.26 14:00,SB,CANCEL,sell,3731.78,3724.92,3746.55,0.07,0.00,0.00,sweep against the H4 bias
+2025.09.29 14:00,SB,CANCEL,sell,3731.78,3724.92,3746.55,0.07,0.00,0.00,sweep against the H4 bias
+2025.09.30 14:00,SB,SWEEP,buy,3731.78,3724.92,3746.55,0.07,0.00,0.00,London range swept before the window
+2025.09.30 14:10,SB,GO_LIMIT,buy,3828.18,3821.14,3843.30,0.07,0.00,0.00,Silver Bullet: first M5 FVG after the London sweep
+2025.09.30 15:00,SB,CANCEL,buy,3828.18,3821.14,3843.30,0.07,0.00,0.00,limit not filled in time
+2025.10.02 14:00,SB,CANCEL,sell,3828.18,3821.14,3843.30,0.07,0.00,0.00,sweep against the H4 bias
+2025.10.03 14:00,SB,CANCEL,sell,3828.18,3821.14,3843.30,0.07,0.00,0.00,sweep against the H4 bias
+2025.10.07 14:00,SB,CANCEL,sell,3828.18,3821.14,3843.30,0.07,0.00,0.00,sweep against the H4 bias
+2025.10.08 14:00,SB,CANCEL,sell,3828.18,3821.14,3843.30,0.07,0.00,0.00,sweep against the H4 bias
+2025.10.09 14:00,SB,SWEEP,buy,3828.18,3821.14,3843.30,0.07,0.00,0.00,London range swept before the window
+2025.10.09 14:55,SB,GO_LIMIT,buy,4020.05,4005.93,4049.34,0.03,0.00,0.00,Silver Bullet: first M5 FVG after the London sweep
+2025.10.09 15:00,SB,CANCEL,buy,4020.05,4005.93,4049.34,0.03,0.00,0.00,limit not filled in time
+2025.10.10 14:00,SB,SWEEP,sell,4020.05,4005.93,4049.34,0.03,0.00,0.00,London range swept before the window
+2025.10.13 14:00,SB,CANCEL,sell,4020.05,4005.93,4049.34,0.03,0.00,0.00,sweep against the H4 bias
+2025.10.15 14:00,SB,SWEEP,buy,4020.05,4005.93,4049.34,0.03,0.00,0.00,London range swept before the window
+2025.10.15 14:10,SB,GO_LIMIT,buy,4200.37,4189.40,4223.35,0.04,0.00,0.00,Silver Bullet: first M5 FVG after the London sweep
+2025.10.15 14:35,SB,FILLED,buy,4200.37,4189.40,4223.35,0.04,0.00,0.00,order filled
+2025.10.15 15:34,SB,CLOSED,buy,4200.37,4189.40,4223.35,0.04,-43.88,-0.99,loss
+2025.10.16 14:00,SB,CANCEL,sell,4200.37,4189.40,4223.35,0.04,0.00,0.00,sweep against the H4 bias
+2025.10.17 14:00,SB,SWEEP,buy,4200.37,4189.40,4223.35,0.04,0.00,0.00,London range swept before the window
+2025.10.17 14:45,SB,GO_LIMIT,buy,4254.89,4230.63,4304.46,0.02,0.00,0.00,Silver Bullet: first M5 FVG after the London sweep
+2025.10.17 14:45,SB,FILLED,buy,4254.89,4230.63,4304.46,0.02,0.00,0.00,order filled
+2025.10.17 16:07,SB,CLOSED,buy,4254.89,4230.63,4304.46,0.02,-48.52,-1.00,loss
+2025.10.20 14:00,SB,CANCEL,sell,4254.89,4230.63,4304.46,0.02,0.00,0.00,sweep against the H4 bias
+2025.10.21 14:00,SB,SWEEP,buy,4254.89,4230.63,4304.46,0.02,0.00,0.00,London range swept before the window
+2025.10.22 14:00,SB,CANCEL,buy,4254.89,4230.63,4304.46,0.02,0.00,0.00,sweep against the H4 bias
+2025.10.23 14:00,SB,SWEEP,sell,4254.89,4230.63,4304.46,0.02,0.00,0.00,London range swept before the window
+2025.10.23 14:20,SB,GO_LIMIT,sell,4143.07,4156.98,4114.20,0.03,0.00,0.00,Silver Bullet: first M5 FVG after the London sweep
+2025.10.23 14:23,SB,FILLED,sell,4143.07,4156.98,4114.20,0.03,0.00,0.00,order filled
+2025.10.23 19:55,SB,CLOSED,sell,4143.07,4156.98,4114.20,0.03,69.81,1.66,win
+2025.10.24 14:00,SB,SWEEP,sell,4143.07,4156.98,4114.20,0.03,0.00,0.00,London range swept before the window
+2025.10.24 14:55,SB,GO_LIMIT,sell,4123.85,4133.87,4102.76,0.05,0.00,0.00,Silver Bullet: first M5 FVG after the London sweep
+2025.10.24 15:00,SB,CANCEL,sell,4123.85,4133.87,4102.76,0.05,0.00,0.00,limit not filled in time
+2025.10.27 14:00,SB,CANCEL,buy,4123.85,4133.87,4102.76,0.05,0.00,0.00,sweep against the H4 bias
+2025.10.28 14:00,SB,SWEEP,sell,4123.85,4133.87,4102.76,0.05,0.00,0.00,London range swept before the window
+2025.10.29 14:00,SB,SWEEP,sell,4123.85,4133.87,4102.76,0.05,0.00,0.00,London range swept before the window
+2025.10.29 14:55,SB,GO_LIMIT,sell,3997.52,4007.37,3976.76,0.05,0.00,0.00,Silver Bullet: first M5 FVG after the London sweep
+2025.10.29 15:00,SB,CANCEL,sell,3997.52,4007.37,3976.76,0.05,0.00,0.00,limit not filled in time
+2025.10.30 14:00,SB,SWEEP,sell,3997.52,4007.37,3976.76,0.05,0.00,0.00,London range swept before the window
+2025.10.31 14:00,SB,SWEEP,sell,3997.52,4007.37,3976.76,0.05,0.00,0.00,London range swept before the window
+2025.10.31 14:10,SB,GO_LIMIT,sell,4015.49,4024.25,3996.92,0.05,0.00,0.00,Silver Bullet: first M5 FVG after the London sweep
+2025.10.31 14:12,SB,FILLED,sell,4015.49,4024.25,3996.92,0.05,0.00,0.00,order filled
+2025.10.31 15:10,SB,CLOSED,sell,4015.49,4024.25,3996.92,0.05,92.85,2.10,win
+2025.11.04 15:00,SB,CANCEL,buy,4015.49,4024.25,3996.92,0.05,0.00,0.00,sweep against the H4 bias
+2025.11.05 15:00,SB,CANCEL,buy,4015.49,4024.25,3996.92,0.05,0.00,0.00,sweep against the H4 bias
+2025.11.06 15:00,SB,CANCEL,buy,4015.49,4024.25,3996.92,0.05,0.00,0.00,sweep against the H4 bias
+2025.11.07 15:00,SB,CANCEL,buy,4015.49,4024.25,3996.92,0.05,0.00,0.00,sweep against the H4 bias
+2025.11.10 15:00,SB,CANCEL,sell,4015.49,4024.25,3996.92,0.05,0.00,0.00,sweep against the H4 bias
+2025.11.11 15:00,SB,SWEEP,buy,4015.49,4024.25,3996.92,0.05,0.00,0.00,London range swept before the window
+2025.11.12 15:00,SB,CANCEL,sell,4015.49,4024.25,3996.92,0.05,0.00,0.00,sweep against the H4 bias
+2025.11.13 15:00,SB,SWEEP,buy,4015.49,4024.25,3996.92,0.05,0.00,0.00,London range swept before the window
+2025.11.13 15:15,SB,GO_LIMIT,buy,4198.17,4186.62,4222.33,0.04,0.00,0.00,Silver Bullet: first M5 FVG after the London sweep
+2025.11.13 15:23,SB,FILLED,buy,4198.17,4186.62,4222.33,0.04,0.00,0.00,order filled
+2025.11.13 18:31,SB,CLOSED,buy,4198.17,4186.62,4222.33,0.04,-46.20,-0.99,loss
+2025.11.14 15:00,SB,CANCEL,buy,4198.17,4186.62,4222.33,0.04,0.00,0.00,sweep against the H4 bias
+2025.11.17 15:00,SB,CANCEL,buy,4198.17,4186.62,4222.33,0.04,0.00,0.00,sweep against the H4 bias
+2025.11.18 15:00,SB,SWEEP,sell,4198.17,4186.62,4222.33,0.04,0.00,0.00,London range swept before the window
+2025.11.18 15:45,SB,GO_LIMIT,sell,4063.50,4074.73,4039.99,0.04,0.00,0.00,Silver Bullet: first M5 FVG after the London sweep
+2025.11.18 16:00,SB,CANCEL,sell,4063.50,4074.73,4039.99,0.04,0.00,0.00,limit not filled in time
+2025.11.19 15:00,SB,SWEEP,sell,4063.50,4074.73,4039.99,0.04,0.00,0.00,London range swept before the window
+2025.11.19 15:30,SB,GO_LIMIT,sell,4125.26,4134.52,4105.69,0.05,0.00,0.00,Silver Bullet: first M5 FVG after the London sweep
+2025.11.19 16:00,SB,CANCEL,sell,4125.26,4134.52,4105.69,0.05,0.00,0.00,limit not filled in time
+2025.11.20 15:00,SB,SWEEP,sell,4125.26,4134.52,4105.69,0.05,0.00,0.00,London range swept before the window
+2025.11.20 15:05,SB,GO_LIMIT,sell,4097.04,4109.51,4071.06,0.04,0.00,0.00,Silver Bullet: first M5 FVG after the London sweep
+2025.11.20 15:26,SB,FILLED,sell,4097.04,4109.51,4071.06,0.04,0.00,0.00,order filled
+2025.11.20 15:59,SB,CLOSED,sell,4097.04,4109.51,4071.06,0.04,103.92,2.07,win
+2025.11.21 15:00,SB,SWEEP,sell,4097.04,4109.51,4071.06,0.04,0.00,0.00,London range swept before the window
+2025.11.21 15:40,SB,GO_LIMIT,sell,4068.44,4078.15,4047.96,0.05,0.00,0.00,Silver Bullet: first M5 FVG after the London sweep
+2025.11.21 15:46,SB,FILLED,sell,4068.44,4078.15,4047.96,0.05,0.00,0.00,order filled
+2025.11.21 16:42,SB,CLOSED,sell,4068.44,4078.15,4047.96,0.05,-48.55,-0.99,loss
+2025.11.24 15:00,SB,SWEEP,sell,4068.44,4078.15,4047.96,0.05,0.00,0.00,London range swept before the window
+2025.11.25 15:00,SB,CANCEL,sell,4068.44,4078.15,4047.96,0.05,0.00,0.00,sweep against the H4 bias
+2025.11.26 15:00,SB,SWEEP,buy,4068.44,4078.15,4047.96,0.05,0.00,0.00,London range swept before the window
+2025.11.26 15:15,SB,GO_LIMIT,buy,4145.77,4135.26,4167.83,0.04,0.00,0.00,Silver Bullet: first M5 FVG after the London sweep
+2025.11.26 16:00,SB,CANCEL,buy,4145.77,4135.26,4167.83,0.04,0.00,0.00,limit not filled in time
+2025.11.28 15:00,SB,CANCEL,sell,4145.77,4135.26,4167.83,0.04,0.00,0.00,sweep against the H4 bias
+2025.12.01 15:00,SB,SWEEP,buy,4145.77,4135.26,4167.83,0.04,0.00,0.00,London range swept before the window
+2025.12.01 15:00,SB,GO_LIMIT,buy,4237.51,4220.88,4272.15,0.03,0.00,0.00,Silver Bullet: first M5 FVG after the London sweep
+2025.12.01 15:10,SB,FILLED,buy,4237.51,4220.88,4272.15,0.03,0.00,0.00,order filled
+2025.12.01 15:22,SB,CLOSED,buy,4237.51,4220.88,4272.15,0.03,-49.89,-1.00,loss
+2025.12.02 15:00,SB,CANCEL,sell,4237.51,4220.88,4272.15,0.03,0.00,0.00,sweep against the H4 bias
+2025.12.03 15:00,SB,CANCEL,sell,4237.51,4220.88,4272.15,0.03,0.00,0.00,sweep against the H4 bias
+2025.12.04 15:00,SB,SWEEP,sell,4237.51,4220.88,4272.15,0.03,0.00,0.00,London range swept before the window
+2025.12.04 15:10,SB,GO_LIMIT,sell,4199.74,4210.08,4178.02,0.04,0.00,0.00,Silver Bullet: first M5 FVG after the London sweep
+2025.12.04 15:10,SB,FILLED,sell,4199.74,4210.08,4178.02,0.04,0.00,0.00,order filled
+2025.12.04 15:35,SB,CLOSED,sell,4199.74,4210.08,4178.02,0.04,-41.36,-0.99,loss
+2025.12.05 15:00,SB,SWEEP,sell,4199.74,4210.08,4178.02,0.04,0.00,0.00,London range swept before the window
+2025.12.05 15:10,SB,GO_LIMIT,sell,4239.98,4246.76,4225.38,0.07,0.00,0.00,Silver Bullet: first M5 FVG after the London sweep
+2025.12.05 15:10,SB,FILLED,sell,4239.98,4246.76,4225.38,0.07,0.00,0.00,order filled
+2025.12.05 15:21,SB,CLOSED,sell,4239.98,4246.76,4225.38,0.07,-47.46,-0.99,loss
+2025.12.08 15:00,SB,CANCEL,buy,4239.98,4246.76,4225.38,0.07,0.00,0.00,sweep against the H4 bias
+2025.12.10 15:00,SB,CANCEL,buy,4239.98,4246.76,4225.38,0.07,0.00,0.00,sweep against the H4 bias
+2025.12.11 15:00,SB,CANCEL,sell,4239.98,4246.76,4225.38,0.07,0.00,0.00,sweep against the H4 bias
+2025.12.12 15:00,SB,CANCEL,sell,4239.98,4246.76,4225.38,0.07,0.00,0.00,sweep against the H4 bias
+2025.12.15 15:00,SB,SWEEP,buy,4239.98,4246.76,4225.38,0.07,0.00,0.00,London range swept before the window
+2025.12.16 15:00,SB,CANCEL,sell,4239.98,4246.76,4225.38,0.07,0.00,0.00,sweep against the H4 bias
+2025.12.17 15:00,SB,CANCEL,sell,4239.98,4246.76,4225.38,0.07,0.00,0.00,sweep against the H4 bias
+2025.12.18 15:00,SB,SWEEP,buy,4239.98,4246.76,4225.38,0.07,0.00,0.00,London range swept before the window
+2025.12.18 15:00,SB,GO_LIMIT,buy,4321.93,4306.93,4352.99,0.03,0.00,0.00,Silver Bullet: first M5 FVG after the London sweep
+2025.12.18 16:00,SB,CANCEL,buy,4321.93,4306.93,4352.99,0.03,0.00,0.00,limit not filled in time
+2025.12.19 15:00,SB,CANCEL,sell,4321.93,4306.93,4352.99,0.03,0.00,0.00,sweep against the H4 bias
+2025.12.22 15:00,SB,CANCEL,sell,4321.93,4306.93,4352.99,0.03,0.00,0.00,sweep against the H4 bias
+2025.12.23 15:00,SB,SWEEP,buy,4321.93,4306.93,4352.99,0.03,0.00,0.00,London range swept before the window
+2025.12.23 15:20,SB,GO_LIMIT,buy,4446.27,4428.85,4482.15,0.02,0.00,0.00,Silver Bullet: first M5 FVG after the London sweep
+2025.12.23 15:21,SB,FILLED,buy,4446.27,4428.85,4482.15,0.02,0.00,0.00,order filled
+2025.12.23 18:57,SB,CLOSED,buy,4446.27,4428.85,4482.15,0.02,71.76,2.05,win
+2025.12.24 15:00,SB,SWEEP,buy,4446.27,4428.85,4482.15,0.02,0.00,0.00,London range swept before the window
+2025.12.26 15:00,SB,CANCEL,sell,4446.27,4428.85,4482.15,0.02,0.00,0.00,sweep against the H4 bias
+2025.12.29 15:00,SB,CANCEL,buy,4446.27,4428.85,4482.15,0.02,0.00,0.00,sweep against the H4 bias
+2025.12.30 15:00,SB,SWEEP,sell,4446.27,4428.85,4482.15,0.02,0.00,0.00,London range swept before the window
+2025.12.30 15:35,SB,GO_LIMIT,sell,4367.94,4379.99,4342.79,0.04,0.00,0.00,Silver Bullet: first M5 FVG after the London sweep
+2025.12.30 15:35,SB,FILLED,sell,4367.94,4379.99,4342.79,0.04,0.00,0.00,order filled
+2025.12.30 16:59,SB,CLOSED,sell,4367.94,4379.99,4342.79,0.04,-48.20,-0.99,loss
+2025.12.31 15:00,SB,SWEEP,sell,4367.94,4379.99,4342.79,0.04,0.00,0.00,London range swept before the window
+2025.12.31 15:10,SB,GO_LIMIT,sell,4339.71,4355.41,4307.25,0.03,0.00,0.00,Silver Bullet: first M5 FVG after the London sweep
+2025.12.31 15:32,SB,FILLED,sell,4339.71,4355.41,4307.25,0.03,0.00,0.00,order filled
+2025.12.31 20:01,SB,CLOSED,sell,4339.71,4355.41,4307.25,0.03,97.38,2.06,win
+2026.01.02 15:00,SB,CANCEL,buy,4339.71,4355.41,4307.25,0.03,0.00,0.00,sweep against the H4 bias
+2026.01.05 15:00,SB,CANCEL,sell,4339.71,4355.41,4307.25,0.03,0.00,0.00,sweep against the H4 bias
+2026.01.06 15:00,SB,CANCEL,sell,4339.71,4355.41,4307.25,0.03,0.00,0.00,sweep against the H4 bias
+2026.01.07 15:00,SB,SWEEP,buy,4339.71,4355.41,4307.25,0.03,0.00,0.00,London range swept before the window
+2026.01.07 15:30,SB,GO_LIMIT,buy,4430.85,4421.25,4451.10,0.05,0.00,0.00,Silver Bullet: first M5 FVG after the London sweep
+2026.01.07 16:00,SB,CANCEL,buy,4430.85,4421.25,4451.10,0.05,0.00,0.00,limit not filled in time
+2026.01.08 15:00,SB,SWEEP,buy,4430.85,4421.25,4451.10,0.05,0.00,0.00,London range swept before the window
+2026.01.08 15:15,SB,GO_LIMIT,buy,4443.72,4425.89,4480.43,0.02,0.00,0.00,Silver Bullet: first M5 FVG after the London sweep
+2026.01.08 15:26,SB,FILLED,buy,4443.72,4425.89,4480.43,0.02,0.00,0.00,order filled
+2026.01.08 20:55,SB,CLOSED,buy,4443.72,4425.89,4480.43,0.02,61.30,1.71,win
+2026.01.09 15:00,SB,CANCEL,sell,4443.72,4425.89,4480.43,0.02,0.00,0.00,sweep against the H4 bias
+2026.01.12 15:00,SB,CANCEL,sell,4443.72,4425.89,4480.43,0.02,0.00,0.00,sweep against the H4 bias
+2026.01.13 15:00,SB,CANCEL,sell,4443.72,4425.89,4480.43,0.02,0.00,0.00,sweep against the H4 bias
+2026.01.14 15:00,SB,SWEEP,buy,4443.72,4425.89,4480.43,0.02,0.00,0.00,London range swept before the window
+2026.01.14 15:20,SB,GO_LIMIT,buy,4614.35,4597.10,4649.91,0.03,0.00,0.00,Silver Bullet: first M5 FVG after the London sweep
+2026.01.14 15:30,SB,FILLED,buy,4614.35,4597.10,4649.91,0.03,0.00,0.00,order filled
+2026.01.14 20:55,SB,CLOSED,buy,4614.35,4597.10,4649.91,0.03,54.09,1.04,win
+2026.01.15 15:00,SB,CANCEL,sell,4614.35,4597.10,4649.91,0.03,0.00,0.00,sweep against the H4 bias
+2026.01.16 15:00,SB,CANCEL,sell,4614.35,4597.10,4649.91,0.03,0.00,0.00,sweep against the H4 bias
+2026.01.19 15:00,SB,SWEEP,buy,4614.35,4597.10,4649.91,0.03,0.00,0.00,London range swept before the window
+2026.01.19 15:45,SB,GO_LIMIT,buy,4667.15,4665.27,4671.97,0.26,0.00,0.00,Silver Bullet: first M5 FVG after the London sweep
+2026.01.19 16:00,SB,CANCEL,buy,4667.15,4665.27,4671.97,0.26,0.00,0.00,limit not filled in time
+2026.01.20 15:00,SB,CANCEL,sell,4667.15,4665.27,4671.97,0.26,0.00,0.00,sweep against the H4 bias
+2026.01.21 15:00,SB,CANCEL,sell,4667.15,4665.27,4671.97,0.26,0.00,0.00,sweep against the H4 bias
+2026.01.22 15:00,SB,CANCEL,sell,4667.15,4665.27,4671.97,0.26,0.00,0.00,sweep against the H4 bias
+2026.01.26 15:00,SB,SWEEP,buy,4667.15,4665.27,4671.97,0.26,0.00,0.00,London range swept before the window
+2026.01.26 15:00,SB,GO_LIMIT,buy,5090.72,5078.43,5116.34,0.04,0.00,0.00,Silver Bullet: first M5 FVG after the London sweep
+2026.01.26 15:01,SB,FILLED,buy,5090.72,5078.43,5116.34,0.04,0.00,0.00,order filled
+2026.01.26 15:34,SB,CLOSED,buy,5090.72,5078.43,5116.34,0.04,-49.16,-0.99,loss
+2026.01.27 15:00,SB,SWEEP,buy,5090.72,5078.43,5116.34,0.04,0.00,0.00,London range swept before the window
+2026.01.27 15:40,SB,GO_LIMIT,buy,5077.28,5064.43,5104.03,0.04,0.00,0.00,Silver Bullet: first M5 FVG after the London sweep
+2026.01.27 16:00,SB,CANCEL,buy,5077.28,5064.43,5104.03,0.04,0.00,0.00,limit not filled in time
+2026.01.28 15:00,SB,SWEEP,buy,5077.28,5064.43,5104.03,0.04,0.00,0.00,London range swept before the window
+2026.01.28 15:05,SB,GO_LIMIT,buy,5285.83,5267.31,5323.92,0.02,0.00,0.00,Silver Bullet: first M5 FVG after the London sweep
+2026.01.28 15:07,SB,FILLED,buy,5285.83,5267.31,5323.92,0.02,0.00,0.00,order filled
+2026.01.28 15:07,SB,CLOSED,buy,5285.83,5267.31,5323.92,0.02,-37.04,-1.00,loss
+2026.01.29 15:00,SB,SWEEP,buy,5285.83,5267.31,5323.92,0.02,0.00,0.00,London range swept before the window
+2026.02.02 15:00,SB,SWEEP,sell,5285.83,5267.31,5323.92,0.02,0.00,0.00,London range swept before the window
+2026.02.02 15:55,SB,GO_LIMIT,sell,4663.40,4713.29,4562.57,0.01,0.00,0.00,Silver Bullet: first M5 FVG after the London sweep
+2026.02.02 16:00,SB,CANCEL,sell,4663.40,4713.29,4562.57,0.01,0.00,0.00,limit not filled in time
+2026.02.03 15:00,SB,SWEEP,sell,4663.40,4713.29,4562.57,0.01,0.00,0.00,London range swept before the window
+2026.02.03 15:25,SB,GO_LIMIT,sell,4927.99,4953.22,4876.48,0.02,0.00,0.00,Silver Bullet: first M5 FVG after the London sweep
+2026.02.03 15:30,SB,FILLED,sell,4927.99,4953.22,4876.48,0.02,0.00,0.00,order filled
+2026.02.03 16:16,SB,CLOSED,sell,4927.99,4953.22,4876.48,0.02,-50.46,-1.00,loss
+2026.02.04 15:00,SB,CANCEL,buy,4927.99,4953.22,4876.48,0.02,0.00,0.00,sweep against the H4 bias
+2026.02.05 15:00,SB,CANCEL,buy,4927.99,4953.22,4876.48,0.02,0.00,0.00,sweep against the H4 bias
+2026.02.06 15:00,SB,SWEEP,sell,4927.99,4953.22,4876.48,0.02,0.00,0.00,London range swept before the window
+2026.02.09 15:00,SB,SWEEP,sell,4927.99,4953.22,4876.48,0.02,0.00,0.00,London range swept before the window
+2026.02.10 15:00,SB,CANCEL,sell,4927.99,4953.22,4876.48,0.02,0.00,0.00,sweep against the H4 bias
+2026.02.11 15:00,SB,SWEEP,buy,4927.99,4953.22,4876.48,0.02,0.00,0.00,London range swept before the window
+2026.02.11 15:00,SB,GO_LIMIT,buy,5056.21,5037.51,5094.83,0.02,0.00,0.00,Silver Bullet: first M5 FVG after the London sweep
+2026.02.11 15:00,SB,FILLED,buy,5056.21,5037.51,5094.83,0.02,0.00,0.00,order filled
+2026.02.11 17:43,SB,CLOSED,buy,5056.21,5037.51,5094.83,0.02,77.24,2.06,win
+2026.02.12 15:00,SB,SWEEP,buy,5056.21,5037.51,5094.83,0.02,0.00,0.00,London range swept before the window
+2026.02.12 15:15,SB,GO_LIMIT,buy,5057.54,5037.04,5099.77,0.02,0.00,0.00,Silver Bullet: first M5 FVG after the London sweep
+2026.02.12 16:00,SB,CANCEL,buy,5057.54,5037.04,5099.77,0.02,0.00,0.00,limit not filled in time
+2026.02.13 15:00,SB,SWEEP,sell,5057.54,5037.04,5099.77,0.02,0.00,0.00,London range swept before the window
+2026.02.13 15:55,SB,GO_LIMIT,sell,5000.04,5015.81,4967.27,0.03,0.00,0.00,Silver Bullet: first M5 FVG after the London sweep
+2026.02.13 16:00,SB,CANCEL,sell,5000.04,5015.81,4967.27,0.03,0.00,0.00,limit not filled in time
+2026.02.16 15:00,SB,CANCEL,buy,5000.04,5015.81,4967.27,0.03,0.00,0.00,sweep against the H4 bias
+2026.02.17 15:00,SB,CANCEL,buy,5000.04,5015.81,4967.27,0.03,0.00,0.00,sweep against the H4 bias
+2026.02.18 15:00,SB,SWEEP,sell,5000.04,5015.81,4967.27,0.03,0.00,0.00,London range swept before the window
+2026.02.19 15:00,SB,CANCEL,buy,5000.04,5015.81,4967.27,0.03,0.00,0.00,sweep against the H4 bias
+2026.02.20 15:00,SB,CANCEL,sell,5000.04,5015.81,4967.27,0.03,0.00,0.00,sweep against the H4 bias
+2026.02.23 15:00,SB,CANCEL,sell,5000.04,5015.81,4967.27,0.03,0.00,0.00,sweep against the H4 bias
+2026.02.24 15:00,SB,SWEEP,buy,5000.04,5015.81,4967.27,0.03,0.00,0.00,London range swept before the window
+2026.02.24 15:15,SB,GO_LIMIT,buy,5132.58,5114.95,5169.08,0.02,0.00,0.00,Silver Bullet: first M5 FVG after the London sweep
+2026.02.24 16:00,SB,CANCEL,buy,5132.58,5114.95,5169.08,0.02,0.00,0.00,limit not filled in time
+2026.02.25 15:00,SB,SWEEP,buy,5132.58,5114.95,5169.08,0.02,0.00,0.00,London range swept before the window
+2026.02.25 15:00,SB,GO_LIMIT,buy,5187.90,5172.97,5218.99,0.03,0.00,0.00,Silver Bullet: first M5 FVG after the London sweep
+2026.02.25 15:20,SB,FILLED,buy,5187.90,5172.97,5218.99,0.03,0.00,0.00,order filled
+2026.02.25 15:31,SB,CLOSED,buy,5187.90,5172.97,5218.99,0.03,-44.79,-1.00,loss
+2026.02.26 15:00,SB,SWEEP,buy,5187.90,5172.97,5218.99,0.03,0.00,0.00,London range swept before the window
+2026.02.26 15:45,SB,GO_LIMIT,buy,5166.23,5137.28,5225.71,0.01,0.00,0.00,Silver Bullet: first M5 FVG after the London sweep
+2026.02.26 16:00,SB,CANCEL,buy,5166.23,5137.28,5225.71,0.01,0.00,0.00,limit not filled in time
+2026.02.27 15:00,SB,CANCEL,sell,5166.23,5137.28,5225.71,0.01,0.00,0.00,sweep against the H4 bias
+2026.03.02 15:00,SB,SWEEP,buy,5166.23,5137.28,5225.71,0.01,0.00,0.00,London range swept before the window
+2026.03.03 15:00,SB,CANCEL,buy,5166.23,5137.28,5225.71,0.01,0.00,0.00,sweep against the H4 bias
+2026.03.04 15:00,SB,CANCEL,buy,5166.23,5137.28,5225.71,0.01,0.00,0.00,sweep against the H4 bias
+2026.03.05 15:00,SB,CANCEL,buy,5166.23,5137.28,5225.71,0.01,0.00,0.00,sweep against the H4 bias
+2026.03.06 15:00,SB,SWEEP,sell,5166.23,5137.28,5225.71,0.01,0.00,0.00,London range swept before the window
+2026.03.06 15:55,SB,GO_LIMIT,sell,5147.13,5164.55,5110.71,0.02,0.00,0.00,Silver Bullet: first M5 FVG after the London sweep
+2026.03.06 15:58,SB,FILLED,sell,5147.13,5164.55,5110.71,0.02,0.00,0.00,order filled
+2026.03.06 18:43,SB,CLOSED,sell,5147.13,5164.55,5110.71,0.02,-34.84,-1.00,loss
+2026.03.09 14:00,SB,CANCEL,buy,5147.13,5164.55,5110.71,0.02,0.00,0.00,sweep against the H4 bias
+2026.03.10 14:00,SB,CANCEL,sell,5147.13,5164.55,5110.71,0.02,0.00,0.00,sweep against the H4 bias
+2026.03.11 14:00,SB,SWEEP,buy,5147.13,5164.55,5110.71,0.02,0.00,0.00,London range swept before the window
+2026.03.12 14:00,SB,SWEEP,buy,5147.13,5164.55,5110.71,0.02,0.00,0.00,London range swept before the window
+2026.03.12 14:30,SB,GO_LIMIT,buy,5127.80,5115.51,5153.97,0.04,0.00,0.00,Silver Bullet: first M5 FVG after the London sweep
+2026.03.12 14:30,SB,FILLED,buy,5127.80,5115.51,5153.97,0.04,0.00,0.00,order filled
+2026.03.12 16:16,SB,CLOSED,buy,5127.80,5115.51,5153.97,0.04,-49.16,-0.99,loss
+2026.03.13 14:00,SB,CANCEL,buy,5127.80,5115.51,5153.97,0.04,0.00,0.00,sweep against the H4 bias
+2026.03.16 14:00,SB,SWEEP,sell,5127.80,5115.51,5153.97,0.04,0.00,0.00,London range swept before the window
+2026.03.16 14:35,SB,GO_LIMIT,sell,4995.68,5007.81,4969.83,0.04,0.00,0.00,Silver Bullet: first M5 FVG after the London sweep
+2026.03.16 14:35,SB,FILLED,sell,4995.68,5007.81,4969.83,0.04,0.00,0.00,order filled
+2026.03.16 17:27,SB,CLOSED,sell,4995.68,5007.81,4969.83,0.04,-48.52,-0.99,loss
+2026.03.17 14:00,SB,CANCEL,buy,4995.68,5007.81,4969.83,0.04,0.00,0.00,sweep against the H4 bias
+2026.03.18 14:00,SB,CANCEL,buy,4995.68,5007.81,4969.83,0.04,0.00,0.00,sweep against the H4 bias
+2026.03.19 14:00,SB,CANCEL,buy,4995.68,5007.81,4969.83,0.04,0.00,0.00,sweep against the H4 bias
+2026.03.20 14:00,SB,CANCEL,buy,4995.68,5007.81,4969.83,0.04,0.00,0.00,sweep against the H4 bias
+2026.03.23 14:00,SB,SWEEP,sell,4995.68,5007.81,4969.83,0.04,0.00,0.00,London range swept before the window
+2026.03.23 14:20,SB,GO_LIMIT,sell,4468.18,4492.87,4417.39,0.02,0.00,0.00,Silver Bullet: first M5 FVG after the London sweep
+2026.03.23 15:00,SB,CANCEL,sell,4468.18,4492.87,4417.39,0.02,0.00,0.00,limit not filled in time
+2026.03.24 14:00,SB,SWEEP,sell,4468.18,4492.87,4417.39,0.02,0.00,0.00,London range swept before the window
+2026.03.25 14:00,SB,CANCEL,sell,4468.18,4492.87,4417.39,0.02,0.00,0.00,sweep against the H4 bias
+2026.03.26 14:00,SB,CANCEL,sell,4468.18,4492.87,4417.39,0.02,0.00,0.00,sweep against the H4 bias
+2026.03.27 14:00,SB,CANCEL,sell,4468.18,4492.87,4417.39,0.02,0.00,0.00,sweep against the H4 bias
+2026.03.30 14:00,SB,CANCEL,sell,4468.18,4492.87,4417.39,0.02,0.00,0.00,sweep against the H4 bias
+2026.03.31 14:00,SB,CANCEL,sell,4468.18,4492.87,4417.39,0.02,0.00,0.00,sweep against the H4 bias
+2026.04.01 14:00,SB,CANCEL,sell,4468.18,4492.87,4417.39,0.02,0.00,0.00,sweep against the H4 bias
+2026.04.02 14:00,SB,CANCEL,sell,4468.18,4492.87,4417.39,0.02,0.00,0.00,sweep against the H4 bias
+2026.04.06 14:00,SB,CANCEL,sell,4468.18,4492.87,4417.39,0.02,0.00,0.00,sweep against the H4 bias
+2026.04.07 14:00,SB,SWEEP,buy,4468.18,4492.87,4417.39,0.02,0.00,0.00,London range swept before the window
+2026.04.07 14:30,SB,GO_LIMIT,buy,4640.29,4606.36,4709.55,0.01,0.00,0.00,Silver Bullet: first M5 FVG after the London sweep
+2026.04.07 14:54,SB,FILLED,buy,4640.29,4606.36,4709.55,0.01,0.00,0.00,order filled
+2026.04.07 19:45,SB,CLOSED,buy,4640.29,4606.36,4709.55,0.01,69.26,2.04,win
+2026.04.08 14:00,SB,SWEEP,buy,4640.29,4606.36,4709.55,0.01,0.00,0.00,London range swept before the window
+2026.04.09 14:00,SB,CANCEL,sell,4640.29,4606.36,4709.55,0.01,0.00,0.00,sweep against the H4 bias
+2026.04.10 14:00,SB,CANCEL,sell,4640.29,4606.36,4709.55,0.01,0.00,0.00,sweep against the H4 bias
+2026.04.13 14:00,SB,SWEEP,sell,4640.29,4606.36,4709.55,0.01,0.00,0.00,London range swept before the window
+2026.04.13 14:25,SB,GO_LIMIT,sell,4721.52,4731.00,4701.14,0.05,0.00,0.00,Silver Bullet: first M5 FVG after the London sweep
+2026.04.13 14:44,SB,FILLED,sell,4721.52,4731.00,4701.14,0.05,0.00,0.00,order filled
+2026.04.13 15:05,SB,CLOSED,sell,4721.52,4731.00,4701.14,0.05,101.90,2.13,win
+2026.04.14 14:00,SB,SWEEP,sell,4721.52,4731.00,4701.14,0.05,0.00,0.00,London range swept before the window
+2026.04.14 14:45,SB,GO_LIMIT,sell,4804.49,4818.45,4775.16,0.03,0.00,0.00,Silver Bullet: first M5 FVG after the London sweep
+2026.04.14 14:55,SB,FILLED,sell,4804.49,4818.45,4775.16,0.03,0.00,0.00,order filled
+2026.04.14 16:27,SB,CLOSED,sell,4804.49,4818.45,4775.16,0.03,-41.88,-1.00,loss
+2026.04.15 14:00,SB,CANCEL,sell,4804.49,4818.45,4775.16,0.03,0.00,0.00,sweep against the H4 bias
+2026.04.16 14:00,SB,SWEEP,buy,4804.49,4818.45,4775.16,0.03,0.00,0.00,London range swept before the window
+2026.04.16 14:15,SB,GO_LIMIT,buy,4798.93,4785.58,4827.05,0.03,0.00,0.00,Silver Bullet: first M5 FVG after the London sweep
+2026.04.16 14:16,SB,FILLED,buy,4798.93,4785.58,4827.05,0.03,0.00,0.00,order filled
+2026.04.16 14:40,SB,CLOSED,buy,4798.93,4785.58,4827.05,0.03,-40.05,-0.99,loss
+2026.04.17 14:00,SB,CANCEL,sell,4798.93,4785.58,4827.05,0.03,0.00,0.00,sweep against the H4 bias
+2026.04.20 14:00,SB,CANCEL,sell,4798.93,4785.58,4827.05,0.03,0.00,0.00,sweep against the H4 bias
+2026.04.21 14:00,SB,CANCEL,sell,4798.93,4785.58,4827.05,0.03,0.00,0.00,sweep against the H4 bias
+2026.04.22 14:00,SB,CANCEL,buy,4798.93,4785.58,4827.05,0.03,0.00,0.00,sweep against the H4 bias
+2026.04.23 14:00,SB,SWEEP,sell,4798.93,4785.58,4827.05,0.03,0.00,0.00,London range swept before the window
+2026.04.23 14:05,SB,GO_LIMIT,sell,4725.38,4742.91,4688.90,0.02,0.00,0.00,Silver Bullet: first M5 FVG after the London sweep
+2026.04.23 14:05,SB,FILLED,sell,4725.38,4742.91,4688.90,0.02,0.00,0.00,order filled
+2026.04.23 17:42,SB,CLOSED,sell,4725.38,4742.91,4688.90,0.02,72.96,2.07,win
+2026.04.24 14:00,SB,SWEEP,sell,4725.38,4742.91,4688.90,0.02,0.00,0.00,London range swept before the window
+2026.04.27 14:00,SB,CANCEL,buy,4725.38,4742.91,4688.90,0.02,0.00,0.00,sweep against the H4 bias
+2026.04.28 14:00,SB,CANCEL,buy,4725.38,4742.91,4688.90,0.02,0.00,0.00,sweep against the H4 bias
+2026.04.29 14:00,SB,CANCEL,buy,4725.38,4742.91,4688.90,0.02,0.00,0.00,sweep against the H4 bias
+2026.04.30 14:00,SB,SWEEP,sell,4725.38,4742.91,4688.90,0.02,0.00,0.00,London range swept before the window
+2026.04.30 14:40,SB,GO_LIMIT,sell,4617.19,4626.17,4597.89,0.05,0.00,0.00,Silver Bullet: first M5 FVG after the London sweep
+2026.04.30 14:41,SB,FILLED,sell,4617.19,4626.17,4597.89,0.05,0.00,0.00,order filled
+2026.04.30 19:06,SB,CLOSED,sell,4617.19,4626.17,4597.89,0.05,-44.90,-0.99,loss
+2026.05.01 14:00,SB,SWEEP,sell,4617.19,4626.17,4597.89,0.05,0.00,0.00,London range swept before the window
+2026.05.01 14:35,SB,GO_LIMIT,sell,4646.27,4660.98,4615.50,0.03,0.00,0.00,Silver Bullet: first M5 FVG after the London sweep
+2026.05.01 15:00,SB,CANCEL,sell,4646.27,4660.98,4615.50,0.03,0.00,0.00,limit not filled in time
+2026.05.04 14:00,SB,CANCEL,buy,4646.27,4660.98,4615.50,0.03,0.00,0.00,sweep against the H4 bias
+2026.05.05 14:00,SB,SWEEP,sell,4646.27,4660.98,4615.50,0.03,0.00,0.00,London range swept before the window
+2026.05.05 14:20,SB,GO_LIMIT,sell,4573.63,4586.20,4547.15,0.04,0.00,0.00,Silver Bullet: first M5 FVG after the London sweep
+2026.05.05 14:22,SB,FILLED,sell,4573.63,4586.20,4547.15,0.04,0.00,0.00,order filled
+2026.05.05 14:28,SB,CLOSED,sell,4573.63,4586.20,4547.15,0.04,-50.28,-0.99,loss
+2026.05.06 14:00,SB,CANCEL,sell,4573.63,4586.20,4547.15,0.04,0.00,0.00,sweep against the H4 bias
+2026.05.07 14:00,SB,CANCEL,sell,4573.63,4586.20,4547.15,0.04,0.00,0.00,sweep against the H4 bias
+2026.05.08 14:00,SB,CANCEL,sell,4573.63,4586.20,4547.15,0.04,0.00,0.00,sweep against the H4 bias
+2026.05.11 14:00,SB,SWEEP,sell,4573.63,4586.20,4547.15,0.04,0.00,0.00,London range swept before the window
+2026.05.11 14:10,SB,GO_LIMIT,sell,4731.29,4747.05,4698.42,0.03,0.00,0.00,Silver Bullet: first M5 FVG after the London sweep
+2026.05.11 14:13,SB,FILLED,sell,4731.29,4747.05,4698.42,0.03,0.00,0.00,order filled
+2026.05.11 19:55,SB,CLOSED,sell,4731.29,4747.05,4698.42,0.03,-9.27,-0.20,loss
+2026.05.12 14:00,SB,CANCEL,buy,4731.29,4747.05,4698.42,0.03,0.00,0.00,sweep against the H4 bias
+2026.05.13 14:00,SB,CANCEL,buy,4731.29,4747.05,4698.42,0.03,0.00,0.00,sweep against the H4 bias
+2026.05.14 14:00,SB,CANCEL,buy,4731.29,4747.05,4698.42,0.03,0.00,0.00,sweep against the H4 bias
+2026.05.15 14:00,SB,CANCEL,buy,4731.29,4747.05,4698.42,0.03,0.00,0.00,sweep against the H4 bias
+2026.05.18 14:00,SB,SWEEP,sell,4731.29,4747.05,4698.42,0.03,0.00,0.00,London range swept before the window
+2026.05.18 14:10,SB,GO_LIMIT,sell,4567.34,4586.37,4527.93,0.02,0.00,0.00,Silver Bullet: first M5 FVG after the London sweep
+2026.05.18 14:10,SB,FILLED,sell,4567.34,4586.37,4527.93,0.02,0.00,0.00,order filled
+2026.05.18 19:55,SB,CLOSED,sell,4567.34,4586.37,4527.93,0.02,9.24,0.24,win
+2026.05.19 14:00,SB,CANCEL,buy,4567.34,4586.37,4527.93,0.02,0.00,0.00,sweep against the H4 bias
+2026.05.20 14:00,SB,SWEEP,sell,4567.34,4586.37,4527.93,0.02,0.00,0.00,London range swept before the window
+2026.05.20 14:10,SB,GO_LIMIT,sell,4481.60,4487.89,4467.68,0.08,0.00,0.00,Silver Bullet: first M5 FVG after the London sweep
+2026.05.20 14:15,SB,FILLED,sell,4481.60,4487.89,4467.68,0.08,0.00,0.00,order filled
+2026.05.20 14:16,SB,CLOSED,sell,4481.60,4487.89,4467.68,0.08,-50.32,-0.99,loss
+2026.05.21 14:00,SB,CANCEL,buy,4481.60,4487.89,4467.68,0.08,0.00,0.00,sweep against the H4 bias
+2026.05.22 14:00,SB,SWEEP,sell,4481.60,4487.89,4467.68,0.08,0.00,0.00,London range swept before the window
+2026.05.22 14:10,SB,GO_LIMIT,sell,4510.73,4518.81,4493.23,0.06,0.00,0.00,Silver Bullet: first M5 FVG after the London sweep
+2026.05.22 14:10,SB,FILLED,sell,4510.73,4518.81,4493.23,0.06,0.00,0.00,order filled
+2026.05.22 14:14,SB,CLOSED,sell,4510.73,4518.81,4493.23,0.06,105.00,2.15,win
+2026.05.25 14:00,SB,CANCEL,sell,4510.73,4518.81,4493.23,0.06,0.00,0.00,sweep against the H4 bias
+2026.05.26 14:00,SB,SWEEP,buy,4510.73,4518.81,4493.23,0.06,0.00,0.00,London range swept before the window
+2026.05.26 14:30,SB,GO_LIMIT,buy,4514.97,4506.97,4532.33,0.06,0.00,0.00,Silver Bullet: first M5 FVG after the London sweep
+2026.05.26 14:55,SB,FILLED,buy,4514.97,4506.97,4532.33,0.06,0.00,0.00,order filled
+2026.05.26 15:17,SB,CLOSED,buy,4514.97,4506.97,4532.33,0.06,-48.00,-0.99,loss
+2026.05.27 14:00,SB,CANCEL,buy,4514.97,4506.97,4532.33,0.06,0.00,0.00,sweep against the H4 bias
+2026.05.28 14:00,SB,SWEEP,sell,4514.97,4506.97,4532.33,0.06,0.00,0.00,London range swept before the window
+2026.05.29 14:00,SB,SWEEP,sell,4514.97,4506.97,4532.33,0.06,0.00,0.00,London range swept before the window
+2026.05.29 14:20,SB,GO_LIMIT,sell,4545.01,4554.28,4525.13,0.05,0.00,0.00,Silver Bullet: first M5 FVG after the London sweep
+2026.05.29 14:51,SB,FILLED,sell,4545.01,4554.28,4525.13,0.05,0.00,0.00,order filled
+2026.05.29 14:52,SB,CLOSED,sell,4545.01,4554.28,4525.13,0.05,-46.35,-0.99,loss
+2026.06.01 14:00,SB,CANCEL,buy,4545.01,4554.28,4525.13,0.05,0.00,0.00,sweep against the H4 bias
+2026.06.02 14:00,SB,CANCEL,buy,4545.01,4554.28,4525.13,0.05,0.00,0.00,sweep against the H4 bias
+2026.06.03 14:00,SB,CANCEL,buy,4545.01,4554.28,4525.13,0.05,0.00,0.00,sweep against the H4 bias
+2026.06.04 14:00,SB,SWEEP,sell,4545.01,4554.28,4525.13,0.05,0.00,0.00,London range swept before the window
+2026.06.04 14:00,SB,GO_LIMIT,sell,4502.92,4517.22,4472.97,0.03,0.00,0.00,Silver Bullet: first M5 FVG after the London sweep
+2026.06.04 15:00,SB,CANCEL,sell,4502.92,4517.22,4472.97,0.03,0.00,0.00,limit not filled in time
+2026.06.05 14:00,SB,CANCEL,buy,4502.92,4517.22,4472.97,0.03,0.00,0.00,sweep against the H4 bias
+2026.06.08 14:00,SB,SWEEP,sell,4502.92,4517.22,4472.97,0.03,0.00,0.00,London range swept before the window
+2026.06.08 14:15,SB,GO_LIMIT,sell,4320.74,4332.74,4295.40,0.04,0.00,0.00,Silver Bullet: first M5 FVG after the London sweep
+2026.06.08 14:17,SB,FILLED,sell,4320.74,4332.74,4295.40,0.04,0.00,0.00,order filled
+2026.06.08 15:00,SB,CLOSED,sell,4320.74,4332.74,4295.40,0.04,-48.00,-0.99,loss
+2026.06.09 14:00,SB,SWEEP,sell,4320.74,4332.74,4295.40,0.04,0.00,0.00,London range swept before the window
+2026.06.09 14:20,SB,GO_LIMIT,sell,4323.03,4334.72,4298.29,0.04,0.00,0.00,Silver Bullet: first M5 FVG after the London sweep
+2026.06.09 14:25,SB,FILLED,sell,4323.03,4334.72,4298.29,0.04,0.00,0.00,order filled
+2026.06.09 14:43,SB,CLOSED,sell,4323.03,4334.72,4298.29,0.04,98.96,2.10,win
+2026.06.10 14:00,SB,CANCEL,buy,4323.03,4334.72,4298.29,0.04,0.00,0.00,sweep against the H4 bias
+2026.06.11 14:00,SB,CANCEL,buy,4323.03,4334.72,4298.29,0.04,0.00,0.00,sweep against the H4 bias
+2026.06.12 14:00,SB,SWEEP,sell,4323.03,4334.72,4298.29,0.04,0.00,0.00,London range swept before the window
+2026.06.12 14:50,SB,GO_LIMIT,sell,4185.00,4195.23,4163.20,0.05,0.00,0.00,Silver Bullet: first M5 FVG after the London sweep
+2026.06.12 14:50,SB,FILLED,sell,4185.00,4195.23,4163.20,0.05,0.00,0.00,order filled
+2026.06.12 14:52,SB,CLOSED,sell,4185.00,4195.23,4163.20,0.05,-51.15,-0.99,loss
+2026.06.15 14:00,SB,CANCEL,sell,4185.00,4195.23,4163.20,0.05,0.00,0.00,sweep against the H4 bias
+2026.06.16 14:00,SB,CANCEL,sell,4185.00,4195.23,4163.20,0.05,0.00,0.00,sweep against the H4 bias
+2026.06.17 14:00,SB,CANCEL,sell,4185.00,4195.23,4163.20,0.05,0.00,0.00,sweep against the H4 bias
+2026.06.18 14:00,SB,CANCEL,buy,4185.00,4195.23,4163.20,0.05,0.00,0.00,sweep against the H4 bias
+2026.06.19 14:00,SB,SWEEP,sell,4185.00,4195.23,4163.20,0.05,0.00,0.00,London range swept before the window
+2026.06.19 14:05,SB,GO_LIMIT,sell,4154.52,4161.54,4139.12,0.07,0.00,0.00,Silver Bullet: first M5 FVG after the London sweep
+2026.06.19 15:00,SB,CANCEL,sell,4154.52,4161.54,4139.12,0.07,0.00,0.00,limit not filled in time
+2026.06.22 14:00,SB,CANCEL,buy,4154.52,4161.54,4139.12,0.07,0.00,0.00,sweep against the H4 bias
+2026.06.23 14:00,SB,SWEEP,sell,4154.52,4161.54,4139.12,0.07,0.00,0.00,London range swept before the window
+2026.06.23 14:35,SB,GO_LIMIT,sell,4132.93,4145.00,4107.44,0.04,0.00,0.00,Silver Bullet: first M5 FVG after the London sweep
+2026.06.23 15:00,SB,CANCEL,sell,4132.93,4145.00,4107.44,0.04,0.00,0.00,limit not filled in time
+2026.06.24 14:00,SB,CANCEL,buy,4132.93,4145.00,4107.44,0.04,0.00,0.00,sweep against the H4 bias
+2026.06.25 14:00,SB,SWEEP,sell,4132.93,4145.00,4107.44,0.04,0.00,0.00,London range swept before the window
+2026.06.25 14:45,SB,GO_LIMIT,sell,4020.25,4031.38,3996.63,0.04,0.00,0.00,Silver Bullet: first M5 FVG after the London sweep
+2026.06.25 14:45,SB,FILLED,sell,4020.25,4031.38,3996.63,0.04,0.00,0.00,order filled
+2026.06.25 15:22,SB,CLOSED,sell,4020.25,4031.38,3996.63,0.04,-44.52,-0.99,loss
+2026.06.26 14:00,SB,CANCEL,sell,4020.25,4031.38,3996.63,0.04,0.00,0.00,sweep against the H4 bias
+2026.06.29 14:00,SB,SWEEP,buy,4020.25,4031.38,3996.63,0.04,0.00,0.00,London range swept before the window
+2026.06.29 14:30,SB,GO_LIMIT,buy,4019.98,3997.97,4065.36,0.02,0.00,0.00,Silver Bullet: first M5 FVG after the London sweep
+2026.06.29 14:46,SB,FILLED,buy,4019.98,3997.97,4065.36,0.02,0.00,0.00,order filled
+2026.06.29 19:55,SB,CLOSED,buy,4019.98,3997.97,4065.36,0.02,-12.34,-0.28,loss
