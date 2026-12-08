@@ -373,3 +373,21 @@ Across all three periods option 3: train +0.15R PF 1.28 (DD 6.5%), 2023-24 +0.08
 It passes the holdout only. The train DD is above 6% and 2023-24 is weak, so it is not a proven edge.
 Layering adds to a losing trade: it stays TEST ONLY and is never used live.
 No profitability claim. Next: forward-test on demo in the Strategy Tester as new months arrive, and re-check 2023-24.
+
+## Owner's 10-15% drawdown limit (8 Dec 2026)
+
+New EA inputs: `InpDDHalvePct=10` (risk per setup halved while equity is 10%+ below its peak, full again once back above) and
+`InpDDStopPct=15` (no new setups at 15% below peak; also the 5.8 check DD limit, was 6%).
+Re-run at 0.25% risk: results identical (DD never reached 10%); only the verdict rule changed.
+
+At the full rulebook 0.5% risk (train / 2023-24, holdout NOT re-used):
+
+| Run | Period | Trades | Avg R | PF | Max DD | Check |
+|---|---|---|---|---|---|---|
+| V61T_R50 (no layering) | train | 301 | +0.26 | 1.32 | 10.4% | PASS |
+| V61T_R50 | 2023-24 | 477 | +0.05 | 1.10 | 7.3% | FAIL |
+| LYF_H_R50 (option 3, basket cap 1%) | train | 318 | +0.12 | 1.18 | 12.2% | FAIL |
+| LYF_H_R50 | 2023-24 | 503 | +0.08 | 1.16 | 8.3% | FAIL |
+
+Doubling risk roughly doubles the drawdown; the edge per trade stays the same (slightly lower once the 10% halving kicks in).
+The extra drawdown room buys bigger money swings, not a better strategy. No profitability claim.

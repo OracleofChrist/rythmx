@@ -36,6 +36,10 @@ input bool InpEXH  = false;  // Exhaustion: 3+ pushes, stretched from M5 EMA50, 
 input bool InpExhExit = false; // close an open trade when its own move shows exhaustion (any strategy)
 input bool InpTCEX = false;  // TCE combo: Madam TCE H1 flip+trendline zone (WHERE) + TCE scalper M1 confirmation (WHEN)
 
+input group "Drawdown limits (owner 8 Dec 2026: allow a 10-15% drawdown)"
+input double       InpDDHalvePct       = 10;    // drop from the highest equity at which risk per setup is HALVED (back to full once below)
+input double       InpDDStopPct        = 15;    // drop from the highest equity at which NO new setups are taken; also the 5.8 check DD limit
+
 input group "Rulebook (rulebook.json) - never loosened by a strategy"
 input ENUM_RX_MODE InpRiskMode         = MODE_DEFAULT;
 input double       InpRiskMoney        = 0;     // OWNER: money you accept to lose on ONE setup (account currency; 0 = use the risk %).
@@ -158,7 +162,7 @@ enum { S_BG=0, S_CAL=1, S_MTCE=2, S_V61=3, S_ORB=4, S_ASW=5, S_SB=6, S_TCEX=7, S
 
 CTrade trade;
 int    g_fh = INVALID_HANDLE;
-double g_dayStartEq = 0, g_weekStartEq = 0, g_initBal = 0;
+double g_dayStartEq = 0, g_weekStartEq = 0, g_initBal = 0, g_peakEq = 0;
 int    g_dayKey = 0, g_weekKey = 0, g_tradesToday = 0, g_consecLoss = 0, g_sessDay = 0;
 int    g_lockDay = -1;
 datetime g_lastLossUtc = 0, g_lastM1 = 0;
@@ -269,7 +273,10 @@ void UpdatePeriods()
    if(dk != g_dayKey) { g_dayKey = dk; g_dayStartEq = eq; g_tradesToday = 0; g_consecLoss = 0; }
    int wk = (int)(((long)u + 3 * 86400) / 604800);
    if(wk != g_weekKey) { g_weekKey = wk; g_weekStartEq = eq; }
+   if(eq > g_peakEq) g_peakEq = eq;
   }
+double DDNow()   { double eq = AccountInfoDouble(ACCOUNT_EQUITY); return (g_peakEq > 0 ? MathMax(0.0, (g_peakEq - eq) / g_peakEq * 100.0) : 0.0); }
+double DDScale() { return (InpDDHalvePct > 0 && DDNow() >= InpDDHalvePct ? 0.5 : 1.0); }
 
 bool RulebookOK(string &why)
   {
@@ -279,6 +286,7 @@ bool RulebookOK(string &why)
    if(InpRiskMode == MODE_DEFAULT)
      { if(g_weekStartEq > 0 && (g_weekStartEq - eq) / g_weekStartEq * 100.0 >= 5.0) { why = "rulebook: weekly loss stop"; return false; } }
    else if(g_initBal > 0 && (g_initBal - eq) / g_initBal * 100.0 >= 8.0) { why = "rulebook: overall loss stop"; return false; }
+   if(InpDDStopPct > 0 && DDNow() >= InpDDStopPct) { why = StringFormat("rulebook: drawdown %.1f%% reached the %.0f%% limit", DDNow(), InpDDStopPct); return false; }
    if(g_tradesToday >= MaxTrades())  { why = "rulebook: max trades per day"; return false; }
    if(g_lockDay == g_dayKey)         { why = "rulebook: two losses in a row, locked for the day"; return false; }
    if(InpCooldownMin > 0 && g_lastLossUtc > 0 && u - g_lastLossUtc < InpCooldownMin * 60) { why = "rulebook: cooldown after a loss"; return false; }
@@ -336,7 +344,7 @@ bool Place(int sid, int d, bool market, double entry, double sl, double tpR, dou
    if(InpLeaveOpen)
      { int fm = (InpOpenFlatNy / 100) * 60 + InpOpenFlatNy % 100, mins = fm - MinOfDay(NyTime(UtcNow())); if(mins <= 0) mins += 1440;
        datetime fl = UtcNow() + mins * 60; if(flat == 0 || fl < flat) flat = fl; tp = 0; }
-   double eq = AccountInfoDouble(ACCOUNT_EQUITY), riskMon = (InpRiskMoney > 0 ? InpRiskMoney : eq * RiskPct() / 100.0);
+   double eq = AccountInfoDouble(ACCOUNT_EQUITY), riskMon = (InpRiskMoney > 0 ? InpRiskMoney : eq * RiskPct() / 100.0) * DDScale();   // halved in a deep drawdown
    double lossLot = risk * vpp + InpCommissionPerLot;
    double step = SymbolInfoDouble(_Symbol, SYMBOL_VOLUME_STEP), minL = SymbolInfoDouble(_Symbol, SYMBOL_VOLUME_MIN), maxL = SymbolInfoDouble(_Symbol, SYMBOL_VOLUME_MAX);
    if(lossLot <= 0 || step <= 0) return false;
@@ -359,7 +367,7 @@ bool Place(int sid, int d, bool market, double entry, double sl, double tpR, dou
          { double ll = MathFloor(lots * InpLyLayerFrac / step) * step; double worst = lots * lossLot;
            int plan = 1; for(int k = 1; k < lyPlan && ll >= minL; k++)
              { double add = ll * ((risk - k * ld) * vpp + InpCommissionPerLot);
-               if(worst + add > eq * InpLyMaxTotalPct / 100.0 + 1e-6) break; worst += add; plan++; }
+               if(worst + add > eq * InpLyMaxTotalPct * DDScale() / 100.0 + 1e-6) break; worst += add; plan++; }
            lyPlan = plan; g_lyLots = ll; g_lyWorst = worst; }
        else
          { double sumLoss = 0; for(int k = 0; k < lyPlan; k++) sumLoss += (risk - k * ld) * vpp + InpCommissionPerLot;
@@ -1106,9 +1114,9 @@ double OnTester()
   {
    double pf = TesterStatistics(STAT_PROFIT_FACTOR), dd = TesterStatistics(STAT_EQUITY_DDREL_PERCENT);
    double avgR = (g_closed > 0 ? g_sumR / g_closed : 0);
-   bool pass = (pf >= 1.3 && avgR >= 0.15 && g_closed >= 60 && dd < 6.0);
-   PrintFormat("RYTHMX 5.8 check: PF=%.2f (>=1.3) avgR=%.3f (>=0.15) trades=%d (>=60) DD=%.2f%% (<6) => %s",
-               pf, avgR, g_closed, dd, (pass ? "PASS" : "FAIL"));
+   bool pass = (pf >= 1.3 && avgR >= 0.15 && g_closed >= 60 && dd < InpDDStopPct);
+   PrintFormat("RYTHMX 5.8 check: PF=%.2f (>=1.3) avgR=%.3f (>=0.15) trades=%d (>=60) DD=%.2f%% (<%.0f) => %s",
+               pf, avgR, g_closed, dd, InpDDStopPct, (pass ? "PASS" : "FAIL"));
    return avgR;
   }
 //+------------------------------------------------------------------+
