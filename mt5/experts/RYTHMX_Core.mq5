@@ -124,6 +124,9 @@ input double InpV61FallStop   = 10.0; // 100-pip fallback
 input double InpV61TargetR    = 3.0;  // single final target (partials stay research-only)
 input int    InpV61StopMode   = 0;     // stop: 0 original (M1 swing, $5-15 else $10) | 1 retest extreme | 2 zone far edge | 3 M5 swing before the break | 4 widest of 1 and 2 | 5 M5 swing, at least InpV61AtrK x ATR(H1) | 6 InpV61AtrK x ATR(H1) from entry
 input double InpV61AtrK      = 1.0;   // volatility multiple for stop modes 5 and 6
+input double InpV61VolMin      = 0;     // EDGE FILTER (8 Dec 2026): only enter when ATR(14) H1 / ATR(100) H1 >= this (gold moving faster than usual); 0 = off
+input int    InpV61LastHourUtc = 24;   // EDGE FILTER (8 Dec 2026): only enter before this UTC hour (13 = Asia + London); 24 = off
+input bool   InpV61FeatLog    = false; // RESEARCH: log a FEAT line (market context) at every V61 entry signal
 input bool   InpV61Strict     = false; // handover queued test: H1 and M15 must AGREE (not just not conflict)
 
 input group "Opening range (ORB)"
@@ -742,6 +745,26 @@ void StepTCEX()
 struct V61State { int st; int d; double lvl, org, retExt; datetime made, left, retestUntil; bool hasLeft; };
 V61State v6; datetime v6_lastM5 = 0, v6_usedPiv = 0;
 
+// RESEARCH: market context at a V61 entry, direction-signed (+ = in favour of the trade). ';'-separated k=v.
+string V61Feat(int d, double ent, double sl, bool engulf)
+  {
+   MqlRates h1[], h4[], dd[], e5[]; int nh = Bars_(PERIOD_H1, 200, h1), n4 = Bars_(PERIOD_H4, 60, h4), nd = Bars_(PERIOD_D1, 30, dd), n5 = Bars_(PERIOD_M5, 120, e5);
+   if(nh < 150 || nd < 20 || n5 < 80) return "na";
+   double ah = Atr(h1, nh, 14), ah100 = Atr(h1, nh, 100), ad = Atr(dd, nd, 14), a5 = Atr(e5, n5, 14);
+   double ema50h = EmaAt(h1, nh, 50, nh - 1), ema50h5 = EmaAt(h1, nh, 50, nh - 6), ema200h = EmaAt(h1, nh, 100, nh - 1), ema50m5 = EmaAt(e5, n5, 50, n5 - 1);
+   MqlDateTime t; TimeToStruct(UtcNow(), t);
+   double todayOpen = iOpen(_Symbol, PERIOD_D1, 0), pdh = dd[nd-1].high, pdl = dd[nd-1].low;
+   double pos = (pdh > pdl ? (ent - pdl) / (pdh - pdl) : 0.5); if(d < 0) pos = 1 - pos;
+   double hiD = iHigh(_Symbol, PERIOD_D1, 0), loD = iLow(_Symbol, PERIOD_D1, 0);
+   double used = (ad > 0 ? (hiD - loD) / ad : 0);
+   return StringFormat("h=%d;wd=%d;b1=%d;b15=%d;b4=%d;bd=%d;e50h=%.2f;slh=%.2f;e100h=%.2f;atrh=%.2f;volr=%.2f;dop=%.2f;pdir=%d;pdpos=%.2f;used=%.2f;e5=%.2f;imp=%.2f;age=%d;stop=%.2f;eng=%d;spr=%.2f",
+      t.hour, t.day_of_week, d * Bias(PERIOD_H1), d * Bias(PERIOD_M15), d * Bias(PERIOD_H4), d * Bias(PERIOD_D1),
+      d * (ent - ema50h) / ah, d * (ema50h - ema50h5) / ah, d * (ent - ema200h) / ah, ah, (ah100 > 0 ? ah / ah100 : 0),
+      (ad > 0 ? d * (ent - todayOpen) / ad : 0), d * (dd[nd-1].close > dd[nd-1].open ? 1 : -1), pos, used,
+      (a5 > 0 ? d * (ent - ema50m5) / a5 : 0), (v6.org != 0 && ah > 0 ? d * (ent - v6.org) / ah : 0),
+      (int)((UtcNow() - v6.made) / 60), d * (ent - sl), (engulf ? 1 : 0), SymbolInfoDouble(_Symbol, SYMBOL_ASK) - SymbolInfoDouble(_Symbol, SYMBOL_BID));
+  }
+
 void StepV61()
   {
    datetime m5 = iTime(_Symbol, PERIOD_M5, 0);
@@ -812,6 +835,12 @@ void StepV61()
       sw = StringFormat("%s, %.2f away", sw, d * (ent - sl));
      }
    v6.st = 0;
+   { MqlDateTime tu; TimeToStruct(UtcNow(), tu);
+     if(tu.hour >= InpV61LastHourUtc) { st_signals[S_V61]++; st_blocked[S_V61]++; Log(S_V61, "BLOCK", d, StringFormat("edge filter: after %02d:00 UTC", InpV61LastHourUtc)); return; }
+     if(InpV61VolMin > 0)
+       { MqlRates hv[]; int nv = Bars_(PERIOD_H1, 120, hv); double a14 = Atr(hv, nv, 14), a100 = Atr(hv, nv, 100);
+         if(a100 <= 0 || a14 / a100 < InpV61VolMin) { st_signals[S_V61]++; st_blocked[S_V61]++; Log(S_V61, "BLOCK", d, StringFormat("edge filter: gold too quiet (ATR ratio %.2f < %.2f)", (a100 > 0 ? a14 / a100 : 0), InpV61VolMin)); return; } } }
+   if(InpV61FeatLog) Log(S_V61, "FEAT", d, V61Feat(d, ent, sl, engulf));
    Place(S_V61, d, true, 0, sl, InpV61TargetR, 0, 0, 0, (engulf ? "M1 engulfing in the M5 retest" : "M1 CHOCH in the M5 retest") + " | stop: " + sw);
   }
 

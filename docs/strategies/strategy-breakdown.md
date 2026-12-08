@@ -391,3 +391,29 @@ At the full rulebook 0.5% risk (train / 2023-24, holdout NOT re-used):
 
 Doubling risk roughly doubles the drawdown; the edge per trade stays the same (slightly lower once the 10% halving kicks in).
 The extra drawdown room buys bigger money swings, not a better strategy. No profitability claim.
+
+## Edge search for the TCE scalper (8 Dec 2026)
+
+Method: new research input `InpV61FeatLog` writes a FEAT line (market context, direction-signed) at every V61 entry:
+hour, weekday, H1/M15/H4/D1 bias, distance from H1 EMA50/100, H1 EMA slope, ATR(H1), volatility ratio ATR14/ATR100 (H1),
+move from the daily open, position in yesterday's range, day range used, M5 stretch, impulse size, zone age, stop, engulf/CHOCH, spread.
+`mt5/tools/feat-edge.py` joins FEAT to results. Three periods: 2025-26 (train), 2023-24, 2021-22 (new). Baseline V61T_BASE: +0.26R / +0.05R / -0.02R.
+
+What held in ALL three periods:
+- **Gold moving faster than usual** (ATR14 H1 >= ATR100 H1): +0.63R / 0.00R / +0.12R. Quiet markets are where the losses are.
+- **Before 13:00 UTC** (Asia + London; NY afternoon adds nothing): +0.41R / +0.13R / -0.04R.
+- Together the best and most stable. Hour slices, daily bias, EMA distance etc. flipped sign between periods: not used.
+
+New inputs: `InpV61VolMin` (1.0) and `InpV61LastHourUtc` (13). Real EA runs (filter changes which trades follow which):
+
+| Run | 2025-26 | 2023-24 | 2021-22 | Holdout Jul-Nov 2026 (used once) |
+|---|---|---|---|---|
+| V61T_BASE (no filter) | 301 tr, +0.26R, PF 1.39 | 478, +0.05R, PF 1.12 | 499, -0.02R, PF 0.95 | 96, +0.21R, PF 1.30 |
+| **V61E** (filter, no layering) | 80, +0.97R, PF 2.44, DD 4.8% | 108, +0.10R, PF 1.20 | 117, +0.20R, PF 1.44 | 23, +1.08R, PF 2.47, DD 1.7% |
+| **LYF_E** (filter + option 3) | 83, +0.90R, PF 2.69 | 109, +0.26R, PF 1.51 | 119, +0.15R, PF 1.29 | 23, +1.67R, PF 3.09, DD 2.2% |
+| V61E_V (volatility only) | 134, +0.57R, PF 1.95 | 241, +0.02R, PF 1.07 | 263, +0.10R, PF 1.33 | not run |
+
+Holdout "FAIL" is only the 60-trade minimum (23 trades). First version positive in every period tested.
+Cost: ~0.2 trades a day (about 1 a week), down from ~0.8. Small samples (23-120 trades per period); the
+2021-22 period was used for discovery too, so only the holdout is truly unseen. No profitability claim.
+Next: more trades with the same filter (add CONT add-ons / other symbols), forward-check new months.

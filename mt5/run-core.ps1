@@ -75,6 +75,10 @@ $runs = [ordered]@{
   LY_BE50_LO  = @{ InpV61 = "true"; InpLeaveOpen = "true"; InpRiskPctLower = 0.25; InpMaxTradesDay = 99; InpNoLossLock = "true"; InpLyPips = 40; InpLyBEPips = 50; InpLyBEOnlyLayered = "true" }
   LY_BE50_NOCUT = @{ InpV61 = "true"; InpLeaveOpen = "true"; InpRiskPctLower = 0.25; InpMaxTradesDay = 99; InpNoLossLock = "true"; InpLyPips = 40; InpLyBEPips = 50; InpLyCut = "false" }
   LYF_H_BE50LO = @{ InpV61 = "true"; InpLeaveOpen = "true"; InpRiskPctLower = 0.25; InpMaxTradesDay = 99; InpNoLossLock = "true"; InpLyPips = 40; InpLyFirstFull = "true"; InpLyLayerFrac = 0.5; InpLyBEPips = 50; InpLyBEOnlyLayered = "true" }
+  # Edge filter (8 Dec 2026): before 13:00 UTC and H1 ATR(14) >= ATR(100). Found on train + 2023-24 + 2021-22 FEAT logs.
+  V61E   = @{ InpV61 = "true"; InpLeaveOpen = "true"; InpRiskPctLower = 0.25; InpMaxTradesDay = 99; InpNoLossLock = "true"; InpV61VolMin = 1.0; InpV61LastHourUtc = 13 }
+  LYF_E  = @{ InpV61 = "true"; InpLeaveOpen = "true"; InpRiskPctLower = 0.25; InpMaxTradesDay = 99; InpNoLossLock = "true"; InpV61VolMin = 1.0; InpV61LastHourUtc = 13; InpLyPips = 40; InpLyFirstFull = "true"; InpLyLayerFrac = 0.5; InpLyBEPips = 50; InpLyBEOnlyLayered = "true" }
+  V61E_V = @{ InpV61 = "true"; InpLeaveOpen = "true"; InpRiskPctLower = 0.25; InpMaxTradesDay = 99; InpNoLossLock = "true"; InpV61VolMin = 1.0 }
   LYF_F_BE50LO = @{ InpV61 = "true"; InpLeaveOpen = "true"; InpRiskPctLower = 0.25; InpMaxTradesDay = 99; InpNoLossLock = "true"; InpLyPips = 40; InpLyFirstFull = "true"; InpLyLayerFrac = 1.0; InpLyBEPips = 50; InpLyBEOnlyLayered = "true" }
   LYF_H_NOBE   = @{ InpV61 = "true"; InpLeaveOpen = "true"; InpRiskPctLower = 0.25; InpMaxTradesDay = 99; InpNoLossLock = "true"; InpLyPips = 40; InpLyFirstFull = "true"; InpLyLayerFrac = 0.5 }
   LYF_H_BE50NC = @{ InpV61 = "true"; InpLeaveOpen = "true"; InpRiskPctLower = 0.25; InpMaxTradesDay = 99; InpNoLossLock = "true"; InpLyPips = 40; InpLyFirstFull = "true"; InpLyLayerFrac = 0.5; InpLyBEPips = 50; InpLyCut = "false" }
