@@ -75,6 +75,8 @@ input group "Owner's layering (V18 style, TEST ONLY - adds to a losing trade; on
 input double       InpLyPips           = 0;     // add a layer every N pips AGAINST the first entry until the stop (0 = off); risk is SPLIT
 input int          InpLyMax            = 5;     // most positions in the basket (first + layers)
 input double       InpLyBEPips         = 0;     // price N pips past the FIRST entry -> every stop to the first entry (0 = off)
+input double       InpLyLastGap        = 0;     // OWNER 8 Dec 2026: the LAST layer always sits this many pips before the stop (0 = off; owner uses 20)
+input bool         InpLyOneIfSmall     = false; // OWNER 8 Dec 2026: amount too small for equal lots on every layer -> take ONE trade only (no layers)
 input bool         InpLyBEOnlyLayered  = false; // breakeven only if at least one layer filled
 input bool         InpLyCut            = true;
 input bool         InpLyFirstFull      = false; // owner option 3: first entry at FULL risk, layers ON TOP (worst case above the risk %)
@@ -198,7 +200,7 @@ double   g_invalid = 0, g_riskMoney = 0, g_entry = 0, g_sl = 0, g_tp = 0, g_lots
 // add-on trades (reconfirmation), only when InpMaxPositions > 1
 #define MAXADD 8
 ulong ad_pid[MAXADD]; int ad_sid[MAXADD], ad_dir[MAXADD]; double ad_risk[MAXADD], ad_entry[MAXADD], ad_sl[MAXADD], ad_best[MAXADD];
-double g_lyWorst = 0; int g_lyPlan = 1, g_lyN = 0; bool g_lyRec = false, g_lyBE = false; double g_lyLots = 0; datetime g_lyStart = 0;
+double g_lyD[8]; double g_lyWorst = 0; int g_lyPlan = 1, g_lyN = 0; bool g_lyRec = false, g_lyBE = false; double g_lyLots = 0; datetime g_lyStart = 0;
 int g_tpl = 0;
 datetime ad_flat[MAXADD]; int ad_n = 0; bool g_addMode = false; bool ad_tp1[MAXADD]; bool g_tp1 = false;
 int AdFind(ulong pid) { for(int i = 0; i < ad_n; i++) if(ad_pid[i] == pid) return i; return -1; }
@@ -381,6 +383,11 @@ bool Place(int sid, int d, bool market, double entry, double sl, double tpR, dou
    int lyPlan = 1; double ld = InpLyPips * InpPipSize;
    if(InpLyPips > 0 && !g_addMode)                                           // split the SAME risk across first + layers
      { lyPlan = MathMax(1, MathMin(InpLyMax, 1 + (int)MathFloor((risk - 1e-9) / ld)));
+       for(int k = 1; k < 8; k++) g_lyD[k] = k * ld;
+       if(InpLyLastGap > 0)                                                  // layers every ld, the last one InpLyLastGap before the stop
+         { double last = risk - InpLyLastGap * InpPipSize; int n = 1;
+           while(n < MathMin(InpLyMax, 7) && n * ld < last - 0.5 * InpPipSize) { g_lyD[n] = n * ld; n++; }
+           if(last > 0 && n < 8) { g_lyD[n] = last; n++; } lyPlan = MathMax(1, MathMin(InpLyMax, n)); }
        if(InpLyFirstFull && InpRiskMoney > 0)                                // size first + layers so the WHOLE basket loses at most InpRiskMoney
          { int got = 0; double gl = 0, gll = 0, gw = 0;
            for(int plan = lyPlan; plan >= 1 && got == 0; plan--)
@@ -399,8 +406,12 @@ bool Place(int sid, int d, bool market, double entry, double sl, double tpR, dou
                if(worst + add > eq * InpLyMaxTotalPct * DDScale() / 100.0 + 1e-6) break; worst += add; plan++; }
            lyPlan = plan; g_lyLots = ll; g_lyWorst = worst; }
        else
-         { double sumLoss = 0; for(int k = 0; k < lyPlan; k++) sumLoss += (risk - k * ld) * vpp + InpCommissionPerLot;
-           lots = MathMin(maxL, MathFloor(riskMon / sumLoss / step) * step); lossLot = sumLoss; } }
+         { double sumLoss = lossLot; for(int k = 1; k < lyPlan; k++) sumLoss += (risk - g_lyD[k]) * vpp + InpCommissionPerLot;
+           double el = MathMin(maxL, MathFloor(riskMon / sumLoss / step) * step);
+           if(el < minL && InpLyOneIfSmall && lyPlan > 1)
+             { lyPlan = 1; Log(sid, "SIZE", d, StringFormat("amount %.2f too small for equal lots on every layer: ONE trade only", riskMon)); }
+           else { lots = el; lossLot = sumLoss;
+                  Log(sid, "SIZE", d, StringFormat("amount %.2f: %d entries of %.2f lots, worst case %.2f", riskMon, lyPlan, el, el * sumLoss)); } } }
    if(lots < minL) { st_blocked[sid]++; Log(sid, "BLOCK", d, StringFormat("amount %.2f too small for the minimum lot with this stop: setup left", riskMon)); return false; }
    if(lots * lossLot > eq * RiskCapPct() / 100.0) { st_blocked[sid]++; Log(sid, "BLOCK", d, "risk above hard cap"); return false; }
    if(g_addMode)
@@ -499,9 +510,9 @@ void ManageLive()
       int d = g_dir; double ld = InpLyPips * InpPipSize;
       double px = (d > 0 ? SymbolInfoDouble(_Symbol, SYMBOL_BID) : SymbolInfoDouble(_Symbol, SYMBOL_ASK));
       double ep = (d > 0 ? SymbolInfoDouble(_Symbol, SYMBOL_ASK) : SymbolInfoDouble(_Symbol, SYMBOL_BID));
-      if(!g_lyBE && g_lyN + 1 < g_lyPlan && -d * (ep - g_entry) >= (g_lyN + 1) * ld && d * (ep - g_sl) > 0)
+      if(!g_lyBE && g_lyN + 1 < g_lyPlan && g_lyN + 1 < 8 && -d * (ep - g_entry) >= g_lyD[g_lyN + 1] && d * (ep - g_sl) > 0)
         { bool ok = (d > 0 ? trade.Buy(g_lyLots, _Symbol, 0, g_sl, 0, "RX layer") : trade.Sell(g_lyLots, _Symbol, 0, g_sl, 0, "RX layer"));
-          if(ok) { g_lyN++; Log(g_sid, "LAYER", d, StringFormat("layer %d added %.0f pips against the first entry", g_lyN, g_lyN * InpLyPips)); }
+          if(ok) { g_lyN++; Log(g_sid, "LAYER", d, StringFormat("layer %d added %.0f pips against the first entry", g_lyN, g_lyD[g_lyN] / InpPipSize)); }
           else g_lyPlan = g_lyN + 1; }
       if(g_lyN > 0 && d * (px - g_entry) >= 0) g_lyRec = true;
       bool closeAll = false;
